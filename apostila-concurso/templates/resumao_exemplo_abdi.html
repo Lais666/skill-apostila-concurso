@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumão ABDI 2026</title>
+<meta name="claude:search" content="Resumão de revisão para o processo seletivo ABDI 2026 da banca FGV, feito para o celular. Mostra o peso de cada matéria, os pontos-chave e macetes de sete temas e um baralho de flashcards para virar e marcar como sabido, e simulados por matéria com questões de múltipla escolha corrigidas na hora. Parece um caderno de bolso de concurso com fichas de estudo, em tema claro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--bg2:#eef4fb;--card:#dde9f7;--sky:#0b5fa8;--ink:#0a2540;--soft:#4a6079;--pink:#d92a62;--line:#0a25401f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(34px,8vw,52px);line-height:1.05;margin:0 0 6px}
+h2{font-weight:700;font-size:clamp(24px,5vw,32px);line-height:1.1;margin:0 0 14px;color:var(--sky)}
+h3{font-size:18px;margin:18px 0 8px}
+p{margin:0 0 10px}
+.sub{color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:22px;background:var(--bg2);font-size:14px;font-weight:500}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.bars{margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.row b{display:block;height:22px;border-radius:4px;background:var(--sky)}
+.row.top b{background:var(--pink)}
+.row span:last-child{text-align:right;font-weight:700}
+/* flashcards */
+.deck{background:var(--bg2)}
+.card{position:relative;min-height:220px;border-radius:16px;background:#fff;color:#0a2540;padding:22px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;border:2px solid #c9d9ec;box-shadow:0 8px 0 #c9d9ec}
+.card .tag{font-size:13px;font-weight:700;color:#5d7290;margin-bottom:8px}
+.card .q{font-size:20px;font-weight:700;line-height:1.3}
+.card .a{display:none;font-size:17px;margin-top:14px;padding-top:14px;border-top:2px dashed #ff5c8a}
+.card.open .a{display:block}
+.card .hint{font-size:13px;color:#5d7290;margin-top:14px}
+.card.open .hint{display:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+button,select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:0;padding:0 16px;cursor:pointer}
+button{background:var(--card);color:var(--ink)}
+button.ok{background:var(--sky);color:#fff;font-weight:700}
+button.no{background:var(--pink);color:#fff;font-weight:700}
+select{background:var(--card);color:var(--ink)}
+.count{margin-left:auto;color:var(--soft);font-size:14px}
+.prog{height:8px;background:var(--card);border-radius:4px;margin-top:12px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--sky);width:0}
+/* temas */
+.tema:nth-of-type(even){background:var(--bg2)}
+.pts{display:inline-block;background:var(--pink);color:#fff;font-weight:700;border-radius:20px;padding:2px 12px;font-size:14px;margin-bottom:12px}
+ul{margin:0 0 8px;padding-left:20px}
+li{margin:5px 0}
+.mac{background:var(--card);border-radius:12px;padding:14px 16px;margin-top:14px}
+.mac h3{margin-top:0;color:var(--pink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--sky);font-weight:700}
+strong{color:var(--sky)}
+footer{color:var(--soft);font-size:14px}
+.sim{background:var(--bg2)}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.picks button{background:#fff;border:2px solid var(--card);color:var(--ink);font-weight:500}
+.picks button.on{background:var(--sky);border-color:var(--sky);color:#fff}
+.qbox{background:#fff;border:2px solid #c9d9ec;border-radius:16px;padding:18px}
+.qhead{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);margin-bottom:10px}
+.qtext{font-size:18px;font-weight:500;line-height:1.45;margin-bottom:14px}
+.qtext pre,.exp pre{background:#0a2540;color:#e8f1fb;padding:10px;border-radius:8px;overflow-x:auto;font-size:14px}
+details.txt{background:var(--bg2);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:15px}
+details.txt summary{cursor:pointer;font-weight:700;color:var(--sky);min-height:32px}
+.alts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.alts button{width:100%;text-align:left;background:var(--bg2);color:var(--ink);padding:12px 14px;line-height:1.4;display:flex;gap:10px;align-items:flex-start;min-height:48px}
+.alts button b{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--sky)}
+.alts button.right{background:#d9f3e4;outline:2px solid #1f8a4c}
+.alts button.wrong{background:#fde2ea;outline:2px solid var(--pink)}
+.alts button:disabled{cursor:default;color:var(--ink)}
+.exp{margin-top:14px;padding:14px;border-radius:12px;background:#f3f8fe;border-left:5px solid var(--sky);font-size:15.5px}
+.exp .w{font-weight:700;color:var(--pink)}
+.exp ul{padding-left:18px}
+.verd{font-weight:700;font-size:17px;margin-bottom:6px}
+.verd.ok{color:#1f8a4c}.verd.bad{color:var(--pink)}
+.res{text-align:center;padding:10px}
+.res .big{font-size:52px;font-weight:300;line-height:1.05;color:var(--sky)}
+.why{font-size:15px;line-height:1.45;padding:8px 12px 10px 50px;margin-top:-4px;border-radius:0 0 10px 10px}
+.why.c{background:#d9f3e4;color:#14532d}.why.e{background:#fbeef2;color:#7a1d3a}
+.why b{font-weight:700}
+.go{margin-top:14px;background:var(--pink);color:#fff;font-weight:700}
+
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--sky);font-weight:700}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:active{transform:translateY(4px)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+#crono .bar{height:12px;background:var(--card);border-radius:8px;overflow:hidden;margin:8px 0 4px}#crono .bar i{display:block;height:100%;background:var(--sky);width:0}
+.cw h3{margin:22px 0 8px;font-size:1rem;color:var(--soft)}.cd{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.cd input{width:26px;height:26px;flex:none;accent-color:var(--sky);margin-top:2px}.cd b{color:var(--ink)}.cd ul{margin:6px 0 0;padding-left:18px;color:var(--ink)}.cd li{margin:3px 0}
+.cd.ok{opacity:.55}.cd.ok ul{text-decoration:line-through}.cd.hoje{border:2px solid var(--pink);background:#fff}.tag{font-size:.72rem;padding:2px 8px;border-radius:9px;margin-left:6px;background:var(--card);color:var(--sky)}.cd.hoje .tag.h{background:var(--pink);color:#fff}
+.cbtn{background:var(--sky);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:1rem;margin:6px 6px 0 0}
+</style></head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Resumão ABDI 2026</h1>
+<p class="sub">Revisão de bolso para a prova FGV – Analista de Produtividade e Inovação (Desenvolvimento de TI). 60 questões, 25 pontos, mínimo de 12,5.</p>
+<div class="bars" id="bars"></div>
+</div></header>
+
+<nav id="nav"><a href="#crono">Cronograma</a><a href="#simulado">Simulados</a><a href="#cards">Flashcards</a><a href="#t7">TI</a><a href="#t5">Licitações</a><a href="#t1">Português</a><a href="#t4">ABDI: Lei e Estatuto</a><a href="#t6">Ética</a><a href="#t2">Lógica</a><a href="#t3">Informática</a></nav>
+
+<section class="band" id="crono"><div class="wrap"><h2>📅 Cronograma até a prova (21/02/2027)</h2>
+<p>Um dia por cartão. Estudou? Marque a caixinha (fica salvo neste aparelho). Domingos são de revisão; de 09/02 em diante é só revisão e simulados.</p>
+<div class="bar"><i id="cbar"></i></div><p id="ctxt"></p><button class="cbtn" id="chj">Ir para hoje</button><div id="clist"></div></div></section>
+<section class="band sim" id="simulado"><div class="wrap">
+<h2>Simulados por matéria</h2>
+<p class="sub">225 questões no estilo FGV, e, ao responder, cada alternativa mostra por que está certa ou errada. Escolha a matéria:</p>
+<div class="picks" id="picks"><span class="sub">Carregando questões…</span></div>
+<div id="qarea"></div>
+</div></section>
+<section class="band deck" id="cards"><div class="wrap">
+<h2>Treino rápido</h2>
+<div class="card" id="card" tabindex="0" role="button" aria-label="Virar a ficha">
+<div class="tag" id="ctag"></div><div class="q" id="cq"></div><div class="a" id="ca"></div><div class="hint">Toque para ver a resposta</div>
+</div>
+<div class="ctrl">
+<button class="no" id="bno">Errei</button><button class="ok" id="bok">Sabia</button><button id="bskip">Pular</button>
+<select id="fil" aria-label="Filtrar por tema"></select>
+<span class="count" id="cnt"></span>
+</div>
+<div class="prog"><i id="pbar"></i></div>
+<p class="sub" style="margin-top:10px;font-size:14px">As fichas que você marca como "Sabia" saem da rodada; as erradas voltam. O progresso fica salvo neste aparelho. <button id="brst" style="min-height:36px;font-size:14px">Recomeçar</button></p>
+</div></section>
+
+<main id="temas"></main>
+
+<footer class="band"><div class="wrap">Resumo da Apostila ABDI 2026 (7 temas, cerca de 2.950 páginas). Fontes: edital nº 01/2026, Lei 11.080/2004, Decreto 5.352/2005, Estatuto, regulamentos de licitações, convênios e ética da ABDI, Planejamento Estratégico 2024–2029. Confira sempre o detalhe na apostila completa.</div></footer>
+
+<script>
+{
+const PESO=[["Desenvolvimento de TI",13,1],["Licitações e Convênios",2.4],["Língua Portuguesa",2.4],["Raciocínio Lógico",1.8],["Informática e leis",1.8],["Serviços Sociais Autônomos",1.2],["Lei, Decreto e Estatuto",1.2],["Ética e Missão",1.2]];
+document.getElementById('bars').innerHTML='<p class="sub" style="font-size:14px;margin-bottom:4px">Pontos por matéria</p>'+PESO.map(([n,v,t])=>`<div class="row${t?' top':''}"><span>${n}</span><b style="width:${v/13*100}%"></b><span>${String(v).replace('.',',')}</span></div>`).join('');
+
+const T=[
+{id:'t7',n:'Desenvolvimento de TI',p:'20 questões × 0,65 = 13 pontos',
+k:[
+['Processos','Cascata = fases em sequência, mudança cara. Espiral (Boehm) = ciclos guiados por <strong>riscos</strong>. Ágil = entregas curtas e frequentes.'],
+['Requisitos','Funcional = <strong>o que</strong> faz. Não funcional = <strong>como</strong> faz (desempenho, segurança, usabilidade).'],
+['UML','«include» = sempre executa. «extend» = opcional, sob condição. Sequência = mensagens no tempo. Classes = estrutura.'],
+['Manutenção','Corretiva (erro) · Adaptativa (ambiente mudou) · Perfectiva/evolutiva (melhoria) · Preventiva (evitar falha futura).'],
+['Padrões','Singleton = 1 instância. Observer = avisa os inscritos. Strategy = troca algoritmo. Adapter = converte interface. Facade = fachada simples. Factory = delega criação.'],
+['Estruturas','Pilha = LIFO (último entra, primeiro sai). Fila = FIFO. Busca binária exige vetor ordenado: log₂ n passos (1.024 → 10).'],
+['POO','Encapsulamento (private), herança ("é um"), polimorfismo (mesmo método, comportamento diferente), abstração. Classe abstract não é instanciada; final não é herdada. O compilador olha o tipo declarado; na execução vale o objeto real.'],
+['Java / JS / PHP','Java: public > protected > default > private. JS: === compara tipo; let/const têm escopo de bloco; const não reatribui; filter → map. PHP: senhas com password_hash / password_verify.'],
+['Web','HTML5 semântico: main, header, nav, article, aside, footer. Flexbox = 1 dimensão; Grid = 2. box-sizing:border-box inclui padding e borda na largura. Media queries = responsivo.'],
+['SQL','WHERE filtra linhas antes; HAVING filtra grupos depois. COUNT(coluna) ignora NULL. LEFT JOIN mantém todos da esquerda. DELETE (DML) × TRUNCATE (DDL, esvazia) × DROP (apaga tabela).'],
+['Normalização','1FN = valores atômicos. 2FN = sem dependência parcial de chave composta. 3FN = sem dependência transitiva (não-chave dependendo de não-chave).'],
+['ACID','Atomicidade (tudo ou nada) · Consistência · Isolamento (concorrência sem interferência; "atualização perdida") · Durabilidade. Índice composto: igualdades primeiro, ordenação depois.'],
+['HTTP / REST','GET lê · POST cria (não idempotente) · PUT substitui · PATCH altera parte · DELETE remove. 200 OK · 201 Created · 204 No Content · 400 · 401 não autenticado · 403 sem permissão · 404 · 409 conflito · 429 excesso · 500.'],
+['JSON / JWT','JSON: aspas duplas, sem vírgula sobrando. JWT = header.payload.assinatura; Base64 não é criptografia; quem protege é a assinatura.'],
+['Ágil','PO = valor e backlog. Scrum Master = eficácia do time. Developers = incremento. Daily ≤ 15 min. Sprint ≤ 1 mês. Kanban: limite de WIP, item bloqueado continua contando.'],
+['Git e CI/CD','pull = fetch + merge. revert desfaz sem reescrever histórico. Entrega contínua = aprovação manual antes de produção; implantação contínua = automática. Canary = poucos usuários primeiro; blue-green = troca de ambiente inteiro.'],
+['Segurança','SQL injection → consulta parametrizada. XSS → escapar saída + CSP. CSRF → token anti-CSRF. Controle de acesso validado no <strong>servidor</strong>. OWASP 2021: A01 = Broken Access Control.'],
+['Testes','Unitário · integração · sistema · aceitação. Confirmação = refaz o teste que falhou; regressão = vê se a correção quebrou outra coisa.'],
+['ITIL / SLA','Incidente = restaurar rápido. Problema = causa-raiz. Mudança = autorizar alteração. Requisição = pedido padrão. SLA com cliente; OLA entre equipes internas; UC com fornecedor externo. 99,8% em 30 dias ≈ 86 min de parada.']
+],
+m:['Código: execute linha por linha numa tabelinha, nunca "de cabeça".','Segurança: certa é a que resolve no servidor e na causa; esconder (UUID, ocultar erro, CORS) sozinho está errado.','"Sem reescrever o histórico" → git revert.']},
+
+{id:'t5',n:'Licitações e Convênios da ABDI',p:'8 questões × 0,3 = 2,4 pontos',
+k:[
+['Modalidades','Concorrência · Convite (mín. 5 convidados, 3 dias úteis) · Pregão (bens e serviços comuns, qualquer valor, 5 dias úteis) · Concurso (trabalho técnico/artístico com prêmio) · Leilão (venda). Concorrência, concurso e leilão: 10 dias úteis.'],
+['Limites (RLC)','Engenharia: dispensa até R$ 150 mil; convite até R$ 2,2 milhões. Compras e serviços: dispensa até R$ 80 mil; convite até R$ 760 mil. Acima: concorrência ou pregão.'],
+['Dispensa','Dá para competir, mas o regulamento libera: valor baixo, emergência, licitação deserta/fracassada há menos de 1 ano (mantidas as condições), SaaS do desenvolvedor.'],
+['Inexigibilidade','Não dá para competir: fornecedor exclusivo, serviço técnico de notória especialização, artista consagrado, impulsionamento em redes sociais.'],
+['Habilitação','Jurídica = quem você é. Técnica = o que sabe fazer. Econômico-financeira = quanto aguenta (balanço, falência). Fiscal = se paga o que deve (FGTS, Seguridade). Regra: propostas primeiro, habilitação só do 1º colocado.'],
+['Prazos','Impugnação até 2 dias úteis antes das propostas. Recurso: 5 dias úteis (2 no convite e no pregão), com efeito suspensivo. Orçamento pode ser sigiloso.'],
+['Contratos','Vigência máxima 60 meses. Garantia até 10% (caução, fiança ou seguro, à escolha do contratado). Acréscimo até 25% (50% em reforma). Ata de registro de preços: 12 meses, prorrogável até 36; não obriga a contratar.'],
+['Sanções','Recusa em assinar = descumprimento total → suspensão de até 2 anos. Não participam: empregados, conselheiros e diretores da ABDI.'],
+['Convênio','"Vamos fazer juntos" (interesse recíproco). Concedente dá o dinheiro; convenente executa e presta contas; interveniente consente ou assume obrigação acessória. Modalidades: cooperação técnica e financeira, PDI, patrocínio.'],
+['Regras do convênio','Contrapartida mínima 10% (financeira ou econômica). Rendimentos não contam como contrapartida. Recurso parado deve ser aplicado. Objeto não pode ser alterado. Patrocínio nunca integral. Vedada taxa de administração.'],
+['Irregularidade','20 dias para regularizar → senão rescisão e devolução em 10 dias → senão multa de 10% e 2 anos sem novas parcerias. Documentos guardados por 5 anos após aprovação das contas.']
+],
+m:['"3-5-10": convite, pregão, demais modalidades (dias úteis de aviso).','Engenharia "150 / 2,2 mi"; compras "80 / 760 mil".','Dispensa = poderia competir. Inexigibilidade = impossível competir.']},
+
+{id:'t1',n:'Língua Portuguesa',p:'8 questões × 0,3 = 2,4 pontos',
+k:[
+['Interpretação','Compreender = o que está escrito. Interpretar = o que se conclui com segurança. Pressuposto = sobrevive à negação ("ainda", "voltou a", "só"). Fuja de extrapolação e de "sempre/nunca/apenas".'],
+['Tipos textuais','Narrar (fatos no tempo), descrever (retrato), dissertar-expor (explica), dissertar-argumentar (tese + argumentos), injuntivo (instrui). Gênero = formato social (notícia, e-mail, ofício, edital).'],
+['Conectores','Oposição: mas, porém, contudo, entretanto. Concessão: embora, ainda que. Conclusão: portanto, logo, assim. Causa: porque, já que. Condição: se, caso, desde que + subjuntivo. Finalidade: para que.'],
+['Concordância','"Haver" = existir não vai ao plural (Havia problemas). "Fazer" de tempo também não (Faz dez anos). Verbo + se com sujeito plural concorda (Vendem-se casas); com preposição fica no singular (Precisa-se de técnicos).'],
+['Crase','= a + a. Use se der para trocar por "ao" no masculino. Nunca antes de verbo, masculino, pronome de tratamento ou "uma hora qualquer". Aquele/aquela + verbo que pede "a" → àquele/àquela.'],
+['Pronome átono','Palavra que atrai (não, nunca, que, quando, pronome relativo, conjunção subordinativa) → próclise. Não se começa frase com oblíquo. Futuro sem atrativo → mesóclise (realizar-se-á).'],
+['Vírgula','Nunca entre sujeito e verbo, nem entre verbo e complemento. Separa adjunto deslocado, aposto, vocativo, orações explicativas e conjunções intercaladas.'],
+['Parônimos','Retificar (corrigir) × ratificar (confirmar). Seção (setor) × sessão (reunião) × cessão (ceder). Imigrar (entrar) × emigrar (sair). Infringir (violar) × infligir (aplicar pena). Discrição (reserva) × descrição.']
+],
+m:['Reescrita certa = mesmo sentido + gramática correta; troque "até" por "pelo menos" e erra.','Resposta da FGV costuma estar no texto, com outras palavras.']},
+
+{id:'t4',n:'Serviços Sociais Autônomos, Lei 11.080, Decreto 5.352 e Estatuto',p:'8 questões × 0,3 = 2,4 pontos',
+k:[
+['O que é a ABDI','Serviço social autônomo: pessoa jurídica de <strong>direito privado</strong>, sem fins lucrativos, de interesse coletivo e utilidade pública. Fora da administração direta e indireta. Criação autorizada pela Lei 11.080/2004 e instituída pelo Decreto 5.352/2005.'],
+['Finalidade','Promover a execução de políticas de desenvolvimento industrial, inovação, transformação digital e difusão de tecnologia, gerando empregos (redação da Lei 14.440/2022).'],
+['Pessoal','Regime CLT. Sem concurso público (STF, Tema 569), mas com processo seletivo com edital no DOU, observando impessoalidade, moralidade e publicidade. A DIREX fixa os salários dos empregados.'],
+['Princípios (art. 11)','Legalidade, impessoalidade, moralidade, publicidade e <strong>economicidade</strong> (não é eficiência – isso é o LIMPE da Constituição).'],
+['Conselho Deliberativo','15 membros: 8 do Executivo (MDIC, BNDES, IPEA…) + 7 privados (CNI, Apex, CNC, Sebrae, CUT, IEDI, Anprotec). Mandato 2 anos, 1 recondução, sem remuneração. Fixa a remuneração da Diretoria. Delibera por maioria absoluta com quórum de 2/3; destituir conselheiro exige 2/3.'],
+['Conselho Fiscal','3 membros: 2 do Executivo + 1 da sociedade. Mandato 2 anos, 1 recondução, sem remuneração. Presidente eleito, vedada a recondução. Faltar 3 seguidas ou 6 alternadas sem justificativa = destituição.'],
+['Diretoria-Executiva','Presidente + 2 diretores, nomeados pelo Presidente da República, mandato de 4 anos, exoneráveis a qualquer tempo. Requisitos: superior + 2 anos de gestão (Decreto); 4 anos no Estatuto. Participam dos conselhos sem voto.'],
+['Contrato de gestão','Com o MDIC: metas, prazos, critérios de avaliação. Mínimo 2 anos. Ouvidos Planejamento e Casa Civil antes; publicação no DOU em 15 dias. TCU pode determinar correções "a qualquer tempo".'],
+['Prazos e dinheiro','Relatório ao Executivo até 31/jan; contas ao TCU até 31/mar (após parecer do CF e aprovação do CD). Adicional da Lei 8.029: 85,75% Sebrae, 12,25% Apex, 2% ABDI. Extinta, o patrimônio vai para a União.']
+],
+m:['"3-15-3": Diretoria, Conselho Deliberativo, Conselho Fiscal.','Janeiro = Executivo; março = TCU.','Privadas: CNI, Apex, CNC, Sebrae, CUT, IEDI, Anprotec.']},
+
+{id:'t6',n:'Ética e Conduta; Missão e Atuação',p:'4 questões × 0,3 = 1,2 ponto',
+k:[
+['Regulamento','Resolução do Conselho Deliberativo nº 004/2022. Vale para todos que atuam na ABDI.'],
+['Vedações-chave','Nepotismo (parente até o 3º grau em cargo de confiança sob chefia imediata). Assédio moral (humilhação repetida) e sexual. Trabalhar para fornecedor ou parceiro da ABDI, mesmo fora do expediente. Usar informação privilegiada.'],
+['Presentes','Só brindes sem valor comercial. Presente que não pôde ser recusado vai para a Gestão de Pessoas, que faz sorteio.'],
+['Palestras','Comunicar antes ao gestor; se usar informação da ABDI, autorização do gestor <strong>e</strong> do diretor.'],
+['Canais','Chefia imediata (processos) · Gestão de Pessoas (relacionamento) · Comitê de Governança, Integridade e Riscos (dúvidas sobre o Regulamento) · Ouvidoria (denúncias).'],
+['Planejamento 2024–2029','Visão: ser referência na promoção de soluções inovadoras, sustentáveis e inclusivas do setor produtivo. Valores CCIVE: Cooperação, Compromisso com a competitividade, Inovação, Valorização humana, Ética e transparência.'],
+['Mapa estratégico','Só duas perspectivas: Impacto para o setor produtivo (ações para fora: indústrias, políticas) e Excelência na gestão (ações internas: pessoas, governança, integridade).']
+],
+m:['Em ética, a resposta mais prudente costuma ser a certa.','Beneficiário externo → Impacto; interno → Excelência na gestão.']},
+
+{id:'t2',n:'Raciocínio Lógico',p:'6 questões × 0,3 = 1,8 ponto',
+k:[
+['Conectivos','E (∧): só V se as duas forem V. OU (∨): só F se as duas forem F. Se… então (→): só F em V→F. Se e somente se (↔): V quando iguais. Ou… ou (⊻): V quando diferentes.'],
+['Negações','Não (p e q) = não p ou não q. Não (p ou q) = não p e não q. Não (p → q) = p e não q (MANÉ). Todo → algum não. Nenhum → algum. Algum → nenhum.'],
+['Equivalências','p → q = ~q → ~p (contrapositiva) = ~p ou q (NEYMAR). Recíproca e inversa NÃO são equivalentes.'],
+['Argumentos','Modus ponens: p→q, p, logo q. Modus tollens: p→q, ~q, logo ~p. Comece pela proposição simples e vá descendo a cadeia.'],
+['Quantificadores','Desenhe diagramas: "Todo A é B" = A dentro de B. "Algum A é B" = interseção com pelo menos um elemento.'],
+['Aritmética','Aumentos e descontos seguidos multiplicam fatores: +10% e −10% = 1,1 × 0,9 = 0,99 (−1%). Arredonde caixas e placas para cima.'],
+['Contagem','Ordem importa → arranjo/permutação. Não importa → combinação C(n,p). "Pelo menos um" → total menos o caso "nenhum".'],
+['Fila','Pessoas = à frente + atrás + 1. Posição pelos dois lados: soma − 1.']
+],
+m:['Só o "se… então" tem uma única linha falsa: V → F.','Tabela de hipóteses em verdade/mentira: teste um suspeito por vez.']},
+
+{id:'t3',n:'Informática e Legislação Digital',p:'6 questões × 0,3 = 1,8 ponto',
+k:[
+['Excel','=SE(teste; se V; se F). PROCV(valor; tabela; coluna; FALSO = exato) procura na 1ª coluna; não achou = #N/D. $A$1 trava tudo; A$1 trava a linha. Ordem: parênteses, potência, × ÷, + −. SUBTOTAL 9 ignora o que o filtro escondeu; 109 também ignora o oculto à mão.'],
+['Word','Sumário automático lê <strong>estilos</strong> de título. Retrato e paisagem no mesmo documento: quebra de seção.'],
+['Windows','Arrastar na mesma unidade = mover; entre unidades = copiar (Ctrl força cópia, Shift força mover). Pendrive e rede não usam Lixeira. Win+E Explorador, Win+D área de trabalho, Win+L bloquear, Win+I Configurações, Ctrl+Shift+Esc Gerenciador.'],
+['E-mail','Cco não aparece para os outros nem recebe o "Responder a todos".'],
+['Ameaças','Vírus (precisa de hospedeiro), worm (espalha sozinho pela rede), cavalo de troia (disfarce), spyware (espiona), ransomware (sequestra arquivos), phishing (isca por mensagem), pharming (DNS adulterado).'],
+['Defesa','Firewall filtra tráfego; antivírus remove malware. MFA = fatores de tipos diferentes: sabe (senha), tem (celular), é (biometria). Backup diferencial = completo + último; incremental = completo + todos em ordem. Sincronizar não é backup.'],
+['Nuvem e IA','SaaS = software pronto; PaaS = plataforma; IaaS = infraestrutura. Compartilhe com o menor privilégio. IA generativa alucina: não insira dados pessoais e revise na fonte.'],
+['LAI (12.527)','Não se exige motivo do pedido. Prazo 20 dias + 10. Sigilo: reservada 5, secreta 15, ultrassecreta 25 anos; informação pessoal até 100.'],
+['Outras leis','12.737 = crime de invadir dispositivo (CP art. 154-A), conectado ou não à rede. Marco Civil: neutralidade de rede; registros de conexão 1 ano, de aplicação 6 meses. LGPD: titular, controlador, operador, encarregado; dado sensível inclui biometria e religião; princípio da necessidade; multa até 2% do faturamento, limitada a R$ 50 milhões por infração (ANPD).']
+],
+m:['"5-15-25" na LAI.','"Conexão é mais Comprido" (1 ano × 6 meses).']}
+];
+
+const esc=s=>s;
+document.getElementById('temas').innerHTML=T.map(t=>`<section class="band tema" id="${t.id}"><div class="wrap">
+<h2>${t.n}</h2><span class="pts">${t.p}</span>
+<div class="scroll"><table class="stack"><thead><tr><th>Assunto</th><th>O essencial</th></tr></thead><tbody>
+${t.k.map(([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join('')}</tbody></table></div>
+<div class="mac"><h3>Macetes</h3><ul>${t.m.map(x=>`<li>${x}</li>`).join('')}</ul></div><button class="go" data-sim="${t.id}">Fazer o simulado de ${t.n}</button>
+</div></section>`).join('');
+
+const C=[
+['TI','Qual código HTTP indica "autenticado, mas sem permissão"?','403 Forbidden. O 401 é "não autenticado".'],
+['TI','POST, PUT ou PATCH: qual não é idempotente?','POST – repetir cria outro recurso. Solução: chave de idempotência.'],
+['TI','WHERE ou HAVING para filtrar COUNT(*) > 5?','HAVING, junto com GROUP BY. WHERE não aceita agregação.'],
+['TI','Dependência transitiva viola qual forma normal?','3FN.'],
+['TI','Pilha ou fila: qual é LIFO?','Pilha (último a entrar, primeiro a sair).'],
+['TI','Busca binária em 1.024 elementos: quantos passos no pior caso?','10 (log₂ 1024).'],
+['TI','Desfazer um commit na main compartilhada sem reescrever o histórico?','git revert.'],
+['TI','Entrega contínua × implantação contínua?','Entrega tem aprovação manual antes de produção; implantação vai sozinha.'],
+['TI','Duas transações gravam o mesmo saldo e uma atualização se perde. Qual propriedade ACID falhou?','Isolamento.'],
+['TI','Defesa principal contra SQL injection?','Consulta parametrizada (prepared statement).'],
+['TI','«include» ou «extend»: qual é opcional?','«extend».'],
+['TI','Ajustar o sistema porque o sistema operacional mudou é manutenção…','Adaptativa.'],
+['TI','Pedido de acesso a uma pasta de rede na ITIL é…','Requisição de serviço (nada quebrou).'],
+['TI','Acordo entre equipes internas do mesmo provedor?','OLA. Com o cliente é SLA; com fornecedor externo, UC (contrato de apoio).'],
+['TI','Flexbox ou Grid para layout em linhas e colunas ao mesmo tempo?','Grid.'],
+['TI','Quem ordena o Product Backlog?','Product Owner.'],
+['Licitações','Prazos de aviso: convite, pregão, concorrência?','3, 5 e 10 dias úteis.'],
+['Licitações','Limite de dispensa por valor para compras?','R$ 80 mil. Engenharia: R$ 150 mil.'],
+['Licitações','Teto do convite para engenharia?','R$ 2,2 milhões.'],
+['Licitações','Artista consagrado: dispensa ou inexigibilidade?','Inexigibilidade.'],
+['Licitações','Licitação deserta há 4 meses, mesmas condições: como contratar?','Dispensa.'],
+['Licitações','Garantia contratual máxima?','10%, modalidade à escolha do contratado.'],
+['Licitações','Vigência máxima do contrato?','60 meses.'],
+['Licitações','Acréscimo máximo num contrato de R$ 400 mil (não reforma)?','25% = R$ 100 mil.'],
+['Licitações','Prazo de recurso no pregão?','2 dias úteis (regra geral 5), com efeito suspensivo.'],
+['Licitações','FGTS e Seguridade Social entram em qual habilitação?','Regularidade fiscal.'],
+['Convênios','Contrapartida mínima?','10%, financeira ou econômica; rendimentos não contam.'],
+['Convênios','Quem dá o dinheiro e quem executa?','Concedente dá; convenente executa e presta contas.'],
+['Convênios','Prazo para regularizar irregularidade?','20 dias.'],
+['ABDI','Composição de Diretoria, Conselho Deliberativo e Conselho Fiscal?','3 – 15 – 3.'],
+['ABDI','Quem fixa a remuneração da Diretoria-Executiva?','O Conselho Deliberativo.'],
+['ABDI','Quem fixa os salários dos empregados?','A Diretoria-Executiva, dentro do contrato de gestão.'],
+['ABDI','Mandato de conselheiro e de diretor?','Conselhos: 2 anos, 1 recondução. Diretoria: 4 anos.'],
+['ABDI','Prazos: relatório ao Executivo e contas ao TCU?','31 de janeiro e 31 de março.'],
+['ABDI','Princípio da Lei 11.080 que não está no LIMPE?','Economicidade.'],
+['ABDI','Parcela do adicional da Lei 8.029 que vai para a ABDI?','2%.'],
+['ABDI','Para onde vai o patrimônio se a ABDI for extinta?','Para a União.'],
+['ABDI','Destituir conselheiro do Conselho Deliberativo exige qual quórum?','Dois terços.'],
+['Ética','Presente que chegou pelo correio e não pôde ser recusado?','Vai para a Gestão de Pessoas, que faz sorteio.'],
+['Ética','Canal para denúncias?','Ouvidoria.'],
+['Ética','Valores do Planejamento 2024–2029?','CCIVE: Cooperação, Compromisso com a competitividade, Inovação, Valorização humana, Ética e transparência.'],
+['Ética','Capacitar os empregados da ABDI pertence a qual perspectiva?','Excelência na gestão.'],
+['Português','"Haviam muitos problemas" está certo?','Não: Havia muitos problemas.'],
+['Português','"Precisam-se de técnicos" está certo?','Não: Precisa-se de técnicos (verbo com preposição fica no singular).'],
+['Português','Crase antes de "partir"?','Nunca antes de verbo.'],
+['Português','"Nunca esqueceu-se" ou "Nunca se esqueceu"?','Nunca se esqueceu (nunca atrai o pronome).'],
+['Português','Retificar ou ratificar para "corrigir"?','Retificar.'],
+['Lógica','Negação de "Se chove, então molha"?','Chove e não molha (MANÉ).'],
+['Lógica','Equivalente de "Se p, então q"?','Se não q, então não p; ou: não p ou q.'],
+['Lógica','Negação de "Todo contrato foi fiscalizado"?','Algum contrato não foi fiscalizado.'],
+['Lógica','+10% e depois −10%?','Fica 1% menor (1,1 × 0,9 = 0,99).'],
+['Informática','Prazos de sigilo da LAI?','5, 15 e 25 anos (reservada, secreta, ultrassecreta).'],
+['Informática','Guarda de registros no Marco Civil?','Conexão 1 ano; aplicação 6 meses.'],
+['Informática','Multa máxima da LGPD?','2% do faturamento, até R$ 50 milhões por infração.'],
+['Informática','Worm ou vírus: qual se espalha sozinho?','Worm.'],
+['Informática','Backup diferencial: o que restaurar?','O completo + o último diferencial.'],
+['Informática','Fórmula =2+3*2^2?','14.']
+];
+const fil=document.getElementById('fil'),K='abdiCards1';
+const cats=['Todos',...new Set(C.map(c=>c[0]))];
+fil.innerHTML=cats.map(c=>`<option>${c}</option>`).join('');
+let known={};try{known=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+let queue=[],cur=null;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(known))}catch(e){}};
+function build(){const f=fil.value;queue=C.map((c,i)=>i).filter(i=>(f==='Todos'||C[i][0]===f)&&!known[i]);for(let i=queue.length-1;i>0;i--){const j=(i*7+3)%(i+1);[queue[i],queue[j]]=[queue[j],queue[i]]}next()}
+function next(){const card=document.getElementById('card');card.classList.remove('open');
+const f=fil.value,tot=C.filter(c=>f==='Todos'||c[0]===f).length,ok=C.filter((c,i)=>(f==='Todos'||c[0]===f)&&known[i]).length;
+document.getElementById('cnt').textContent=`${ok} de ${tot} dominadas`;document.getElementById('pbar').style.width=(tot?ok/tot*100:0)+'%';
+cur=queue.shift();if(cur===undefined){document.getElementById('ctag').textContent='Parabéns';document.getElementById('cq').textContent='Você dominou todas as fichas deste filtro.';document.getElementById('ca').textContent='Toque em Recomeçar para treinar de novo.';return}
+const [t,q,a]=C[cur];document.getElementById('ctag').textContent=t;document.getElementById('cq').textContent=q;document.getElementById('ca').textContent=a}
+const card=document.getElementById('card');
+card.addEventListener('click',()=>card.classList.toggle('open'));
+card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.classList.toggle('open')}});
+document.getElementById('bok').onclick=()=>{if(cur!==undefined){known[cur]=1;save()}next()};
+document.getElementById('bno').onclick=()=>{if(cur!==undefined)queue.splice(Math.min(3,queue.length),0,cur);next()};
+document.getElementById('bskip').onclick=()=>{if(cur!==undefined)queue.push(cur);next()};
+document.getElementById('brst').onclick=()=>{known={};save();build()};
+fil.onchange=build;
+build();
+}
+</script>
+<script>
+{
+let D=null,sim=null,ord=[],pos=0,score=0,answered=false;
+const picks=document.getElementById('picks'),qa=document.getElementById('qarea'),K='abdiSim1';
+let best={};try{best=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+function drawPicks(){picks.innerHTML=D.sims.map(s=>`<button data-id="${s.id}" class="${sim&&sim.id===s.id?'on':''}">${s.n} · ${s.q.length}${best[s.id]!=null?' · recorde '+best[s.id]+'%':''}</button>`).join('')}
+function start(id){sim=D.sims.find(s=>s.id===id);if(!sim)return;ord=sim.q.map((_,i)=>i);for(let i=ord.length-1;i>0;i--){const j=(i*5+id.charCodeAt(1))%(i+1);[ord[i],ord[j]]=[ord[j],ord[i]]}pos=0;score=0;drawPicks();show();document.getElementById('simulado').scrollIntoView({behavior:'smooth'})}
+function show(){answered=false;if(pos>=ord.length){const p=Math.round(score/ord.length*100);if(best[sim.id]==null||p>best[sim.id]){best[sim.id]=p;try{localStorage.setItem(K,JSON.stringify(best))}catch(e){}}drawPicks();
+qa.innerHTML=`<div class="qbox res"><div class="big">${score} de ${ord.length}</div><p>${p}% de acertos em ${sim.n}. ${p>=70?'Ótimo, você está pronto(a) nesta matéria.':p>=50?'Passaria, mas revise o resumo e as explicações das que errou.':'Volte ao capítulo da apostila e refaça.'}</p><button class="ok" id="again">Refazer</button></div>`;document.getElementById('again').onclick=()=>start(sim.id);return}
+const q=sim.q[ord[pos]];
+qa.innerHTML=`<div class="qbox"><div class="qhead"><span>${sim.n}</span><span>Questão ${pos+1} de ${ord.length} · acertos ${score}</span></div>
+${q.t?`<details class="txt"><summary>Ler o texto de apoio</summary>${D.textos[q.t]}</details>`:''}
+<div class="qtext">${q.s}</div><ol class="alts">${q.o.map((o,i)=>`<li><button data-i="${i}"><b>${'ABCDE'[i]}</b><span>${o}</span></button></li>`).join('')}</ol><div id="fb"></div></div>`}
+function answer(i){if(answered)return;answered=true;const q=sim.q[ord[pos]],ok=i===q.a;if(ok)score++;
+qa.querySelectorAll('.alts button').forEach(b=>{const k=+b.dataset.i;b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===i)b.classList.add('wrong');
+if(q.x&&q.x[k]){const d=document.createElement('div');const t=q.x[k].replace(/^(Correta|Errada):\s*/,'');d.className='why '+(k===q.a?'c':'e');d.innerHTML='<b>'+(k===q.a?'✔ Certa: ':'✘ Errada: ')+'</b>';d.appendChild(document.createTextNode(t));b.parentNode.appendChild(d)}});
+document.getElementById('fb').innerHTML=`<div class="exp"><div class="verd ${ok?'ok':'bad'}">${ok?'Acertou!':'Errou. A resposta é '+'ABCDE'[q.a]+'.'}</div>${q.x?'<p style="margin:0">Veja acima, embaixo de cada alternativa, por que ela está certa ou errada.</p><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;min-height:32px">Comentário completo do professor</summary>'+q.e+'</details>':q.e}</div><button class="ok" id="nx" style="margin-top:12px;width:100%">${pos+1<ord.length?'Próxima questão':'Ver resultado'}</button>`;
+document.getElementById('nx').onclick=()=>{pos++;show();document.getElementById('simulado').scrollIntoView({behavior:'smooth'})}}
+picks.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)start(b.dataset.id)});
+qa.addEventListener('click',e=>{const b=e.target.closest('.alts button');if(b)answer(+b.dataset.i)});
+document.getElementById('temas').addEventListener('click',e=>{const b=e.target.closest('button[data-sim]');if(b&&D)start(b.dataset.sim)});
+fetch('sim.json').then(r=>r.json()).then(j=>{D=j;drawPicks();qa.innerHTML='<p class="sub">Toque numa matéria acima para começar. Comece por TI, que vale mais da metade da prova.</p>'}).catch(()=>{picks.innerHTML='<span class="sub">Não foi possível carregar as questões. Recarregue a página.</span>'});
+}
+</script>
+<script>(()=>{const D=[["2026-12-24", "est", ["TI · Cap. 1 (parte 1/3): Engenharia de software: ciclo de vida, processos, engenharia de requisitos e UML", "Português · Cap. 1: Como ler um texto como a FGV: compreensão, interpretação, inferência, pressuposto e extrapolação", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2026-12-25", "est", ["TI · Cap. 1 (parte 2/3): Engenharia de software: ciclo de vida, processos, engenharia de requisitos e UML", "Lógica · Cap. 1: Proposições simples e compostas e conectivos lógicos", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2026-12-26", "est", ["TI · Cap. 1 (parte 3/3): Engenharia de software: ciclo de vida, processos, engenharia de requisitos e UML", "Informática · Cap. 1: Hardware, software, periféricos, armazenamento, arquivos, pastas e extensões", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2026-12-27", "rev", ["Revisão da semana: releia os resumos e macetes do que estudou", "Flashcards das matérias da semana", "Simulado (no site) das matérias da semana; anote os erros"]], ["2026-12-28", "est", ["TI · Cap. 2 (parte 1/3): Arquitetura de software, padrões de projeto, microsserviços, documentação, manutenção e evolução", "ABDI: Lei e Estatuto · Cap. 1: Estado, administração direta e indireta, terceiro setor e paraestatais: onde ficam os Serviços Sociais Autônomos", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2026-12-29", "est", ["TI · Cap. 2 (parte 2/3): Arquitetura de software, padrões de projeto, microsserviços, documentação, manutenção e evolução", "Ética e Planejamento · Cap. 1: Ética, moral, integridade e compliance: base conceitual", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2026-12-30", "est", ["TI · Cap. 2 (parte 3/3): Arquitetura de software, padrões de projeto, microsserviços, documentação, manutenção e evolução", "Português · Cap. 2: Tipos e gêneros textuais", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2026-12-31", "est", ["TI · Cap. 3 (parte 1/3): Lógica de programação, algoritmos e estruturas de dados", "Lógica · Cap. 2: Tabelas-verdade, tautologia, contradição e contingência", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-01", "est", ["TI · Cap. 3 (parte 2/3): Lógica de programação, algoritmos e estruturas de dados", "Informática · Cap. 2: Windows 10 e 11: área de trabalho, arquivos, configurações, pesquisa, impressão, atalhos e acessibilidade", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-02", "est", ["TI · Cap. 3 (parte 3/3): Lógica de programação, algoritmos e estruturas de dados", "ABDI: Lei e Estatuto · Cap. 2: Natureza jurídica, características, finalidade e controle dos Serviços Sociais Autônomos (doutrina e STF)", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-03", "rev", ["Revisão da semana: releia os resumos e macetes do que estudou", "Flashcards das matérias da semana", "Simulado (no site) das matérias da semana; anote os erros"]], ["2027-01-04", "est", ["TI · Cap. 4 (parte 1/3): Programação orientada a objetos; Java, PHP, JavaScript e Node.js", "Ética e Planejamento · Cap. 2: Regulamento de Ética e Conduta da ABDI (Res. CD 004/2022): objetivo, aplicabilidade, valores e princípios (arts. 1º a 3º)", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-05", "est", ["TI · Cap. 4 (parte 2/3): Programação orientada a objetos; Java, PHP, JavaScript e Node.js", "Português · Cap. 3: Ortografia oficial, acentuação, hífen, parônimos e homônimos", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-06", "est", ["TI · Cap. 4 (parte 3/3): Programação orientada a objetos; Java, PHP, JavaScript e Node.js", "Lógica · Cap. 3: Equivalências e negações lógicas", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-07", "est", ["TI · Cap. 5 (parte 1/3): HTML5, CSS3 e desenvolvimento web responsivo", "Informática · Cap. 3: Microsoft 365: Word, Excel, PowerPoint e Outlook", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-08", "est", ["TI · Cap. 5 (parte 2/3): HTML5, CSS3 e desenvolvimento web responsivo", "ABDI: Lei e Estatuto · Cap. 3: Lei 11.080/2004 comentada artigo por artigo, com as alterações da Lei 14.440/2022", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-09", "est", ["TI · Cap. 5 (parte 3/3): HTML5, CSS3 e desenvolvimento web responsivo", "Ética e Planejamento · Cap. 3: Direitos, deveres e vedações dos profissionais da ABDI (arts. 4º a 6º)", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-10", "rev", ["Revisão da semana: releia os resumos e macetes do que estudou", "Flashcards das matérias da semana", "Simulado (no site) das matérias da semana; anote os erros"]], ["2027-01-11", "est", ["TI · Cap. 6 (parte 1/3): Banco de dados: modelagem, modelo relacional, normalização, SQL, transações, índices e otimização", "Português · Cap. 4: Coesão textual: referenciação, substituição, repetição e conectores", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-12", "est", ["TI · Cap. 6 (parte 2/3): Banco de dados: modelagem, modelo relacional, normalização, SQL, transações, índices e otimização", "Lógica · Cap. 4: Diagramas lógicos, quantificadores e lógica de primeira ordem", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-13", "est", ["TI · Cap. 6 (parte 3/3): Banco de dados: modelagem, modelo relacional, normalização, SQL, transações, índices e otimização", "Informática · Cap. 4: LibreOffice 7.x: Writer, Calc e Impress", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-14", "est", ["TI · Cap. 7 (parte 1/3): APIs REST, HTTP/HTTPS, JSON/XML, autenticação e segurança de APIs; Scrum, Kanban, Git e CI/CD", "ABDI: Lei e Estatuto · Cap. 4: Decreto 5.352/2005 comentado artigo por artigo", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-15", "est", ["TI · Cap. 7 (parte 2/3): APIs REST, HTTP/HTTPS, JSON/XML, autenticação e segurança de APIs; Scrum, Kanban, Git e CI/CD", "Ética e Planejamento · Cap. 4: Critérios de conduta: mídias sociais, confidencialidade, propriedade intelectual, recursos institucionais, doações e patrocínios (arts. 7º a 11)", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-16", "est", ["TI · Cap. 7 (parte 3/3): APIs REST, HTTP/HTTPS, JSON/XML, autenticação e segurança de APIs; Scrum, Kanban, Git e CI/CD", "Português · Cap. 5: Classes de palavras e emprego de tempos e modos verbais", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-17", "rev", ["Revisão da semana: releia os resumos e macetes do que estudou", "Flashcards das matérias da semana", "Simulado (no site) das matérias da semana; anote os erros"]], ["2027-01-18", "est", ["TI · Cap. 8 (parte 1/3): Qualidade e segurança de software (testes, OWASP Top 10, controle de acesso, LGPD) e sustentação (ITIL, SLA, homologação, contratos)", "Lógica · Cap. 5: Lógica de argumentação: analogias, inferências, deduções e validade", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-19", "est", ["TI · Cap. 8 (parte 2/3): Qualidade e segurança de software (testes, OWASP Top 10, controle de acesso, LGPD) e sustentação (ITIL, SLA, homologação, contratos)", "Informática · Cap. 5: Internet, intranet, navegadores Chrome, Firefox e Edge, busca, webmail e correio eletrônico", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-20", "est", ["TI · Cap. 8 (parte 3/3): Qualidade e segurança de software (testes, OWASP Top 10, controle de acesso, LGPD) e sustentação (ITIL, SLA, homologação, contratos)", "ABDI: Lei e Estatuto · Cap. 5: Estatuto Social da ABDI comentado", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-21", "est", ["Licitações e Convênios · Cap. 1 (parte 1/2): Por que licitar: princípios e disposições gerais do Regulamento de Licitações e Contratos da ABDI", "Ética e Planejamento · Cap. 5: Conflito de interesses: atividades paralelas, políticas, sindicais e religiosas, relacionamentos, brindes, presentes, eventos e informação privilegiada (arts. 12 a 17)", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-22", "est", ["Licitações e Convênios · Cap. 1 (parte 2/2): Por que licitar: princípios e disposições gerais do Regulamento de Licitações e Contratos da ABDI", "Português · Cap. 6: Período composto: coordenação, subordinação e pontuação", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-23", "est", ["Licitações e Convênios · Cap. 2 (parte 1/2): Modalidades e procedimentos licitatórios no RLC da ABDI", "Lógica · Cap. 6: Problemas de associação, verdade e mentira, sequências e padrões", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-24", "rev", ["Revisão da semana: releia os resumos e macetes do que estudou", "Flashcards das matérias da semana", "Simulado (no site) das matérias da semana; anote os erros"]], ["2027-01-25", "est", ["Licitações e Convênios · Cap. 2 (parte 2/2): Modalidades e procedimentos licitatórios no RLC da ABDI", "Informática · Cap. 6: Segurança da informação: malwares, phishing, golpes, antivírus, firewall, backup e autenticação", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-26", "est", ["Licitações e Convênios · Cap. 3 (parte 1/2): Critérios de julgamento, habilitação, impugnações e recursos", "ABDI: Lei e Estatuto · Cap. 6: Governança da ABDI: Conselho Deliberativo, Conselho Fiscal e Diretoria-Executiva", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-27", "est", ["Licitações e Convênios · Cap. 3 (parte 2/2): Critérios de julgamento, habilitação, impugnações e recursos", "Ética e Planejamento · Cap. 6: Descumprimento, medidas disciplinares, comunicação de irregularidades, denúncias e gestão do Regulamento (arts. 18 a 25)", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-28", "est", ["Licitações e Convênios · Cap. 4 (parte 1/2): Contratação direta: dispensa e inexigibilidade no RLC da ABDI", "Português · Cap. 7: Concordância verbal e nominal, regência e crase", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-29", "est", ["Licitações e Convênios · Cap. 4 (parte 2/2): Contratação direta: dispensa e inexigibilidade no RLC da ABDI", "Lógica · Cap. 7: Problemas aritméticos: porcentagem, razão, proporção, regra de três e frações", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-30", "est", ["Licitações e Convênios · Cap. 5 (parte 1/2): Contratos: formalização, execução, fiscalização, garantias, alteração e extinção", "Informática · Cap. 7: Computação em nuvem e Inteligência Artificial generativa: uso responsável e boas práticas", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-01-31", "rev", ["Revisão da semana: releia os resumos e macetes do que estudou", "Flashcards das matérias da semana", "Simulado (no site) das matérias da semana; anote os erros"]], ["2027-02-01", "est", ["Licitações e Convênios · Cap. 5 (parte 2/2): Contratos: formalização, execução, fiscalização, garantias, alteração e extinção", "ABDI: Lei e Estatuto · Cap. 7: Contrato de gestão, patrimônio, receitas, supervisão, controle e prestação de contas ao TCU", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-02-02", "est", ["Licitações e Convênios · Cap. 6 (parte 1/2): Sanções e responsabilidades contratuais", "Ética e Planejamento · Cap. 7: Planejamento Estratégico 2024–2029 da ABDI: missão, visão, valores, diretrizes e objetivos", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-02-03", "est", ["Licitações e Convênios · Cap. 6 (parte 2/2): Sanções e responsabilidades contratuais", "Português · Cap. 8: Colocação pronominal, reescrita de frases e significação das palavras", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-02-04", "est", ["Licitações e Convênios · Cap. 7 (parte 1/2): Regulamento de Convênios: conceitos, partícipes, modalidades, celebração, plano de trabalho, habilitação e contrapartida", "Lógica · Cap. 8: Problemas geométricos, matriciais, contagem e probabilidade", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-02-05", "est", ["Licitações e Convênios · Cap. 7 (parte 2/2): Regulamento de Convênios: conceitos, partícipes, modalidades, celebração, plano de trabalho, habilitação e contrapartida", "Informática · Cap. 8: Legislação: LAI (Lei 12.527/2011), Delitos Informáticos (Lei 12.737/2012), Marco Civil (Lei 12.965/2014) e LGPD (Lei 13.709/2018)", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-02-06", "est", ["Licitações e Convênios · Cap. 8 (parte 1/2): Convênios: execução, acompanhamento, fiscalização, alterações e prestação de contas", "ABDI: Lei e Estatuto · Cap. 8: Quadros comparativos, pegadinhas e superbateria de questões dos institucionais de criação da ABDI", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-02-07", "rev", ["Revisão da semana: releia os resumos e macetes do que estudou", "Flashcards das matérias da semana", "Simulado (no site) das matérias da semana; anote os erros"]], ["2027-02-08", "est", ["Licitações e Convênios · Cap. 8 (parte 2/2): Convênios: execução, acompanhamento, fiscalização, alterações e prestação de contas", "Ética e Planejamento · Cap. 8: Atuação institucional da ABDI: desenvolvimento industrial, inovação, transformação digital, difusão tecnológica, competitividade e sustentabilidade", "Faça as questões do fim de cada capítulo e corrija pela explicação"]], ["2027-02-09", "fin", ["TI caps. 1 a 4: revisão dos resumos e macetes", "Simulado de TI (no site)"]], ["2027-02-10", "fin", ["TI caps. 5 a 8: revisão dos resumos e macetes", "Refaça as questões de TI que errou"]], ["2027-02-11", "fin", ["Licitações e Convênios: revisão geral", "Simulado de Licitações"]], ["2027-02-12", "fin", ["Português: revisão geral", "Simulado de Português"]], ["2027-02-13", "fin", ["ABDI: Lei 11.080, Decreto 5.352 e Estatuto: revisão", "Simulado ABDI: Lei e Estatuto"]], ["2027-02-14", "fin", ["Lógica: revisão das fórmulas e tipos de questão", "Simulado de Lógica"]], ["2027-02-15", "fin", ["Informática e legislação (LAI, LGPD, Marco Civil): revisão", "Simulado de Informática"]], ["2027-02-16", "fin", ["Ética e Planejamento Estratégico: revisão", "Simulado de Ética"]], ["2027-02-17", "fin", ["Pontos fracos: volte aos capítulos onde mais errou", "Refaça as questões que errou nos simulados"]], ["2027-02-18", "fin", ["Simulado geral: todas as matérias, cronometrado (4h)", "Corrija e revise cada erro"]], ["2027-02-19", "fin", ["Todos os flashcards + macetes da FGV de todas as matérias", "Revisão rápida de TI (maior peso: 13 dos 25 pontos)"]], ["2027-02-20", "vesp", ["Véspera: só flashcards leves, nada de conteúdo novo", "Separe documento, caneta preta transparente e confira o local e horário da prova", "Durma cedo. Amanhã é a prova (21/02)!"]]],K='abdiCrono1',S=JSON.parse(localStorage.getItem(K)||'{}'),L=document.getElementById('clist');
+const W=['dom','seg','ter','qua','qui','sex','sáb'],M=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],N={est:'Estudo',rev:'Revisão',fin:'Reta final',vesp:'Véspera'};
+const t=new Date(),hoje=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');let sem=-1,box;
+D.forEach(([d,k,it],i)=>{const w=Math.floor(i/7);if(w!==sem){sem=w;box=document.createElement('div');box.className='cw';box.innerHTML='<h3>Semana '+(w+1)+'</h3>';L.appendChild(box)}
+const x=new Date(d+'T12:00'),c=document.createElement('label');c.className='cd'+(S[d]?' ok':'')+(d===hoje?' hoje':'');c.id='d'+d;
+c.innerHTML='<input type="checkbox"'+(S[d]?' checked':'')+'><div><b>'+W[x.getDay()]+', '+x.getDate()+' '+M[x.getMonth()]+'</b><span class="tag">'+N[k]+'</span>'+(d===hoje?'<span class="tag h">HOJE</span>':'')+'<ul>'+it.map(s=>'<li>'+s+'</li>').join('')+'</ul></div>';
+c.querySelector('input').onchange=e=>{e.target.checked?S[d]=1:delete S[d];localStorage.setItem(K,JSON.stringify(S));c.classList.toggle('ok',e.target.checked);up()};box.appendChild(c)});
+function up(){const n=Object.keys(S).length;document.getElementById('cbar').style.width=(100*n/D.length)+'%';document.getElementById('ctxt').textContent=n+' de '+D.length+' dias concluídos'}up();
+document.getElementById('chj').onclick=()=>{const e=document.getElementById('d'+hoje)||document.getElementById('d'+(hoje<D[0][0]?D[0][0]:D[D.length-1][0]));e.scrollIntoView({behavior:'smooth',block:'center'})}})()</script>
+</body>
+</html>
