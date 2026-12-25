@@ -9,8 +9,9 @@ Skill que ensina o Claude a produzir, **sozinho e sempre com a mesma qualidade**
 | Apostila em `.md` | Escrita por um "docente PhD": do zero, com analogias, figuras Mermaid, exemplos resolvidos, macetes, 20+ questões por capítulo e gabarito comentado **alternativa por alternativa** |
 | PDFs por tema | A4, capa, diagramas renderizados (centenas de páginas por tema) |
 | Resumão visual | Página única para celular, tema claro, com barras de peso, flashcards e mapas |
+| Mapas mentais | Um por capítulo, com ramos coloridos. Ao tocar em cada item aparece uma frase explicando o que ele é. O **modo memória** esconde os detalhes para você testar se lembra |
 | Simulados | Por matéria; ao responder, cada alternativa mostra **✔ por que é certa** ou **✘ por que está errada** |
-| Cronograma | Um cartão por dia até a véspera da prova, com caixinha para marcar e barra de progresso |
+| Cronograma | Um cartão por dia até a véspera da prova, com **tempo em minutos** de cada tarefa, **quais questões fazer** (ex.: 1 a 10), caixinha para marcar e barra de progresso |
 | Publicação | GitHub Pages + artifact do Claude |
 
 > Caso real que originou a skill: ABDI 2026 (banca FGV, Analista de TI): 56 capítulos, cerca de 1,1 milhão de palavras, 2.955 páginas em PDF, 225 questões de simulado e cronograma de 59 dias. Site de exemplo: https://lais666.github.io/revisao_conhecimentos/
@@ -29,7 +30,8 @@ flowchart LR
   V1 --> PDF[Fase 3: PDFs por tema]
   V1 --> RES[Fase 4: Resumão mobile]
   RES --> SIM[Fase 5: Simulados + explicação por alternativa]
-  SIM --> CR[Fase 6: Cronograma diário]
+  SIM --> MM[Fase 5b: Mapas mentais + frase por item]
+  MM --> CR[Fase 6: Cronograma diário]
   CR --> PUB[Fase 7: GitHub Pages + Artifact]
 ```
 
@@ -39,8 +41,9 @@ flowchart LR
 4. **Fase 3, PDF.** `md2pdf.py` gera um PDF por tema com Edge ou Chrome headless e confere que nenhum diagrama ficou quebrado.
 5. **Fase 4, resumão.** Página leve para revisar no celular.
 6. **Fase 5, simulados.** `sim.json`, um agente por matéria escreve a explicação de cada alternativa e `check_sim.py` confere que a explicação "Correta" bate com o gabarito em todas as questões.
-7. **Fase 6, cronograma.** `cronograma.py` distribui os capítulos até a véspera: matéria de maior peso todo dia, domingo de revisão e reta final só com revisão e simulados.
-8. **Fase 7, publicação.** Repositório GitHub, Pages e artifact, sempre atualizando os mesmos.
+7. **Fase 5b, mapas mentais.** `mapas_mentais.py extrair` lê o mapa mental de cada capítulo, um agente por matéria escreve uma frase para cada item, `mapas_mentais.py inserir` junta tudo na página e confere que nenhum item ficou sem frase.
+8. **Fase 6, cronograma.** `cronograma.py` distribui os capítulos até a véspera: matéria de maior peso todo dia, domingo de revisão e reta final só com revisão e simulados.
+9. **Fase 7, publicação.** Repositório GitHub, Pages e artifact, sempre atualizando os mesmos.
 
 ## Estrutura do repositório
 
@@ -55,12 +58,15 @@ apostila-concurso/
 │   └── resumao-simulado.md          ← layout do site, formato do sim.json, lógica do simulado e do cronograma
 ├── workflows/
 │   ├── apostila.js                  ← pesquisa → docente → revisor (um pipeline por capítulo)
-│   └── explicar-alternativas.js     ← explicação de cada alternativa (um agente por matéria)
+│   ├── explicar-alternativas.js     ← explicação de cada alternativa (um agente por matéria)
+│   └── frases-mapas-mentais.js      ← uma frase para cada item dos mapas mentais
 ├── scripts/
 │   ├── md2pdf.py                    ← .md → PDF por tema (Mermaid renderizado)
 │   ├── contar.py                    ← palavras e questões por capítulo; aponta capítulos curtos
 │   ├── merge_x.py                   ← junta as explicações no sim.json
 │   ├── check_sim.py                 ← valida o sim.json (gabarito × explicações)
+│   ├── mapas_mentais.py             ← extrai os mapas dos capítulos e insere no resumão com as frases
+│   ├── exemplo_cronograma_abdi_minutos.py ← cronograma com minutos e faixas de questões (modelo)
 │   ├── cronograma.py                ← gera o cronograma diário
 │   └── inject_cronograma.py         ← insere o cronograma com checkboxes no index.html
 └── templates/
@@ -130,6 +136,18 @@ Gere um PDF por tema da apostila e me envie.
 Faça o resumão visual para celular em tema claro, com flashcards e um simulado por matéria
 (cerca de 30 questões cada) em que, ao responder, cada alternativa diga por que está certa ou errada.
 Monte também o cronograma diário até <DD/MM> com caixinha para eu marcar.
+```
+
+**Mapas mentais:**
+```
+Acrescente no resumão mapas mentais de todos os capítulos. Quando eu tocar em cada item,
+quero que apareça uma frase explicando o que ele é, e um modo memória para eu testar se lembro.
+```
+
+**Cronograma detalhado:**
+```
+No cronograma, diga o tempo de estudo em minutos de cada tarefa e quais questões fazer
+(ex.: da 1 à 10), do jeito que for melhor para o meu aprendizado.
 ```
 
 **Publicar:**

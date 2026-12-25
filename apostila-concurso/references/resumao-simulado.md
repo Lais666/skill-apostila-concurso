@@ -32,3 +32,9 @@ Exemplo funcional completo: `../templates/resumao_exemplo_abdi.html` + `sim.json
 - Dados: `[data ISO, tipo, [tarefas]]`, gerados por `scripts/cronograma.py`.
 - Cartão por dia, agrupado por semana; checkbox salvo em localStorage `<sigla>Crono1`; classe `ok` risca o cartão; `hoje` destaca em rosa; barra "X de N dias concluídos"; botão "Ir para hoje".
 - Aviso ao usuário: o progresso fica salvo **no aparelho**, não sincroniza entre celular e computador.
+
+## Mapas mentais
+- Dados: `const MM={"t1":[["1. Título do capítulo",[rótulo,[filhos...],"frase"]],...],...}`. Cada nó é `[rótulo, filhos, frase]`.
+- Render: `<div class="mmw" data-mm="${t.id}">` dentro do template de cada tema, antes do botão do simulado.
+- O CSS usa as classes `.mmchips`, `.mmroot`, `.mmgrid`, `.mmb` (cor do ramo em `--c`), `.mmd` (quadro da frase) e `.mmw.quiz` (borrado).
+- Clique: em `li>span` ou `b.mmt`, alterna o `.mmd` seguinte. No quiz, o 1º toque só revela.

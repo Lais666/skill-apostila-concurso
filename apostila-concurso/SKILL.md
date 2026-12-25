@@ -97,11 +97,34 @@ Extraia o conteúdo dos `.md` (resumo, macetes, pegadinhas). Não invente. Tema 
 2. Rode o Workflow `workflows/explicar-alternativas.js` com `args = {"sims":["t1","t2",...],"dir":"C:\\...\\Resumao_X"}`: um agente Sonnet por matéria grava `x_<id>.json`.
 3. Rode `python -X utf8 scripts/merge_x.py <Resumao_X>`. O merge é por **posição**, porque nomes de questão podem se repetir.
 4. Rode `python -X utf8 scripts/check_sim.py <Resumao_X>/sim.json`. **Pronto quando** mostrar 0 erros (x[a] começa com "Correta", as outras com "Errada").
-5. Teste as questões de planilha e fórmula de verdade: no caso ABDI, `=MÉDIA(...;"")` daria #VALOR! e o enunciado teve de ser reescrito.
+5. Código nas questões (programação, SQL, CSS): nunca numa linha só. Use `<pre><code>` com uma instrução por linha e recuo de 4 espaços (o template tem o CSS `#qarea pre`). Na apostila `.md`, alternativas com código viram bloco cercado ```` ```java ```` abaixo de "(A)".
+6. Teste as questões de planilha e fórmula de verdade: no caso ABDI, `=MÉDIA(...;"")` daria #VALOR! e o enunciado teve de ser reescrito.
 
 Na página, ao responder, cada alternativa ganha uma faixa verde "✔ Certa: …" ou rosa "✘ Errada: …", e o comentário completo do professor fica num `<details>`.
 
+## Fase 5b: mapas mentais com frase em cada item
+
+O usuário pediu mapas mentais para gravar os itens, com uma frase explicativa ao tocar em cada um. Use os `mindmap` do resumo de cada capítulo (a apostila já tem um por capítulo):
+1. `python -X utf8 scripts/mapas_mentais.py extrair <ROOT_MD> <TRABALHO>`: gera `mm.json` (árvores) e `nodes_t{N}.json` (id, capítulo e caminho "raiz > ramo > item"). Remove marcadores do Mermaid, como `((...))`, `[...]` e `::icon()`. No caso ABDI foram 56 mapas e 2.859 itens.
+2. Workflow `workflows/frases-mapas-mentais.js` com `args={"dir":"<TRABALHO>","md":"<ROOT_MD>\\temas","temas":["t1",...],"banca":"FGV"}`: um agente Sonnet por tema e metade dos capítulos (14 agentes, cerca de 4 min). Cada agente escreve uma frase de 12 a 35 palavras por item, conferida no capítulo, e grava `desc_t{N}_{1|5}.json`. A soma de "gravadas" tem de bater com o total de itens.
+3. `python -X utf8 scripts/mapas_mentais.py inserir <TRABALHO> <Resumao_X>/index.html`: o resultado precisa mostrar **0 itens sem frase**. O template já tem o CSS e o JS.
+
+Como fica na página: dentro de cada tema, depois dos Macetes, aparece "🧠 Mapas mentais".
+- Há botões Cap. 1 a 8 numa fileira que rola para o lado e a raiz fica no centro, com a frase do capítulo.
+- Cada ramo é um cartão colorido (no celular, um embaixo do outro) e os subitens aparecem em escadinha.
+- Ao tocar num item ou num título de ramo, abre um quadro amarelo com a frase.
+- No **modo memória**, os itens ficam borrados: o 1º toque revela o item e o 2º mostra a frase.
+
+Teste no navegador com viewport de 375 px. `document.documentElement.scrollWidth` deve ser igual a `innerWidth`, para nada vazar para os lados.
+
 ## Fase 6: cronograma diário até a prova
+
+Cada tarefa leva o tempo em minutos (⏱ 75 min · ...) e **quais questões fazer**, por exemplo "Questões 1 a 10 do Cap. 2". O cartão também mostra o total do dia.
+- Matérias de maior peso divididas em 3 partes: a 1ª é só leitura, a 2ª tem as questões 1 a 10 e a 3ª vai da 11 até a última.
+- Demais matérias: questões 1 a 15 no dia; da 16 até a última no domingo, só nos capítulos com 5 erros ou mais.
+- Reta final: simulado com o número de questões × 3 min.
+
+Modelo pronto: `scripts/exemplo_cronograma_abdi_minutos.py`, que gera `[data, tipo, tarefas, minutos]`. O template já mostra o tag "⏱ Xh no dia".
 
 ```
 python -X utf8 scripts/cronograma.py <ROOT_MD> config_crono.json crono.json
@@ -137,6 +160,7 @@ Se o script avisar que sobraram blocos, reduza as partes ou comece antes. Cada c
 - [ ] `contar.py` sem capítulos curtos; total de palavras informado.
 - [ ] PDFs sem Mermaid cru; páginas por tema informadas.
 - [ ] `check_sim.py` com 0 erros.
+- [ ] `mapas_mentais.py inserir` com 0 itens sem frase; mapas testados em 375 px.
 - [ ] Cronograma com o número de dias correto e véspera no dia anterior à prova.
 - [ ] Links testados (HTTP 200) e informados ao usuário.
 - [ ] Diga claramente o que **não** foi verificado (por exemplo, "não testei no celular").
