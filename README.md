@@ -45,7 +45,7 @@ flowchart LR
 6. **Fase 5, simulados.** `sim.json`, um agente por matéria escreve a explicação de cada alternativa e `check_sim.py` confere que a explicação "Correta" bate com o gabarito em todas as questões.
 7. **Fase 5b, mapas mentais.** `mapas_mentais.py extrair` lê o mapa mental de cada capítulo, um agente por matéria escreve uma frase para cada item, `mapas_mentais.py inserir` junta tudo na página e confere que nenhum item ficou sem frase.
 8. **Fase 5c, pontos importantes por capítulo.** Um agente por matéria escreve de 6 a 9 pontos por capítulo (regra + exemplo + pegadinha); `revisao_capitulos.py` valida e insere na página, e `revisao_no_md.py` coloca a mesma revisão no fim de cada capítulo dos PDFs.
-8b. **Fase 5d, destaque do edital.** `workflows/destaque-edital.js` mapeia, por capítulo, os itens literais do edital, o essencial e as seções que tratam deles; `destaque_edital.py` põe a caixa "🎯 O que o edital pede" no início de cada capítulo (PDF e resumão) e o selo 🎯 EDITAL nos títulos, para estudar só o essencial se faltar tempo. `edital-nos-simulados.js` + `edital_no_simulado.py` mostram em cada questão do simulado o item do edital e, no resultado, os itens em que você errou.
+8b. **Fase 5d, destaque do edital.** `workflows/destaque-edital.js` mapeia, por capítulo, os itens literais do edital, o essencial e as seções que tratam deles; `destaque_edital.py` põe a caixa "🎯 O que o edital pede" no início de cada capítulo (PDF e resumão) e o selo 🎯 EDITAL nos títulos, para estudar só o essencial se faltar tempo. `edital-nos-simulados.js` + `edital_no_simulado.py` mostram em cada questão do simulado o item do edital e, no resultado, os itens em que você errou; `edital_nos_flashcards.py` põe o item do edital em cada flashcard.
 9. **Fase 6, cronograma.** `cronograma.py` distribui os capítulos até a véspera: matéria de maior peso todo dia, domingo de revisão e reta final só com revisão e simulados. O último dia de cada capítulo ganha 10 min para a revisão por capítulo do PDF.
 10. **Fase 7, publicação.** Repositório GitHub, Pages e artifact, sempre atualizando os mesmos.
 
@@ -71,6 +71,7 @@ apostila-concurso/
 │   ├── merge_x.py                   ← junta as explicações no sim.json
 │   ├── check_sim.py                 ← valida o sim.json (gabarito × explicações)
 │   ├── revisao_capitulos.py         ← valida e insere a revisão por capítulo no resumão
+│   ├── edital_nos_flashcards.py     ← item do edital em cada flashcard
 │   ├── edital_no_simulado.py        ← marca em cada questão do simulado o item do edital
 │   ├── destaque_edital.py           ← caixa "🎯 O que o edital pede" e selo nas seções essenciais (PDF e resumão)
 │   ├── revisao_no_md.py             ← coloca a revisão no fim de cada capítulo .md / PDF
