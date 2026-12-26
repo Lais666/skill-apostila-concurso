@@ -136,6 +136,18 @@ Na página, no topo de cada tema, aparece "📌 Pontos importantes por capítulo
 - **Modo memória**: borra a explicação; você tenta explicar a partir do título e toca para conferir.
 - Ordem dentro do tema: Pontos importantes → Macetes → Mapas mentais (com frase por item) → botão do simulado.
 
+## Fase 5d: destaque do que o edital pede (modo "sem tempo")
+
+O usuário pediu que **exatamente o que o edital pede** fique em destaque, para ir só ao essencial se faltar tempo.
+1. Separe o texto literal do conteúdo programático por tema em `edital_temas.json` (`{"1":"texto...","2":"..."}`), copiado do anexo do edital.
+2. Workflow `workflows/destaque-edital.js` com `args={"dir":"<TRABALHO>","md":"<ROOT_MD>\\temas","edital":"<TRABALHO>\\edital_temas.json","banca":"FGV"}`: 14 agentes Sonnet, cerca de 3 min. Cada capítulo recebe `edital` (itens literais com numeração), `essencial` (5 a 10 tópicos `{t,e,item}`), `secoes` (títulos exatos das seções essenciais) e `fora` (o que pode pular). Todas as seções têm de existir no arquivo (`nao_encontradas` = 0).
+3. `python -X utf8 scripts/destaque_edital.py <TRABALHO> <ROOT_MD> <Resumao_X>/index.html`:
+   - no `.md`, logo após o título, a caixa "🎯 O que o edital pede neste capítulo" (itens literais + "Se faltar tempo, estude só isto" + o que pode pular);
+   - o selo " · 🎯 EDITAL" no fim de cada título essencial;
+   - no resumão, os campos `ed`/`es` em cada capítulo do `RV`, mostrados numa caixa amarela acima dos cartões (o template já tem CSS e JS).
+   É idempotente. Precisa terminar sem avisos.
+4. Regere os PDFs (fase 3) e confira com `pypdf` 1 caixa "O que o edital pede neste" por capítulo. ABDI: 56 caixas, 632 seções com selo.
+
 ## Fase 6: cronograma diário até a prova
 
 Cada tarefa leva o tempo em minutos (⏱ 75 min · ...) e **quais questões fazer**, por exemplo "Questões 1 a 10 do Cap. 2". O cartão também mostra o total do dia.
@@ -182,6 +194,7 @@ Se o script avisar que sobraram blocos, reduza as partes ou comece antes. Cada c
 - [ ] PDFs sem Mermaid cru; páginas por tema informadas.
 - [ ] `check_sim.py` com 0 erros.
 - [ ] `revisao_capitulos.py` com 0 avisos.
+- [ ] `destaque_edital.py` sem avisos; caixa do edital em todo capítulo do PDF e do resumão.
 - [ ] `revisao_no_md.py` rodado e PDFs regerados com a revisão no fim de cada capítulo.
 - [ ] `mapas_mentais.py inserir` com 0 itens sem frase; mapas testados em 375 px.
 - [ ] Cronograma com o número de dias correto e véspera no dia anterior à prova.

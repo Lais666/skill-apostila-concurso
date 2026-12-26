@@ -45,6 +45,7 @@ flowchart LR
 6. **Fase 5, simulados.** `sim.json`, um agente por matéria escreve a explicação de cada alternativa e `check_sim.py` confere que a explicação "Correta" bate com o gabarito em todas as questões.
 7. **Fase 5b, mapas mentais.** `mapas_mentais.py extrair` lê o mapa mental de cada capítulo, um agente por matéria escreve uma frase para cada item, `mapas_mentais.py inserir` junta tudo na página e confere que nenhum item ficou sem frase.
 8. **Fase 5c, pontos importantes por capítulo.** Um agente por matéria escreve de 6 a 9 pontos por capítulo (regra + exemplo + pegadinha); `revisao_capitulos.py` valida e insere na página, e `revisao_no_md.py` coloca a mesma revisão no fim de cada capítulo dos PDFs.
+8b. **Fase 5d, destaque do edital.** `workflows/destaque-edital.js` mapeia, por capítulo, os itens literais do edital, o essencial e as seções que tratam deles; `destaque_edital.py` põe a caixa "🎯 O que o edital pede" no início de cada capítulo (PDF e resumão) e o selo 🎯 EDITAL nos títulos, para estudar só o essencial se faltar tempo.
 9. **Fase 6, cronograma.** `cronograma.py` distribui os capítulos até a véspera: matéria de maior peso todo dia, domingo de revisão e reta final só com revisão e simulados. O último dia de cada capítulo ganha 10 min para a revisão por capítulo do PDF.
 10. **Fase 7, publicação.** Repositório GitHub, Pages e artifact, sempre atualizando os mesmos.
 
@@ -70,6 +71,7 @@ apostila-concurso/
 │   ├── merge_x.py                   ← junta as explicações no sim.json
 │   ├── check_sim.py                 ← valida o sim.json (gabarito × explicações)
 │   ├── revisao_capitulos.py         ← valida e insere a revisão por capítulo no resumão
+│   ├── destaque_edital.py           ← caixa "🎯 O que o edital pede" e selo nas seções essenciais (PDF e resumão)
 │   ├── revisao_no_md.py             ← coloca a revisão no fim de cada capítulo .md / PDF
 │   ├── mapas_mentais.py             ← extrai os mapas dos capítulos e insere no resumão com as frases
 │   ├── exemplo_cronograma_abdi_minutos.py ← cronograma com minutos, faixas de questões e revisão por capítulo (modelo)
@@ -142,6 +144,12 @@ Gere um PDF por tema da apostila e me envie.
 Faça o resumão visual para celular em tema claro, com flashcards e um simulado por matéria
 (cerca de 30 questões cada) em que, ao responder, cada alternativa diga por que está certa ou errada.
 Monte também o cronograma diário até <DD/MM> com caixinha para eu marcar.
+```
+
+**Destaque do edital:**
+```
+Deixe em destaque exatamente o que o edital pede em cada capítulo (texto literal do edital),
+com o mínimo para estudar se eu não tiver tempo, nos PDFs e no resumão.
 ```
 
 **Revisão por capítulo:**
