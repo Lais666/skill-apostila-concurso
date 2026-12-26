@@ -148,7 +148,7 @@ O usuário pediu que **exatamente o que o edital pede** fique em destaque, para 
    É idempotente. Precisa terminar sem avisos.
 5. **Nos simulados:** gere `simq_{id}.json` (n, s, o, a de cada questão), rode `workflows/edital-nos-simulados.js` com `args={"dir":"<TRABALHO>","edital":"<TRABALHO>\\edital_temas.json"}` (1 agente Sonnet por matéria, menos de 1 min) e depois `python -X utf8 scripts/edital_no_simulado.py <TRABALHO> <Resumao_X>/sim.json`. Cada questão ganha `"ed":{"i","t"}`; o template mostra "🎯 Edital, item X" acima do enunciado e, no resultado, "Itens do edital para revisar" com o número de erros por item. Confira com `check_sim.py` (0 erros) e 0 avisos.
 6. **Nos flashcards:** `python -X utf8 scripts/edital_nos_flashcards.py extrair <index.html> <TRABALHO>/cards.json`; um agente Sonnet grava `carded.json` (`[{"k","i","t"}]`, um por ficha, na ordem); depois `... inserir <index.html> <TRABALHO>/carded.json`. Cada ficha vira `['Cat','Pergunta','Resposta',['item','texto']]`, sem mudar a ordem (o progresso "Sabia" fica salvo pelo índice), e a frente da ficha mostra "🎯 Edital, item X".
-7. **No cronograma:** ver fase 7.
+7. **No cronograma:** ver fase 6.
 8. Regere os PDFs (fase 3) e confira com `pypdf` 1 caixa "O que o edital pede neste" por capítulo. ABDI: 56 caixas, 632 seções com selo.
 
 ## Fase 6: cronograma diário até a prova
