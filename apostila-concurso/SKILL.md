@@ -155,6 +155,7 @@ Cada tarefa leva o tempo em minutos (⏱ 75 min · ...) e **quais questões faze
 - Demais matérias: questões 1 a 15 no dia; da 16 até a última no domingo, só nos capítulos com 5 erros ou mais.
 - Reta final: simulado com o número de questões × 3 min.
 - **Revisão por capítulo (fase 5c) no cronograma:** no último dia de cada capítulo (parte 3/3 nas matérias divididas em 3, parte 2/2 nas divididas em 2, o próprio dia nas demais) acrescente "⏱ 10 min · Revisão por capítulo no fim do Cap. X (PDF): leia o título de cada ponto, explique em voz alta e confira" e some 10 min ao total do dia. ABDI: 56 tarefas, cerca de 9h20 a mais, e dia mais cheio de 3h30.
+- **Destaque do edital (fase 5d) no cronograma:** no primeiro dia de cada capítulo, logo abaixo da tarefa de leitura, entra uma linha "🎯 Edital: itens 5.5, 5.6, 5.7. Sem tempo? Estude só a caixa \"🎯 O que o edital pede\" e as seções com selo 🎯 EDITAL", tirada dos `ed_t*.json`, sem somar minutos. O template pinta de amarelo (classe `ced`) toda tarefa que começa com 🎯.
 - **Ao alterar um cronograma que já está no ar:** mantenha as mesmas datas (as caixinhas marcadas ficam salvas no `localStorage` pela data). Troque só o array dentro do `index.html` e confira que a lista de datas antiga e a nova são iguais antes de gravar.
 
 Modelo pronto: `scripts/exemplo_cronograma_abdi_minutos.py`, que gera `[data, tipo, tarefas, minutos]`. O template já mostra o tag "⏱ Xh no dia".

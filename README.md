@@ -12,7 +12,7 @@ Skill que ensina o Claude a produzir, **sozinho e sempre com a mesma qualidade**
 | Pontos importantes por capítulo | Revisão em formato de mapa: ideia central e 6 a 9 cartões, cada um com **a regra explicada, um exemplo e a pegadinha da banca**, mais modo memória |
 | Mapas mentais | Um por capítulo, com ramos coloridos. Ao tocar em cada item aparece uma frase explicando o que ele é. O **modo memória** esconde os detalhes para você testar se lembra |
 | Simulados | Por matéria; ao responder, cada alternativa mostra **✔ por que é certa** ou **✘ por que está errada** |
-| Cronograma | Um cartão por dia até a véspera da prova, com **tempo em minutos** de cada tarefa, **quais questões fazer** (ex.: 1 a 10), 10 min de revisão por capítulo no último dia de cada capítulo, caixinha para marcar e barra de progresso |
+| Cronograma | Um cartão por dia até a véspera da prova, com **tempo em minutos** de cada tarefa, **quais questões fazer** (ex.: 1 a 10), 10 min de revisão por capítulo no último dia de cada capítulo, itens do edital de cada capítulo em destaque amarelo, caixinha para marcar e barra de progresso |
 | Publicação | GitHub Pages + artifact do Claude |
 
 > Caso real que originou a skill: ABDI 2026 (banca FGV, Analista de TI): 56 capítulos, cerca de 1,1 milhão de palavras, 2.955 páginas em PDF, 225 questões de simulado e cronograma de 59 dias. Site de exemplo: https://lais666.github.io/revisao_conhecimentos/

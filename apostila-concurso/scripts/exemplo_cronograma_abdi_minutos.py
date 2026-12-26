@@ -5,22 +5,28 @@ def cap(t,c):
     s=open(f'Apostila_ABDI_MD/temas/TEMA_{t}/Cap_0{c}.md',encoding='utf8').read()
     n=max([int(x) for x in re.findall(r'^(?:\*\*|#+ )Quest[ãa]o (\d+)',s,re.M)] or [20])
     return re.sub(r'^# Capítulo \d+ – ','',s.splitlines()[0].strip()),n
+import json as _j,glob as _g,re as _r
+ED={}
+for _f in _g.glob('./ed_t*.json'):
+    _t=int(_r.search(r'ed_t(\d+)_',_f).group(1))
+    for _c in _j.load(open(_f,encoding='utf8')): ED[(_t,_c['cap'])]=[_r.match(r'[\d.]*\d',x).group(0) for x in _c['edital'] if _r.match(r'[\d.]*\d',x)]
+def ed(t,c): return '🎯 Edital: itens '+', '.join(ED[(t,c)])+'. Sem tempo? Estude só a caixa "🎯 O que o edital pede" e as seções com selo 🎯 EDITAL'
 def m(x): return f'⏱ {x} min · '
 A=[]
 for c in range(1,9):
     ti,n=cap(7,c);h=f'TI · Cap. {c}: {ti}'
-    A.append(([m(75)+f'{h} (parte 1/3): leia o gancho, o "Explicando do zero" e o 1º terço das seções'],75))
+    A.append(([m(75)+f'{h} (parte 1/3): leia o gancho, o "Explicando do zero" e o 1º terço das seções',ed(7,c)],75))
     A.append(([m(60)+f'TI · Cap. {c} (parte 2/3): leia o restante das seções e refaça os exemplos resolvidos',m(25)+f'Questões 1 a 10 do Cap. {c} de TI'],85))
     A.append(([m(35)+f'TI · Cap. {c} (parte 3/3): macetes, pegadinhas, resumo e mapa mental',m(50)+f'Questões 11 a {n} do Cap. {c} de TI; releia a explicação de cada alternativa que errou',m(10)+f'Revisão por capítulo no fim do Cap. {c} (PDF): leia o título de cada ponto, explique em voz alta e confira'],95))
 for c in range(1,9):
     ti,n=cap(5,c);k=n//2
-    A.append(([m(70)+f'Licitações · Cap. {c} (parte 1/2): {ti}. Leia a 1ª metade, com o regulamento ao lado',m(25)+f'Questões 1 a {k} do Cap. {c} de Licitações'],95))
+    A.append(([m(70)+f'Licitações · Cap. {c} (parte 1/2): {ti}. Leia a 1ª metade, com o regulamento ao lado',ed(5,c),m(25)+f'Questões 1 a {k} do Cap. {c} de Licitações'],95))
     A.append(([m(50)+f'Licitações · Cap. {c} (parte 2/2): 2ª metade, macetes, pegadinhas e resumo',m(35)+f'Questões {k+1} a {n} do Cap. {c} de Licitações',m(10)+f'Revisão por capítulo no fim do Cap. {c} (PDF): leia o título de cada ponto, explique em voz alta e confira'],95))
 B=[]
 for c in range(1,9):
     for t in (1,2,3,4,6):
         ti,n=cap(t,c)
-        B.append(([m(70)+f'{T[t]} · Cap. {c}: {ti}. Foque em "Explicando do zero", exemplos resolvidos, macetes e resumo',m(35)+f'Questões 1 a 15 do Cap. {c} de {T[t]} (as de 16 a {n} ficam para o domingo)',m(10)+f'Revisão por capítulo no fim do Cap. {c} de {T[t]} (PDF): leia o título de cada ponto, explique em voz alta e confira'],115,f'{T[t]} Cap. {c} (16 a {n})'))
+        B.append(([m(70)+f'{T[t]} · Cap. {c}: {ti}. Foque em "Explicando do zero", exemplos resolvidos, macetes e resumo',ed(t,c),m(35)+f'Questões 1 a 15 do Cap. {c} de {T[t]} (as de 16 a {n} ficam para o domingo)',m(10)+f'Revisão por capítulo no fim do Cap. {c} de {T[t]} (PDF): leia o título de cada ponto, explique em voz alta e confira'],115,f'{T[t]} Cap. {c} (16 a {n})'))
 d=D.date(2026,12,24);days=[];semana=[]
 while A or B:
     if d.weekday()==6:
