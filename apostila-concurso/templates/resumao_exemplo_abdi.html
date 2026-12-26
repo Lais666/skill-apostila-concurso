@@ -124,6 +124,7 @@ details.txt summary{cursor:pointer;font-weight:700;color:var(--sky);min-height:3
 .rvp{font-size:.88rem;color:#8a1c3f;background:#fde8ef;border-radius:8px;padding:6px 10px;margin-top:6px}.rvp::before{content:"⚠️ Pegadinha FGV: ";font-weight:700}
 .rvw.quiz .rvc:not(.show) .rvb{filter:blur(6px);user-select:none}
 .ced{background:#fff8e1;border-left:4px solid #f2b705;border-radius:6px;padding:3px 8px;list-style:none;margin-left:-14px;font-size:.88rem;color:#5a3c00}
+.qed{background:#fff8e1;border-left:4px solid #f2b705;border-radius:6px;padding:5px 10px;margin:8px 0;font-size:.85rem;color:#5a3c00}
 .edb{background:#fff8e1;border:2px solid #f2b705;border-radius:14px;padding:12px 14px;margin:10px 0 14px}.edh{display:block;color:#7a4f00;margin:2px 0 6px}.edi{margin:0 0 10px;padding-left:20px;font-size:.92rem}.edi li{margin:3px 0}.ede{margin:0;padding-left:22px}.ede li{margin:7px 0;font-size:.93rem}.edn{font-size:.75rem;background:#f2b705;color:#3d2a00;border-radius:6px;padding:1px 6px;font-weight:700}
 </style></head>
 <body>
@@ -368,16 +369,17 @@ build();
 {
 let D=null,sim=null,ord=[],pos=0,score=0,answered=false;
 const picks=document.getElementById('picks'),qa=document.getElementById('qarea'),K='abdiSim1';
-let best={};try{best=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+let best={},errIt={};try{best=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 function drawPicks(){picks.innerHTML=D.sims.map(s=>`<button data-id="${s.id}" class="${sim&&sim.id===s.id?'on':''}">${s.n} · ${s.q.length}${best[s.id]!=null?' · recorde '+best[s.id]+'%':''}</button>`).join('')}
-function start(id){sim=D.sims.find(s=>s.id===id);if(!sim)return;ord=sim.q.map((_,i)=>i);for(let i=ord.length-1;i>0;i--){const j=(i*5+id.charCodeAt(1))%(i+1);[ord[i],ord[j]]=[ord[j],ord[i]]}pos=0;score=0;drawPicks();show();document.getElementById('simulado').scrollIntoView({behavior:'smooth'})}
+function start(id){sim=D.sims.find(s=>s.id===id);if(!sim)return;ord=sim.q.map((_,i)=>i);for(let i=ord.length-1;i>0;i--){const j=(i*5+id.charCodeAt(1))%(i+1);[ord[i],ord[j]]=[ord[j],ord[i]]}pos=0;score=0;errIt={};drawPicks();show();document.getElementById('simulado').scrollIntoView({behavior:'smooth'})}
 function show(){answered=false;if(pos>=ord.length){const p=Math.round(score/ord.length*100);if(best[sim.id]==null||p>best[sim.id]){best[sim.id]=p;try{localStorage.setItem(K,JSON.stringify(best))}catch(e){}}drawPicks();
-qa.innerHTML=`<div class="qbox res"><div class="big">${score} de ${ord.length}</div><p>${p}% de acertos em ${sim.n}. ${p>=70?'Ótimo, você está pronto(a) nesta matéria.':p>=50?'Passaria, mas revise o resumo e as explicações das que errou.':'Volte ao capítulo da apostila e refaça.'}</p><button class="ok" id="again">Refazer</button></div>`;document.getElementById('again').onclick=()=>start(sim.id);return}
+qa.innerHTML=`<div class="qbox res"><div class="big">${score} de ${ord.length}</div><p>${p}% de acertos em ${sim.n}. ${p>=70?'Ótimo, você está pronto(a) nesta matéria.':p>=50?'Passaria, mas revise o resumo e as explicações das que errou.':'Volte ao capítulo da apostila e refaça.'}</p>${Object.keys(errIt).length?'<div class="edb" style="text-align:left"><b class="edh">🎯 Itens do edital para revisar (onde você errou)</b><ul class="edi">'+Object.entries(errIt).sort((a,b)=>b[1].n-a[1].n).map(([i,v])=>'<li><b>'+i+'</b> '+v.t+' <span class="edn">'+v.n+' erro'+(v.n>1?'s':'')+'</span></li>').join('')+'</ul></div>':''}<button class="ok" id="again">Refazer</button></div>`;document.getElementById('again').onclick=()=>start(sim.id);return}
 const q=sim.q[ord[pos]];
 qa.innerHTML=`<div class="qbox"><div class="qhead"><span>${sim.n}</span><span>Questão ${pos+1} de ${ord.length} · acertos ${score}</span></div>
+${q.ed?`<div class="qed">🎯 Edital, item <b>${q.ed.i}</b>: ${q.ed.t}</div>`:''}
 ${q.t?`<details class="txt"><summary>Ler o texto de apoio</summary>${D.textos[q.t]}</details>`:''}
 <div class="qtext">${q.s}</div><ol class="alts">${q.o.map((o,i)=>`<li><button data-i="${i}"><b>${'ABCDE'[i]}</b><span>${o}</span></button></li>`).join('')}</ol><div id="fb"></div></div>`}
-function answer(i){if(answered)return;answered=true;const q=sim.q[ord[pos]],ok=i===q.a;if(ok)score++;
+function answer(i){if(answered)return;answered=true;const q=sim.q[ord[pos]],ok=i===q.a;if(ok)score++;else if(q.ed){(errIt[q.ed.i]=errIt[q.ed.i]||{t:q.ed.t,n:0}).n++}
 qa.querySelectorAll('.alts button').forEach(b=>{const k=+b.dataset.i;b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===i)b.classList.add('wrong');
 if(q.x&&q.x[k]){const d=document.createElement('div');const t=q.x[k].replace(/^(Correta|Errada):\s*/,'');d.className='why '+(k===q.a?'c':'e');d.innerHTML='<b>'+(k===q.a?'✔ Certa: ':'✘ Errada: ')+'</b>';d.appendChild(document.createTextNode(t));b.parentNode.appendChild(d)}});
 document.getElementById('fb').innerHTML=`<div class="exp"><div class="verd ${ok?'ok':'bad'}">${ok?'Acertou!':'Errou. A resposta é '+'ABCDE'[q.a]+'.'}</div>${q.x?'<p style="margin:0">Veja acima, embaixo de cada alternativa, por que ela está certa ou errada.</p><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;min-height:32px">Comentário completo do professor</summary>'+q.e+'</details>':q.e}</div><button class="ok" id="nx" style="margin-top:12px;width:100%">${pos+1<ord.length?'Próxima questão':'Ver resultado'}</button>`;

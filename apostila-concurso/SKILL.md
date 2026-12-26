@@ -146,7 +146,9 @@ O usuário pediu que **exatamente o que o edital pede** fique em destaque, para 
    - o selo " · 🎯 EDITAL" no fim de cada título essencial;
    - no resumão, os campos `ed`/`es` em cada capítulo do `RV`, mostrados numa caixa amarela acima dos cartões (o template já tem CSS e JS).
    É idempotente. Precisa terminar sem avisos.
-4. Regere os PDFs (fase 3) e confira com `pypdf` 1 caixa "O que o edital pede neste" por capítulo. ABDI: 56 caixas, 632 seções com selo.
+5. **Nos simulados:** gere `simq_{id}.json` (n, s, o, a de cada questão), rode `workflows/edital-nos-simulados.js` com `args={"dir":"<TRABALHO>","edital":"<TRABALHO>\\edital_temas.json"}` (1 agente Sonnet por matéria, menos de 1 min) e depois `python -X utf8 scripts/edital_no_simulado.py <TRABALHO> <Resumao_X>/sim.json`. Cada questão ganha `"ed":{"i","t"}`; o template mostra "🎯 Edital, item X" acima do enunciado e, no resultado, "Itens do edital para revisar" com o número de erros por item. Confira com `check_sim.py` (0 erros) e 0 avisos.
+6. **No cronograma:** ver fase 6.
+7. Regere os PDFs (fase 3) e confira com `pypdf` 1 caixa "O que o edital pede neste" por capítulo. ABDI: 56 caixas, 632 seções com selo.
 
 ## Fase 6: cronograma diário até a prova
 
