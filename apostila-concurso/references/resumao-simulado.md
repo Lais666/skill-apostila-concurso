@@ -38,3 +38,8 @@ Exemplo funcional completo: `../templates/resumao_exemplo_abdi.html` + `sim.json
 - Render: `<div class="mmw" data-mm="${t.id}">` dentro do template de cada tema, antes do botão do simulado.
 - O CSS usa as classes `.mmchips`, `.mmroot`, `.mmgrid`, `.mmb` (cor do ramo em `--c`), `.mmd` (quadro da frase) e `.mmw.quiz` (borrado).
 - Clique: em `li>span` ou `b.mmt`, alterna o `.mmd` seguinte. No quiz, o 1º toque só revela.
+
+## Pontos importantes por capítulo
+- Dados: `const RV={"t1":[{"cap":1,"titulo":"...","centro":"...","pontos":[{"t","e","x","p"}]}],...}`.
+- Render: `<div class="rvw" data-rv="${t.id}">` no topo do template de cada tema, no lugar da tabela.
+- CSS: `.rvg` (grade de cartões), `.rvc` (cartão, cor em `--c`, número em `.n`), `.rvx` (Exemplo), `.rvp` (Pegadinha) e `.rvw.quiz .rvb` (borrado). O clique no cartão revela.

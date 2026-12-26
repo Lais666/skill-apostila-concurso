@@ -87,7 +87,7 @@ Base: `templates/resumao_exemplo_abdi.html`, uma página única, offline, sem de
 - barras de peso de cada matéria;
 - nav fixa: Cronograma, Simulados, Flashcards, temas;
 - cerca de 8 flashcards por tema (localStorage);
-- uma seção por tema com mapa visual, "decore isto", macetes, pegadinhas e botão "Fazer o simulado".
+- uma seção por tema com pontos importantes por capítulo (fase 5c), macetes, mapas mentais (fase 5b) e botão "Fazer o simulado". Não use tabela genérica "Assunto / O essencial": o usuário achou vaga.
 
 Extraia o conteúdo dos `.md` (resumo, macetes, pegadinhas). Não invente. Tema claro: `--bg:#fff; --sky:#0b5fa8; --ink:#0a2540; --pink:#d92a62`. **Troque todas as chaves de localStorage** (`abdiCards1`, `abdiSim1`, `abdiCrono1`) por chaves do novo concurso.
 
@@ -116,6 +116,24 @@ Como fica na página: dentro de cada tema, depois dos Macetes, aparece "🧠 Map
 - No **modo memória**, os itens ficam borrados: o 1º toque revela o item e o 2º mostra a frase.
 
 Teste no navegador com viewport de 375 px. `document.documentElement.scrollWidth` deve ser igual a `innerWidth`, para nada vazar para os lados.
+
+## Fase 5c: pontos importantes por capítulo (revisão em formato de mapa)
+
+O usuário rejeitou uma revisão em tabela "Assunto / O essencial" por ser **vaga**. O padrão certo é **por capítulo, em formato de mapa mental, com explicação breve e exemplo** em cada ponto.
+1. Workflow `workflows/revisao-por-capitulo.js` com `args={"dir":"<TRABALHO>","md":"<ROOT_MD>\\temas","temas":[1,...,7],"banca":"FGV"}`: 14 agentes Sonnet, cerca de 3 min. Para cada capítulo, cada agente grava `centro` (ideia central em até 6 palavras) e de 6 a 9 `pontos`. Cada ponto tem:
+   - `t`: nome do ramo;
+   - `e`: a regra em 1 ou 2 frases concretas, com número, artigo ou critério;
+   - `x`: um exemplo;
+   - `p`: a pegadinha da banca.
+
+   No caso ABDI foram 502 pontos.
+2. `python -X utf8 scripts/revisao_capitulos.py <TRABALHO> <Resumao_X>/index.html`: valida e insere. O resultado precisa ter **0 avisos**.
+
+Na página, no topo de cada tema, aparece "📌 Pontos importantes por capítulo".
+- Botões Cap. 1 a 8 e o centro escuro com a ideia do capítulo.
+- Cartões numerados e coloridos com a regra, "Exemplo:" e "⚠️ Pegadinha FGV:".
+- **Modo memória**: borra a explicação; você tenta explicar a partir do título e toca para conferir.
+- Ordem dentro do tema: Pontos importantes → Macetes → Mapas mentais (com frase por item) → botão do simulado.
 
 ## Fase 6: cronograma diário até a prova
 
@@ -160,6 +178,7 @@ Se o script avisar que sobraram blocos, reduza as partes ou comece antes. Cada c
 - [ ] `contar.py` sem capítulos curtos; total de palavras informado.
 - [ ] PDFs sem Mermaid cru; páginas por tema informadas.
 - [ ] `check_sim.py` com 0 erros.
+- [ ] `revisao_capitulos.py` com 0 avisos.
 - [ ] `mapas_mentais.py inserir` com 0 itens sem frase; mapas testados em 375 px.
 - [ ] Cronograma com o número de dias correto e véspera no dia anterior à prova.
 - [ ] Links testados (HTTP 200) e informados ao usuário.

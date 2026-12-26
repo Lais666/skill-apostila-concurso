@@ -9,6 +9,7 @@ Skill que ensina o Claude a produzir, **sozinho e sempre com a mesma qualidade**
 | Apostila em `.md` | Escrita por um "docente PhD": do zero, com analogias, figuras Mermaid, exemplos resolvidos, macetes, 20+ questões por capítulo e gabarito comentado **alternativa por alternativa** |
 | PDFs por tema | A4, capa, diagramas renderizados (centenas de páginas por tema) |
 | Resumão visual | Página única para celular, tema claro, com barras de peso, flashcards e mapas |
+| Pontos importantes por capítulo | Revisão em formato de mapa: ideia central e 6 a 9 cartões, cada um com **a regra explicada, um exemplo e a pegadinha da banca**, mais modo memória |
 | Mapas mentais | Um por capítulo, com ramos coloridos. Ao tocar em cada item aparece uma frase explicando o que ele é. O **modo memória** esconde os detalhes para você testar se lembra |
 | Simulados | Por matéria; ao responder, cada alternativa mostra **✔ por que é certa** ou **✘ por que está errada** |
 | Cronograma | Um cartão por dia até a véspera da prova, com **tempo em minutos** de cada tarefa, **quais questões fazer** (ex.: 1 a 10), caixinha para marcar e barra de progresso |
@@ -30,7 +31,8 @@ flowchart LR
   V1 --> PDF[Fase 3: PDFs por tema]
   V1 --> RES[Fase 4: Resumão mobile]
   RES --> SIM[Fase 5: Simulados + explicação por alternativa]
-  SIM --> MM[Fase 5b: Mapas mentais + frase por item]
+  SIM --> RV[Fase 5c: Pontos importantes por capítulo]
+  RV --> MM[Fase 5b: Mapas mentais + frase por item]
   MM --> CR[Fase 6: Cronograma diário]
   CR --> PUB[Fase 7: GitHub Pages + Artifact]
 ```
@@ -42,8 +44,9 @@ flowchart LR
 5. **Fase 4, resumão.** Página leve para revisar no celular.
 6. **Fase 5, simulados.** `sim.json`, um agente por matéria escreve a explicação de cada alternativa e `check_sim.py` confere que a explicação "Correta" bate com o gabarito em todas as questões.
 7. **Fase 5b, mapas mentais.** `mapas_mentais.py extrair` lê o mapa mental de cada capítulo, um agente por matéria escreve uma frase para cada item, `mapas_mentais.py inserir` junta tudo na página e confere que nenhum item ficou sem frase.
-8. **Fase 6, cronograma.** `cronograma.py` distribui os capítulos até a véspera: matéria de maior peso todo dia, domingo de revisão e reta final só com revisão e simulados.
-9. **Fase 7, publicação.** Repositório GitHub, Pages e artifact, sempre atualizando os mesmos.
+8. **Fase 5c, pontos importantes por capítulo.** Um agente por matéria escreve de 6 a 9 pontos por capítulo (regra + exemplo + pegadinha); `revisao_capitulos.py` valida e insere na página.
+9. **Fase 6, cronograma.** `cronograma.py` distribui os capítulos até a véspera: matéria de maior peso todo dia, domingo de revisão e reta final só com revisão e simulados.
+10. **Fase 7, publicação.** Repositório GitHub, Pages e artifact, sempre atualizando os mesmos.
 
 ## Estrutura do repositório
 
@@ -59,12 +62,14 @@ apostila-concurso/
 ├── workflows/
 │   ├── apostila.js                  ← pesquisa → docente → revisor (um pipeline por capítulo)
 │   ├── explicar-alternativas.js     ← explicação de cada alternativa (um agente por matéria)
-│   └── frases-mapas-mentais.js      ← uma frase para cada item dos mapas mentais
+│   ├── frases-mapas-mentais.js      ← uma frase para cada item dos mapas mentais
+│   └── revisao-por-capitulo.js      ← pontos importantes por capítulo (regra, exemplo, pegadinha)
 ├── scripts/
 │   ├── md2pdf.py                    ← .md → PDF por tema (Mermaid renderizado)
 │   ├── contar.py                    ← palavras e questões por capítulo; aponta capítulos curtos
 │   ├── merge_x.py                   ← junta as explicações no sim.json
 │   ├── check_sim.py                 ← valida o sim.json (gabarito × explicações)
+│   ├── revisao_capitulos.py         ← valida e insere a revisão por capítulo no resumão
 │   ├── mapas_mentais.py             ← extrai os mapas dos capítulos e insere no resumão com as frases
 │   ├── exemplo_cronograma_abdi_minutos.py ← cronograma com minutos e faixas de questões (modelo)
 │   ├── cronograma.py                ← gera o cronograma diário
@@ -136,6 +141,12 @@ Gere um PDF por tema da apostila e me envie.
 Faça o resumão visual para celular em tema claro, com flashcards e um simulado por matéria
 (cerca de 30 questões cada) em que, ao responder, cada alternativa diga por que está certa ou errada.
 Monte também o cronograma diário até <DD/MM> com caixinha para eu marcar.
+```
+
+**Revisão por capítulo:**
+```
+Faça a revisão dos pontos importantes por capítulo, no padrão de mapa mental, com uma explicação
+breve e um exemplo em cada ponto (e a pegadinha da banca). Nada vago.
 ```
 
 **Mapas mentais:**
