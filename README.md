@@ -12,7 +12,7 @@ Skill que ensina o Claude a produzir, **sozinho e sempre com a mesma qualidade**
 | Pontos importantes por capítulo | Revisão em formato de mapa: ideia central e 6 a 9 cartões, cada um com **a regra explicada, um exemplo e a pegadinha da banca**, mais modo memória |
 | Mapas mentais | Um por capítulo, com ramos coloridos. Ao tocar em cada item aparece uma frase explicando o que ele é. O **modo memória** esconde os detalhes para você testar se lembra |
 | Simulados | Por matéria; ao responder, cada alternativa mostra **✔ por que é certa** ou **✘ por que está errada** |
-| Cronograma | Um cartão por dia até a véspera da prova, com **tempo em minutos** de cada tarefa, **quais questões fazer** (ex.: 1 a 10), caixinha para marcar e barra de progresso |
+| Cronograma | Um cartão por dia até a véspera da prova, com **tempo em minutos** de cada tarefa, **quais questões fazer** (ex.: 1 a 10), 10 min de revisão por capítulo no último dia de cada capítulo, caixinha para marcar e barra de progresso |
 | Publicação | GitHub Pages + artifact do Claude |
 
 > Caso real que originou a skill: ABDI 2026 (banca FGV, Analista de TI): 56 capítulos, cerca de 1,1 milhão de palavras, 2.955 páginas em PDF, 225 questões de simulado e cronograma de 59 dias. Site de exemplo: https://lais666.github.io/revisao_conhecimentos/
@@ -45,7 +45,7 @@ flowchart LR
 6. **Fase 5, simulados.** `sim.json`, um agente por matéria escreve a explicação de cada alternativa e `check_sim.py` confere que a explicação "Correta" bate com o gabarito em todas as questões.
 7. **Fase 5b, mapas mentais.** `mapas_mentais.py extrair` lê o mapa mental de cada capítulo, um agente por matéria escreve uma frase para cada item, `mapas_mentais.py inserir` junta tudo na página e confere que nenhum item ficou sem frase.
 8. **Fase 5c, pontos importantes por capítulo.** Um agente por matéria escreve de 6 a 9 pontos por capítulo (regra + exemplo + pegadinha); `revisao_capitulos.py` valida e insere na página, e `revisao_no_md.py` coloca a mesma revisão no fim de cada capítulo dos PDFs.
-9. **Fase 6, cronograma.** `cronograma.py` distribui os capítulos até a véspera: matéria de maior peso todo dia, domingo de revisão e reta final só com revisão e simulados.
+9. **Fase 6, cronograma.** `cronograma.py` distribui os capítulos até a véspera: matéria de maior peso todo dia, domingo de revisão e reta final só com revisão e simulados. O último dia de cada capítulo ganha 10 min para a revisão por capítulo do PDF.
 10. **Fase 7, publicação.** Repositório GitHub, Pages e artifact, sempre atualizando os mesmos.
 
 ## Estrutura do repositório
@@ -72,7 +72,7 @@ apostila-concurso/
 │   ├── revisao_capitulos.py         ← valida e insere a revisão por capítulo no resumão
 │   ├── revisao_no_md.py             ← coloca a revisão no fim de cada capítulo .md / PDF
 │   ├── mapas_mentais.py             ← extrai os mapas dos capítulos e insere no resumão com as frases
-│   ├── exemplo_cronograma_abdi_minutos.py ← cronograma com minutos e faixas de questões (modelo)
+│   ├── exemplo_cronograma_abdi_minutos.py ← cronograma com minutos, faixas de questões e revisão por capítulo (modelo)
 │   ├── cronograma.py                ← gera o cronograma diário
 │   └── inject_cronograma.py         ← insere o cronograma com checkboxes no index.html
 └── templates/
