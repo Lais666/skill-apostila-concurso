@@ -44,7 +44,7 @@ flowchart LR
 5. **Fase 4, resumão.** Página leve para revisar no celular.
 6. **Fase 5, simulados.** `sim.json`, um agente por matéria escreve a explicação de cada alternativa e `check_sim.py` confere que a explicação "Correta" bate com o gabarito em todas as questões.
 7. **Fase 5b, mapas mentais.** `mapas_mentais.py extrair` lê o mapa mental de cada capítulo, um agente por matéria escreve uma frase para cada item, `mapas_mentais.py inserir` junta tudo na página e confere que nenhum item ficou sem frase.
-8. **Fase 5c, pontos importantes por capítulo.** Um agente por matéria escreve de 6 a 9 pontos por capítulo (regra + exemplo + pegadinha); `revisao_capitulos.py` valida e insere na página.
+8. **Fase 5c, pontos importantes por capítulo.** Um agente por matéria escreve de 6 a 9 pontos por capítulo (regra + exemplo + pegadinha); `revisao_capitulos.py` valida e insere na página, e `revisao_no_md.py` coloca a mesma revisão no fim de cada capítulo dos PDFs.
 9. **Fase 6, cronograma.** `cronograma.py` distribui os capítulos até a véspera: matéria de maior peso todo dia, domingo de revisão e reta final só com revisão e simulados.
 10. **Fase 7, publicação.** Repositório GitHub, Pages e artifact, sempre atualizando os mesmos.
 
@@ -70,6 +70,7 @@ apostila-concurso/
 │   ├── merge_x.py                   ← junta as explicações no sim.json
 │   ├── check_sim.py                 ← valida o sim.json (gabarito × explicações)
 │   ├── revisao_capitulos.py         ← valida e insere a revisão por capítulo no resumão
+│   ├── revisao_no_md.py             ← coloca a revisão no fim de cada capítulo .md / PDF
 │   ├── mapas_mentais.py             ← extrai os mapas dos capítulos e insere no resumão com as frases
 │   ├── exemplo_cronograma_abdi_minutos.py ← cronograma com minutos e faixas de questões (modelo)
 │   ├── cronograma.py                ← gera o cronograma diário
@@ -147,6 +148,7 @@ Monte também o cronograma diário até <DD/MM> com caixinha para eu marcar.
 ```
 Faça a revisão dos pontos importantes por capítulo, no padrão de mapa mental, com uma explicação
 breve e um exemplo em cada ponto (e a pegadinha da banca). Nada vago.
+Coloque essa revisão também no fim de cada capítulo de todos os PDFs.
 ```
 
 **Mapas mentais:**

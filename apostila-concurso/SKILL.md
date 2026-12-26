@@ -128,6 +128,7 @@ O usuário rejeitou uma revisão em tabela "Assunto / O essencial" por ser **vag
 
    No caso ABDI foram 502 pontos.
 2. `python -X utf8 scripts/revisao_capitulos.py <TRABALHO> <Resumao_X>/index.html`: valida e insere. O resultado precisa ter **0 avisos**.
+3. **Nos PDFs também:** `python -X utf8 scripts/revisao_no_md.py <TRABALHO> <ROOT_MD> FGV` acrescenta, no fim de cada `Cap_NN.md`, a seção "📌 Revisão por capítulo: pontos importantes" (ideia central + `### k. ramo`, regra, `> Exemplo` e `> ⚠️ Pegadinha`). É idempotente (marcador `<!-- REVISAO-CAPITULO -->`). Depois regere os PDFs (fase 3) e confira com `pypdf` que cada PDF tem uma seção de revisão por capítulo (ABDI: 8 por tema, 56 no total) e 0 páginas de Mermaid cru.
 
 Na página, no topo de cada tema, aparece "📌 Pontos importantes por capítulo".
 - Botões Cap. 1 a 8 e o centro escuro com a ideia do capítulo.
@@ -179,6 +180,7 @@ Se o script avisar que sobraram blocos, reduza as partes ou comece antes. Cada c
 - [ ] PDFs sem Mermaid cru; páginas por tema informadas.
 - [ ] `check_sim.py` com 0 erros.
 - [ ] `revisao_capitulos.py` com 0 avisos.
+- [ ] `revisao_no_md.py` rodado e PDFs regerados com a revisão no fim de cada capítulo.
 - [ ] `mapas_mentais.py inserir` com 0 itens sem frase; mapas testados em 375 px.
 - [ ] Cronograma com o número de dias correto e véspera no dia anterior à prova.
 - [ ] Links testados (HTTP 200) e informados ao usuário.
