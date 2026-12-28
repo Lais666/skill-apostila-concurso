@@ -86,7 +86,7 @@ Se houver Mermaid quebrado, corrija a sintaxe no `.md`: rótulos com parênteses
 Base: `templates/resumao_exemplo_abdi.html`, uma página única, offline, sem dependências. Estrutura e regras em `references/resumao-simulado.md`:
 - barras de peso de cada matéria;
 - nav fixa: Cronograma, Simulados, Flashcards, temas;
-- cerca de 8 flashcards por tema (localStorage);
+- cerca de 8 flashcards por tema (localStorage); depois, se o aluno pedir mais, cerca de 100 por matéria (ver "Flashcards em massa");
 - uma seção por tema com pontos importantes por capítulo (fase 5c), macetes, mapas mentais (fase 5b) e botão "Fazer o simulado". Não use tabela genérica "Assunto / O essencial": o usuário achou vaga.
 
 Extraia o conteúdo dos `.md` (resumo, macetes, pegadinhas). Não invente. Tema claro: `--bg:#fff; --sky:#0b5fa8; --ink:#0a2540; --pink:#d92a62`. **Troque todas as chaves de localStorage** (`abdiCards1`, `abdiSim1`, `abdiCrono1`) por chaves do novo concurso.
@@ -148,6 +148,12 @@ O usuário pediu que **exatamente o que o edital pede** fique em destaque, para 
    É idempotente. Precisa terminar sem avisos.
 5. **Nos simulados:** gere `simq_{id}.json` (n, s, o, a de cada questão), rode `workflows/edital-nos-simulados.js` com `args={"dir":"<TRABALHO>","edital":"<TRABALHO>\\edital_temas.json"}` (1 agente Sonnet por matéria, menos de 1 min) e depois `python -X utf8 scripts/edital_no_simulado.py <TRABALHO> <Resumao_X>/sim.json`. Cada questão ganha `"ed":{"i","t"}`; o template mostra "🎯 Edital, item X" acima do enunciado e, no resultado, "Itens do edital para revisar" com o número de erros por item. Confira com `check_sim.py` (0 erros) e 0 avisos.
 6. **Nos flashcards:** `python -X utf8 scripts/edital_nos_flashcards.py extrair <index.html> <TRABALHO>/cards.json`; um agente Sonnet grava `carded.json` (`[{"k","i","t"}]`, um por ficha, na ordem); depois `... inserir <index.html> <TRABALHO>/carded.json`. Cada ficha vira `['Cat','Pergunta','Resposta',['item','texto']]`, sem mudar a ordem (o progresso "Sabia" fica salvo pelo índice), e a frente da ficha mostra "🎯 Edital, item X".
+
+**Flashcards em massa (~100 por matéria).** Quando o aluno pedir mais flashcards:
+1. `python -X utf8 scripts/flashcards_em_massa.py existentes <index.html> <TRABALHO>/exist.json` (perguntas que já existem, por categoria).
+2. Rode `workflows/flashcards-100.js` com `args` = `{root, trabalho, banca, concurso, n:100, temas:[{n, cat}]}`: um agente Sonnet por tema lê o edital literal (`edital_temas.json`) e os capítulos (caixa 🎯 e seções 🎯 EDITAL) e devolve os cards com `cat, q, a, item, texto`. Em tema com duas categorias (ex.: Licitações/Convênios), diga no `cat` qual usar para cada parte.
+3. Copie o `journal.jsonl` do run para `<TRABALHO>` (caminhos longos quebram o Python no Windows) e rode `python -X utf8 scripts/flashcards_em_massa.py inserir <index.html> <TRABALHO>/journal.jsonl CAT1,CAT2,...`. Ele tira repetidos e inválidos e acrescenta no **fim** do array `C`, sem mudar o progresso salvo.
+4. `node --check` no script da página, abra a aba Flashcards e confira o total "0 de N"; publique site e artifact. Avise que os cards foram feitos por agentes e que o aluno pode comentar os que achar errados.
 7. **No cronograma:** ver fase 6.
 8. Regere os PDFs (fase 3) e confira com `pypdf` 1 caixa "O que o edital pede neste" por capítulo. ABDI: 56 caixas, 632 seções com selo.
 
@@ -202,5 +208,6 @@ Se o script avisar que sobraram blocos, reduza as partes ou comece antes. Cada c
 - [ ] `revisao_no_md.py` rodado e PDFs regerados com a revisão no fim de cada capítulo.
 - [ ] `mapas_mentais.py inserir` com 0 itens sem frase; mapas testados em 375 px.
 - [ ] Cronograma com o número de dias correto e véspera no dia anterior à prova.
+- [ ] Flashcards em massa (se pedidos): novos só no fim do array `C`, sem repetidos, total conferido na aba Flashcards.
 - [ ] Links testados (HTTP 200) e informados ao usuário.
 - [ ] Diga claramente o que **não** foi verificado (por exemplo, "não testei no celular").
