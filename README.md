@@ -76,6 +76,7 @@ apostila-concurso/
 │   └── revisao-por-capitulo.js      ← pontos importantes por capítulo (regra, exemplo, pegadinha)
 ├── scripts/
 │   ├── md2pdf.py                    ← .md → PDF por tema (Mermaid renderizado)
+│   ├── dividir_mapas.py             ← divide os mapas mentais grandes (nada sobreposto no PDF)
 │   ├── contar.py                    ← palavras e questões por capítulo; aponta capítulos curtos
 │   ├── merge_x.py                   ← junta as explicações no sim.json
 │   ├── check_sim.py                 ← valida o sim.json (gabarito × explicações)

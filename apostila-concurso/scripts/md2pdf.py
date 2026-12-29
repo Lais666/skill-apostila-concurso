@@ -36,7 +36,8 @@ blockquote{border-left:5px solid #f2a900;background:#fff8e1;margin:10px 0;paddin
 code{background:#eef1f6;padding:1px 4px;border-radius:3px;font-family:Consolas,monospace;font-size:9.5pt}
 pre{background:#1e2533;color:#e8ecf3;padding:10px;border-radius:6px;white-space:pre-wrap;page-break-inside:avoid}
 pre code{background:none;color:inherit}
-.mermaid{background:#fff;text-align:center;page-break-inside:avoid;margin:12px 0}
+.mermaid{background:#fff;text-align:center;page-break-inside:avoid;break-inside:avoid;margin:12px 0}
+p:has(+ pre.mermaid),p:has(+ .mermaid){break-after:avoid;page-break-after:avoid}
 .mermaid svg{max-width:100%;height:auto}
 .mmfail{background:#f4f6fa;color:#333;font-size:9pt}
 .capa{height:250mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
