@@ -248,6 +248,7 @@ Se o script avisar que sobraram blocos, reduza as partes ou comece antes. Cada c
 - [ ] Todo item do edital está mapeado para um capítulo.
 - [ ] `contar.py` sem capítulos curtos; total de palavras informado.
 - [ ] PDFs sem Mermaid cru; páginas por tema informadas.
+- [ ] Área "📚 Apostilas em PDF" no resumão (seção `#pdfs` antes do cronograma, link no menu): um cartão por tema com ícone e cor, páginas, tamanho, capítulos em `<details>`, botões Abrir e Baixar. Os PDFs vão para `pdf/` no repositório do GitHub Pages (cada um < 100 MB). No artifact não há download: não envie os PDFs para lá; um script troca os links pelos do GitHub Pages quando a página não está em github.io.
 - [ ] Flashcards na ordem da apostila (matéria → capítulo), sem embaralhar, com o capítulo na etiqueta e um filtro por capítulo (cada card tem o número do capítulo em `CAPN`). O aluno estuda em ordem e não quer ver card de assunto que ainda não estudou.
 - [ ] `gabarito_completo.py` rodado: toda resposta do gabarito tem "📄 A questão" e "← resposta certa".
 - [ ] `dividir_mapas.py` rodado: nenhum mapa mental com mais de 13 itens; páginas de mapa conferidas em imagem.
