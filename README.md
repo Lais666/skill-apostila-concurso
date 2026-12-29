@@ -77,6 +77,7 @@ apostila-concurso/
 ├── scripts/
 │   ├── md2pdf.py                    ← .md → PDF por tema (Mermaid renderizado)
 │   ├── dividir_mapas.py             ← divide os mapas mentais grandes (nada sobreposto no PDF)
+│   ├── gabarito_completo.py         ← gabarito que repete a questão, alternativas uma por linha
 │   ├── contar.py                    ← palavras e questões por capítulo; aponta capítulos curtos
 │   ├── merge_x.py                   ← junta as explicações no sim.json
 │   ├── check_sim.py                 ← valida o sim.json (gabarito × explicações)

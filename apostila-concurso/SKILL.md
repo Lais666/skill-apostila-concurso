@@ -96,6 +96,8 @@ python -X utf8 scripts/md2pdf.py <ROOT_MD> <PASTA_PDF> config_pdf.json
 ```
 `config_pdf.json`: `{"titulo":"Apostila X 2027 – FGV","cargo":"...","temas":{"1":"Língua Portuguesa",...}}`.
 
+**Antes do PDF, monte o gabarito completo:** `python -X utf8 scripts/gabarito_completo.py <ROOT_MD>/temas`. Cada resposta do gabarito comentado repete a questão inteira, com as alternativas uma por linha e a certa marcada com ✅, e só depois vem o comentário. Assim o aluno não precisa voltar à bateria (pedido do usuário). Na bateria, cada alternativa também fica na sua própria linha.
+
 **Antes do PDF, divida os mapas mentais:** `python -X utf8 scripts/dividir_mapas.py <ROOT_MD>/temas`. Mapa mental com mais de cerca de 13 itens sai com caixas umas em cima das outras no PDF (o usuário reclamou do Cap. 2 de TI). O script deixa a visão geral só com os ramos principais e cria um mapa pequeno por ramo, sub-ramo e parte. Confira visualmente 2 ou 3 páginas de mapa (renderize com `pypdfium2`) antes de entregar.
 
 O script:
@@ -246,6 +248,7 @@ Se o script avisar que sobraram blocos, reduza as partes ou comece antes. Cada c
 - [ ] Todo item do edital está mapeado para um capítulo.
 - [ ] `contar.py` sem capítulos curtos; total de palavras informado.
 - [ ] PDFs sem Mermaid cru; páginas por tema informadas.
+- [ ] `gabarito_completo.py` rodado: toda resposta do gabarito tem "📄 A questão" e "← resposta certa".
 - [ ] `dividir_mapas.py` rodado: nenhum mapa mental com mais de 13 itens; páginas de mapa conferidas em imagem.
 - [ ] `check_sim.py` com 0 erros.
 - [ ] `revisao_capitulos.py` com 0 avisos.
