@@ -248,6 +248,7 @@ Se o script avisar que sobraram blocos, reduza as partes ou comece antes. Cada c
 - [ ] Todo item do edital está mapeado para um capítulo.
 - [ ] `contar.py` sem capítulos curtos; total de palavras informado.
 - [ ] PDFs sem Mermaid cru; páginas por tema informadas.
+- [ ] Flashcards na ordem da apostila (matéria → capítulo), sem embaralhar, com o capítulo na etiqueta e um filtro por capítulo (cada card tem o número do capítulo em `CAPN`). O aluno estuda em ordem e não quer ver card de assunto que ainda não estudou.
 - [ ] `gabarito_completo.py` rodado: toda resposta do gabarito tem "📄 A questão" e "← resposta certa".
 - [ ] `dividir_mapas.py` rodado: nenhum mapa mental com mais de 13 itens; páginas de mapa conferidas em imagem.
 - [ ] `check_sim.py` com 0 erros.
