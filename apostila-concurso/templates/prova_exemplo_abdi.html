@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prova simulada ABDI 2026 · FGV</title>
+<meta name="theme-color" content="#f4f4f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f4f1;--bg2:#eaeae5;--paper:#fafaf8;--line:#d5d5ce;--ink:#30302d;--soft:#5f5f5a;--sky:#2f5f8f;--sky2:#e3ebf3;--pink:#c8325f;--ok:#2e7d4f;--okb:#e3f1e8;--bad:#b3261e;--badb:#f8e4e2;--warn:#8a6200;--warnb:#fbf1d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:0;padding:0 16px;cursor:pointer;background:var(--bg2);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.pri{background:var(--sky);color:#fff;font-weight:700}
+.dang{background:var(--pink);color:#fff;font-weight:700}
+.ghost{background:transparent;border:1.5px solid var(--line)}
+h1{font-weight:300;font-size:clamp(30px,7vw,46px);line-height:1.05;margin:0 0 6px}
+h2{font-size:clamp(21px,4.5vw,27px);margin:0 0 10px;color:var(--sky)}
+.sub{color:var(--soft)}
+.top{padding:22px 0 8px}
+.back{display:inline-block;margin-bottom:14px;font-size:14px;text-decoration:none;background:var(--bg2);padding:9px 14px;border-radius:20px;color:var(--ink)}
+.box{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.pv{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;text-align:left;min-height:auto}
+.pv b{font-size:20px}
+.pv.on{border-color:var(--sky);box-shadow:0 0 0 3px var(--sky2)}
+.pv small{color:var(--soft)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl td.n,.tbl th.n{text-align:right;white-space:nowrap}
+.tbl tr.area td{font-weight:700;background:var(--bg2)}
+.rules li{margin:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* prova */
+#exam{display:none}
+.bar{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
+.bar .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;padding:6px 12px;border-radius:10px;background:var(--paper);border:1.5px solid var(--line)}
+.clock.low{color:var(--bad);border-color:var(--bad)}
+.prog{flex:1 1 120px;font-size:14px;color:var(--soft)}
+.qcard{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.qmeta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-bottom:10px}
+.qmeta b{color:var(--ink)}
+.qs{font-size:17px;white-space:pre-line}
+.qs pre,.why pre,.cm pre{white-space:pre;background:#30302d;color:#ececE7;padding:10px;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.45}
+.alts{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:8px}
+.alts button{width:100%;text-align:left;display:flex;gap:12px;align-items:flex-start;padding:11px 12px;background:var(--bg);border:1.5px solid var(--line);min-height:48px;line-height:1.45}
+.alts button .l{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--soft);font-weight:700;font-size:14px}
+.alts button.sel{border-color:var(--sky);background:var(--sky2)}
+.alts button.sel .l{background:var(--sky);border-color:var(--sky);color:#fff}
+details.txt{background:var(--bg);border:1.5px dashed var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+details.txt summary{cursor:pointer;font-weight:700;min-height:32px}
+details.txt div{white-space:pre-line;font-size:15.5px;margin-top:8px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.nav button{flex:1 1 110px}
+.mk.on{background:var(--warnb);color:var(--warn);font-weight:700}
+#map{display:none}
+.mapg{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.mapg button{padding:0;min-height:44px;font-weight:700;font-size:14px;background:var(--paper);border:1.5px solid var(--line)}
+.mapg button.ans{background:var(--sky2);border-color:var(--sky)}
+.mapg button.mk{background:var(--warnb);border-color:var(--warn)}
+.mapg button.cur{outline:3px solid var(--pink)}
+.mapg button.r{background:var(--okb);border-color:var(--ok)}
+.mapg button.w{background:var(--badb);border-color:var(--bad)}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin:8px 0}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1.5px solid var(--line)}
+.secl{font-size:13px;font-weight:700;color:var(--soft);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+/* modal */
+.modal{position:fixed;inset:0;background:#0006;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal.on{display:flex}
+.modal .box{max-width:440px;width:100%;margin:0}
+/* resultado */
+#res{display:none}
+.score{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.big{font-size:clamp(42px,11vw,64px);font-weight:300;line-height:1}
+.verdict{padding:8px 14px;border-radius:12px;font-weight:700}
+.verdict.ok{background:var(--okb);color:var(--ok)}
+.verdict.bad{background:var(--badb);color:var(--bad)}
+.meter{height:12px;border-radius:6px;background:var(--bg2);position:relative;overflow:hidden;margin:12px 0 4px}
+.meter b{position:absolute;left:0;top:0;bottom:0;background:var(--sky);border-radius:6px}
+.meter i{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--pink)}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.filt button.on{background:var(--sky);color:#fff}
+.rq{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:var(--paper)}
+.rq .hd{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-bottom:8px}
+.pill{font-weight:700;border-radius:8px;padding:2px 8px;font-size:13px}
+.pill.r{background:var(--okb);color:var(--ok)}.pill.w{background:var(--badb);color:var(--bad)}.pill.b{background:var(--warnb);color:var(--warn)}
+.ra{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.ra li{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px}
+.ra li.c{border-color:var(--ok);background:var(--okb)}
+.ra li.x{border-color:var(--bad);background:var(--badb)}
+.ra .why{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+.cm{margin-top:10px;font-size:15px;background:var(--bg);border-radius:10px;padding:10px}
+.ed{font-size:13px;background:var(--warnb);color:var(--warn);border-radius:8px;padding:4px 8px;display:inline-block;margin-bottom:8px}
+.hist li{margin:3px 0}
+footer{padding:30px 0;color:var(--soft);font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- INÍCIO -->
+<main id="home" class="wrap">
+  <div class="top">
+    <a class="back" href="index.html">← Voltar ao resumão</a>
+    <h1>📝 Prova simulada</h1>
+    <p class="sub">Igual ao dia da prova: 60 questões no padrão FGV, cronômetro de 3h30 e correção só quando você entregar.</p>
+  </div>
+  <div id="resume"></div>
+  <h2>Escolha a prova</h2>
+  <div class="grid3" id="pvs"><p class="sub">Carregando provas…</p></div>
+
+  <div class="box">
+    <h2>Como é a prova (edital ABDI 2026)</h2>
+    <table class="tbl" id="comp"></table>
+  </div>
+  <div class="box rules">
+    <h2>Regras deste simulado</h2>
+    <ul>
+      <li>⏱ <b>3h30</b> (das 13h30 às 17h00 no dia real). Quando o tempo acaba, a prova é entregue sozinha.</li>
+      <li>Você pode trocar a resposta e <b>marcar para revisar</b> quantas vezes quiser antes de entregar. O mapa mostra o que falta.</li>
+      <li><b>Nada é corrigido durante a prova.</b> Ao entregar, você vê nota, aprovação e a explicação de cada alternativa.</li>
+      <li>Aprovação: <b>12,5 pontos ou mais</b> (50% de 25) e <b>não zerar nenhuma das três áreas</b>. Questão em branco vale zero.</li>
+      <li>No dia real você só pode sair depois de <b>2 horas</b>. Aqui você pode entregar antes, mas o resultado avisa.</li>
+      <li>Se fechar a página, o progresso e o cronômetro continuam salvos neste aparelho.</li>
+    </ul>
+  </div>
+  <div class="box" id="histbox" hidden><h2>Seu histórico</h2><ul class="hist" id="hist"></ul></div>
+  <footer>Questões inéditas escritas no estilo da FGV a partir do edital e da apostila; não são questões oficiais.</footer>
+</main>
+
+<!-- PROVA -->
+<div id="exam">
+  <div class="bar"><div class="wrap">
+    <span class="clock" id="clock" aria-live="off">3:30:00</span>
+    <span class="prog" id="prog"></span>
+    <button class="ghost" id="bmap">Mapa</button>
+    <button class="dang" id="bsend">Entregar</button>
+  </div></div>
+  <div class="wrap">
+    <div id="map" class="box">
+      <div class="leg"><span><i style="background:var(--sky2);border-color:var(--sky)"></i>respondida</span><span><i style="background:var(--warnb);border-color:var(--warn)"></i>marcada p/ revisar</span><span><i></i>em branco</span></div>
+      <div id="mapg"></div>
+    </div>
+    <div class="qcard" id="qcard"></div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<main id="res" class="wrap"></main>
+
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+
+<script>
+(()=>{
+const K='abdiProva1',KH='abdiProvaHist1',DUR=210*60*1000,MIN=120*60*1000;
+const AREAS=[{a:'Conhecimentos Gerais',v:0.3,m:[['Língua Portuguesa',8],['Raciocínio Lógico',6],['Noções de Informática',6]]},
+{a:'Conhecimentos Institucionais',v:0.3,m:[['Serviços sociais autônomos',4],['Lei, decreto e Estatuto da ABDI',4],['Licitações, contratos e convênios',8],['Ética, missão e atuação',4]]},
+{a:'Conhecimentos Específicos',v:0.65,m:[['Desenvolvimento de TI',20]]}];
+const $=id=>document.getElementById(id),L='ABCDE';
+let P=null,st=null,tick=null;
+const fmt=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000);return Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const nf=x=>x.toFixed(2).replace(/\.?0+$/,'').replace('.',',');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const rich=s=>{// mantém <pre><code>, escapa o resto
+  const parts=String(s).split(/(<pre><code>[\s\S]*?<\/code><\/pre>)/);return parts.map(p=>p.startsWith('<pre><code>')?'<pre><code>'+esc(p.slice(11,-13))+'</code></pre>':esc(p)).join('')};
+
+$('comp').innerHTML='<tr><th>Área / disciplina</th><th class="n">Questões</th><th class="n">Valor</th><th class="n">Pontos</th></tr>'+AREAS.map(A=>{const n=A.m.reduce((s,m)=>s+m[1],0);return `<tr class="area"><td>${A.a}</td><td class="n">${n}</td><td class="n">${nf(A.v)}</td><td class="n">${nf(n*A.v)}</td></tr>`+A.m.map(m=>`<tr><td>${m[0]}</td><td class="n">${m[1]}</td><td class="n">${nf(A.v)}</td><td class="n">${nf(m[1]*A.v)}</td></tr>`).join('')}).join('')+'<tr class="area"><td>Total</td><td class="n">60</td><td></td><td class="n">25</td></tr>';
+
+function drawHome(){
+  const H=load(KH,[]);st=load(K,null);
+  $('pvs').innerHTML=P.provas.map(p=>{const h=H.filter(x=>x.id===p.id);const b=h.length?Math.max(...h.map(x=>x.pts)):null;
+    return `<button class="pv" data-id="${p.id}"><b>${p.n}</b><small>${p.d}</small><small>60 questões · 3h30${b!=null?' · melhor nota '+nf(b)+' pts':''}</small><span class="pri" style="padding:10px 14px;border-radius:10px;text-align:center;margin-top:6px">Começar ${p.n}</span></button>`}).join('');
+  if(st&&!st.done){const p=P.provas.find(x=>x.id===st.id);const n=Object.keys(st.ans).length;
+    $('resume').innerHTML=`<div class="box" style="border-color:var(--sky)"><b>Prova em andamento: ${p.n}</b><p class="sub" style="margin:4px 0 10px">${n} de 60 respondidas · tempo restante ${fmt(st.t0+DUR-Date.now())}</p><div class="row"><button class="pri" id="bcont">Continuar a prova</button><button class="ghost" id="bdisc">Abandonar</button></div></div>`;
+    $('bcont').onclick=()=>openExam();$('bdisc').onclick=()=>ask('Abandonar a prova em andamento? As respostas serão apagadas.','Abandonar',()=>{localStorage.removeItem(K);st=null;drawHome()})}
+  else $('resume').innerHTML='';
+  $('histbox').hidden=!H.length;
+  $('hist').innerHTML=H.slice().reverse().map(x=>`<li>${x.dt} · <b>${x.n}</b>: ${nf(x.pts)} pts (${x.ac}/60) · ${x.ap?'✅ aprovado(a)':'❌ não aprovado(a)'} · ${x.tm}</li>`).join('');
+}
+$('pvs').addEventListener('click',e=>{const b=e.target.closest('.pv');if(!b)return;const id=b.dataset.id,p=P.provas.find(x=>x.id===id);
+  const go=()=>{st={id,t0:Date.now(),ans:{},mk:{},cur:0,done:false};save();openExam()};
+  if(st&&!st.done)ask('Já existe uma prova em andamento. Começar a '+p.n+' do zero e apagar a outra?','Começar do zero',go);
+  else ask(`<b>${p.n}</b><br>60 questões · 3h30 de prova.<br>O cronômetro começa ao tocar em "Começar". Boa prova! 🍀`,'Começar',go)});
+
+function ask(html,ok,fn,cancel='Cancelar'){$('mbox').innerHTML=`<p style="margin-top:0">${html}</p><div class="row" style="justify-content:flex-end"><button class="ghost" id="mc">${cancel}</button><button class="pri" id="mo">${ok}</button></div>`;$('modal').classList.add('on');$('mc').onclick=()=>$('modal').classList.remove('on');$('mo').onclick=()=>{$('modal').classList.remove('on');fn()};$('mo').focus()}
+
+function prova(){return P.provas.find(x=>x.id===st.id)}
+function openExam(){$('home').style.display='none';$('res').style.display='none';$('exam').style.display='block';drawQ();clearInterval(tick);tick=setInterval(clock,1000);clock();scrollTo(0,0)}
+function clock(){const left=st.t0+DUR-Date.now();$('clock').textContent=fmt(left);$('clock').classList.toggle('low',left<15*60*1000);if(left<=0){clearInterval(tick);finish(true)}}
+function drawQ(){const p=prova(),i=st.cur,q=p.q[i],sel=st.ans[i];
+  $('prog').textContent=`Questão ${i+1} de 60 · ${Object.keys(st.ans).length} respondidas`;
+  $('qcard').innerHTML=`<div class="qmeta"><span><b>Questão ${i+1}</b> · ${esc(q.mat)}</span><span>${esc(q.area)}</span></div>
+  ${q.tx!=null?`<details class="txt"${q.first?' open':''}><summary>📄 Texto para as questões de Língua Portuguesa</summary><div>${esc(P.textos[q.tx])}</div></details>`:''}
+  <div class="qs">${rich(q.s)}</div>
+  <ol class="alts">${q.o.map((o,k)=>`<li><button data-k="${k}" class="${sel===k?'sel':''}" aria-pressed="${sel===k}"><span class="l">${L[k]}</span><span>${rich(o)}</span></button></li>`).join('')}</ol>
+  <div class="nav"><button class="ghost" id="bprev" ${i===0?'disabled':''}>← Anterior</button><button class="mk ${st.mk[i]?'on':''}" id="bmk">${st.mk[i]?'★ Marcada':'☆ Revisar depois'}</button><button class="pri" id="bnext">${i<59?'Próxima →':'Ir para o mapa'}</button></div>
+  ${sel!=null?'<p class="sub" style="font-size:14px;margin:10px 0 0">Toque de novo na alternativa marcada para deixar em branco.</p>':''}`;
+  if($('map').style.display==='block')drawMap()}
+$('qcard').addEventListener('click',e=>{const b=e.target.closest('.alts button');if(b){const k=+b.dataset.k,i=st.cur;if(st.ans[i]===k)delete st.ans[i];else st.ans[i]=k;save();drawQ();return}
+  if(e.target.id==='bprev'){st.cur--;save();drawQ();scrollTo(0,0)}
+  else if(e.target.id==='bnext'){if(st.cur<59){st.cur++;save();drawQ();scrollTo(0,0)}else{showMap(true)}}
+  else if(e.target.id==='bmk'){st.mk[st.cur]?delete st.mk[st.cur]:st.mk[st.cur]=1;save();drawQ()}});
+function drawMap(){const p=prova();let h='',last='';p.q.forEach((q,i)=>{if(q.mat!==last){if(last)h+='</div>';h+=`<div class="secl">${esc(q.mat)}</div><div class="mapg">`;last=q.mat}
+  h+=`<button data-i="${i}" class="${st.mk[i]?'mk':st.ans[i]!=null?'ans':''} ${i===st.cur?'cur':''}" aria-label="Questão ${i+1}">${i+1}</button>`});$('mapg').innerHTML=h+'</div>'}
+function showMap(force){const m=$('map'),on=force||m.style.display!=='block';m.style.display=on?'block':'none';$('bmap').textContent=on?'Fechar mapa':'Mapa';if(on){drawMap();m.scrollIntoView({behavior:'smooth'})}}
+$('bmap').onclick=()=>showMap();
+$('mapg').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;st.cur=+b.dataset.i;save();showMap(false);$('map').style.display='none';$('bmap').textContent='Mapa';drawQ();scrollTo(0,0)});
+$('bsend').onclick=()=>{const n=Object.keys(st.ans).length,mk=Object.keys(st.mk).length,used=Date.now()-st.t0;
+  ask(`Entregar a prova agora?<br><br>Respondidas: <b>${n} de 60</b>${60-n?'<br>Em branco: <b>'+(60-n)+'</b> (valem zero)':''}${mk?'<br>Marcadas para revisar: <b>'+mk+'</b>':''}<br>Tempo usado: <b>${fmt(used)}</b>${used<MIN?'<br><br>⚠️ No dia real só é permitido sair após 2h de prova.':''}`,'Entregar',()=>finish(false),'Voltar à prova')};
+
+function finish(auto){clearInterval(tick);const p=prova();st.done=true;st.t1=Math.min(Date.now(),st.t0+DUR);save();
+  const by={};let pts=0,ac=0;p.q.forEach((q,i)=>{const r=st.ans[i]===q.a;const k=q.mat;(by[k]=by[k]||{n:0,r:0,b:0,v:q.v,area:q.area});by[k].n++;if(r){by[k].r++;pts+=q.v;ac++}else if(st.ans[i]==null)by[k].b++});
+  const ar={};AREAS.forEach(A=>{ar[A.a]={r:0,n:0,pts:0}});Object.values(by).forEach(m=>{ar[m.area].r+=m.r;ar[m.area].n+=m.n;ar[m.area].pts+=m.r*m.v});
+  const zer=Object.entries(ar).filter(([a,v])=>v.r===0).map(([a])=>a);pts=Math.round(pts*100)/100;const ap=pts>=12.5&&!zer.length;
+  const H=load(KH,[]);const d=new Date();H.push({id:p.id,n:p.n,pts,ac,ap,tm:fmt(st.t1-st.t0),dt:d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});try{localStorage.setItem(KH,JSON.stringify(H.slice(-30)))}catch(e){}
+  showRes(p,{by,ar,pts,ac,ap,zer,auto})}
+
+function showRes(p,R){$('exam').style.display='none';$('home').style.display='none';const el=$('res');el.style.display='block';scrollTo(0,0);
+  const used=st.t1-st.t0;
+  const rows=AREAS.map(A=>`<tr class="area"><td>${A.a}</td><td class="n">${R.ar[A.a].r}/${R.ar[A.a].n}</td><td class="n">${nf(R.ar[A.a].pts)}</td></tr>`+A.m.map(m=>{const x=R.by[m[0]]||{r:0,n:m[1],b:0,v:A.v};return `<tr><td>${m[0]}${x.b?` <span class="sub" style="font-size:13px">(${x.b} em branco)</span>`:''}</td><td class="n">${x.r}/${x.n}</td><td class="n">${nf(x.r*x.v)}</td></tr>`}).join('')).join('');
+  const weak=Object.entries(R.by).map(([k,v])=>[k,v.r/v.n]).sort((a,b)=>a[1]-b[1]).slice(0,3).filter(x=>x[1]<0.7);
+  el.innerHTML=`<div class="top"><a class="back" href="index.html">← Voltar ao resumão</a><h1>Resultado · ${esc(p.n)}</h1><p class="sub">${R.auto?'⏰ O tempo acabou e a prova foi entregue automaticamente. ':''}Tempo usado: ${fmt(used)} de 3:30:00.${used<MIN?' No dia real seria preciso ficar ao menos 2h.':''}</p></div>
+  <div class="box"><div class="score"><div><div class="big">${nf(R.pts)}</div><div class="sub">de 25 pontos · ${R.ac} acertos em 60</div></div><span class="verdict ${R.ap?'ok':'bad'}">${R.ap?'✅ Aprovado(a) na prova objetiva':'❌ Não aprovado(a)'}</span></div>
+  <div class="meter" aria-hidden="true"><b style="width:${Math.min(100,R.pts/25*100)}%"></b><i></i></div><div class="sub" style="font-size:13px">A linha rosa é o mínimo de 12,5 pontos.</div>
+  ${R.zer.length?`<p style="color:var(--bad);font-weight:700">Você zerou: ${R.zer.join(', ')}. Pelo edital isso elimina, mesmo com nota alta.</p>`:''}
+  ${weak.length?`<p><b>Para estudar primeiro:</b> ${weak.map(w=>esc(w[0])+' ('+Math.round(w[1]*100)+'%)').join(', ')}.</p>`:''}</div>
+  <div class="box"><h2>Desempenho por área</h2><table class="tbl"><tr><th>Área / disciplina</th><th class="n">Acertos</th><th class="n">Pontos</th></tr>${rows}<tr class="area"><td>Total</td><td class="n">${R.ac}/60</td><td class="n">${nf(R.pts)}</td></tr></table></div>
+  <div class="box"><h2>Gabarito comentado</h2><p class="sub">Cada alternativa explica por que está certa ou errada.</p>
+  <div class="filt" id="filt"><button data-f="w" class="on">Erradas e em branco</button><button data-f="all">Todas</button><button data-f="mk">Marcadas p/ revisar</button></div>
+  <div class="mapg" id="rmap"></div><div id="rlist"></div></div>
+  <div class="row" style="margin:10px 0 40px"><button class="pri" id="bhome">Fazer outra prova</button></div>`;
+  $('rmap').innerHTML=p.q.map((q,i)=>`<button data-i="${i}" class="${st.ans[i]===q.a?'r':'w'}" aria-label="Questão ${i+1}">${i+1}</button>`).join('');
+  const list=f=>{$('rlist').innerHTML=p.q.map((q,i)=>{const u=st.ans[i],ok=u===q.a;if(f==='w'&&ok)return'';if(f==='mk'&&!st.mk[i])return'';
+    return `<div class="rq" id="rq${i}"><div class="hd"><span><b>Questão ${i+1}</b> · ${esc(q.mat)}</span><span class="pill ${ok?'r':u==null?'b':'w'}">${ok?'Acertou':u==null?'Em branco':'Errou · marcou '+L[u]}</span></div>
+    ${q.ed?`<span class="ed">🎯 Edital, item ${esc(q.ed.i)}: ${esc(q.ed.t)}</span>`:''}
+    ${q.tx!=null?`<details class="txt"><summary>📄 Ver o texto</summary><div>${esc(P.textos[q.tx])}</div></details>`:''}
+    <div class="qs">${rich(q.s)}</div><ul class="ra">${q.o.map((o,k)=>`<li class="${k===q.a?'c':k===u?'x':''}"><b>${L[k]})</b> ${rich(o)}${k===q.a?' ✔':k===u?' ✘ (sua resposta)':''}<span class="why">${esc((q.x[k]||'').replace(/^(Correta|Errada):\s*/,''))}</span></li>`).join('')}</ul>
+    <div class="cm"><b>Comentário do professor:</b> ${rich(q.e)}</div></div>`}).join('')||'<p class="sub">Nada aqui. 🎉</p>'};
+  list('w');
+  $('filt').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('filt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));list(b.dataset.f)};
+  $('rmap').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(!$('rq'+i)){$('filt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));list('all')}$('rq'+i).scrollIntoView({behavior:'smooth'})};
+  $('bhome').onclick=()=>{localStorage.removeItem(K);st=null;el.style.display='none';$('home').style.display='block';drawHome();scrollTo(0,0)}}
+
+fetch('prova.json').then(r=>r.json()).then(j=>{P=j;st=load(K,null);
+  if(st&&st.done){localStorage.removeItem(K);st=null}
+  if(st&&!st.done&&st.t0+DUR<=Date.now()){openExam();return}
+  drawHome()}).catch(()=>{$('pvs').innerHTML='<p class="sub">Não consegui carregar as provas. Verifique a conexão e recarregue.</p>'});
+})();
+</script>
+</body>
+</html>

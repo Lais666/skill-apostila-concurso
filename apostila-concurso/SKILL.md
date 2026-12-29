@@ -1,11 +1,11 @@
 ---
 name: apostila-concurso
-description: Cria material completo de estudo para concurso público ou processo seletivo brasileiro a partir do edital. Inclui plano de ensino, pesquisa profunda gravada em .md (RAG), apostila escrita por um "docente PhD" com questões no padrão da banca e gabarito comentado alternativa por alternativa, PDFs por tema, resumão visual para celular com flashcards e simulados que explicam cada alternativa, cronograma diário com caixinhas até a prova e publicação no GitHub Pages. Use quando o usuário pedir apostila, material, resumo, simulado, questões ou cronograma para um concurso (FGV, Cebraspe, FCC, Vunesp, Cesgranrio etc.) ou enviar um edital.
+description: Cria material completo de estudo para concurso público ou processo seletivo brasileiro a partir do edital. Inclui plano de ensino, pesquisa profunda gravada em .md (RAG), apostila escrita por um "docente PhD" com questões no padrão da banca e gabarito comentado alternativa por alternativa, PDFs por tema, resumão visual para celular (off-white) com ~100 flashcards por matéria, simulados por matéria e por capítulo que explicam cada alternativa, prova simulada completa cronometrada no formato do edital (correção só ao entregar), cronograma diário com caixinhas até a prova e publicação no GitHub Pages. Use quando o usuário pedir apostila, material, resumo, simulado, questões ou cronograma para um concurso (FGV, Cebraspe, FCC, Vunesp, Cesgranrio etc.) ou enviar um edital.
 ---
 
 # Apostila de concurso: método completo
 
-Este é o método usado para produzir o material ABDI 2026 (FGV): 56 capítulos, cerca de 1,1 milhão de palavras, 2.955 páginas em PDF, 225 questões de simulado com explicação por alternativa e cronograma de 59 dias. Siga as fases **na ordem**. Cada fase tem um "pronto quando".
+Este é o método usado para produzir o material ABDI 2026 (FGV): 56 capítulos, cerca de 1,1 milhão de palavras, 2.955 páginas em PDF, 225 questões de simulado por matéria + 560 por capítulo + 3 provas simuladas completas (180), 740 flashcards e cronograma de 59 dias, tudo com explicação por alternativa e item do edital. Siga as fases **na ordem**. Cada fase tem um "pronto quando".
 
 ## Lições que o usuário ensinou (não repita os erros)
 
@@ -16,7 +16,30 @@ Este é o método usado para produzir o material ABDI 2026 (FGV): 56 capítulos,
 5. Não há limite de páginas. Meta: **7.000 palavras ou mais por capítulo** e **20 questões ou mais por capítulo**.
 6. Tudo em `.md` primeiro (é a fonte de verdade). PDF, site e simulado são gerados a partir disso.
 7. Diga a verdade sobre o que é "estilo da banca" e o que é questão oficial literal. Não afirme que uma questão é oficial sem fonte.
-8. Tema claro no site (o usuário pediu), pensado para celular.
+8. Tema claro no site (o usuário pediu), pensado para celular, mas **off-white neutro, sem branco puro e sem bege** (ela estuda à noite; o bege foi rejeitado como "cor de coco").
+9. **Entregue o pacote completo de primeira.** No ABDI, cada item abaixo foi pedido depois, um por vez ("picado"). Na próxima vez, tudo isto já sai na primeira entrega, sem esperar pedido.
+10. O aluno faz simulado **só do que já estudou**: simulado por capítulo é obrigatório; o simulado da matéria toda e a prova completa vêm depois.
+
+## Pacote padrão: o que SEMPRE sai na primeira entrega
+
+Sem o usuário precisar pedir, entregue tudo isto (cada item tem sua fase):
+
+| # | Entrega | Fase |
+|---|---|---|
+| 1 | Plano de ensino + RAG `.md` + apostila (docente PhD + revisor, 1 pipeline por capítulo) | 1–2 |
+| 2 | Caixa "🎯 O que o edital pede" no início de cada capítulo + selo 🎯 EDITAL nos títulos | 5d |
+| 3 | Revisão por capítulo (regra, exemplo, pegadinha) no fim de cada capítulo | 5c |
+| 4 | PDFs por tema, com caixa do edital e revisão | 3 |
+| 5 | Resumão para celular, off-white, nav com **📝 Prova simulada** em destaque | 4 |
+| 6 | Mapas mentais com frase em cada item | 5b |
+| 7 | Flashcards: **cerca de 100 por matéria**, cada um com o item do edital | 5f |
+| 8 | Simulado por matéria com explicação de cada alternativa e item do edital | 5 |
+| 9 | **Simulado por capítulo: 10 questões por capítulo** (Matéria → Capítulo → "Matéria toda") | 5e |
+| 10 | **Prova simulada completa** em página separada (`prova.html`): formato exato do edital, cronômetro, correção só ao entregar | 5g |
+| 11 | Cronograma diário até a véspera: minutos por tarefa, questões a fazer, linha 🎯 do edital, revisão de 10 min e simulado do capítulo (15 min) no fim de cada capítulo | 6 |
+| 12 | GitHub Pages + artifact, testados no tamanho de celular (375 px) | 7 |
+
+Rode os workflows independentes em paralelo (flashcards, simulado por capítulo e prova simulada só dependem da apostila pronta e de `edital_temas.json`). No fim, mande um resumo único com links e o que não foi verificado.
 
 ## Fase 0: entrada e perguntas
 
@@ -86,10 +109,10 @@ Se houver Mermaid quebrado, corrija a sintaxe no `.md`: rótulos com parênteses
 Base: `templates/resumao_exemplo_abdi.html`, uma página única, offline, sem dependências. Estrutura e regras em `references/resumao-simulado.md`:
 - barras de peso de cada matéria;
 - nav fixa: Cronograma, Simulados, Flashcards, temas;
-- cerca de 8 flashcards por tema (localStorage); depois, se o aluno pedir mais, cerca de 100 por matéria (ver "Flashcards em massa");
+- flashcards: cerca de 100 por matéria já na primeira entrega (ver "Flashcards em massa", fase 5f), com o item do edital (localStorage);
 - uma seção por tema com pontos importantes por capítulo (fase 5c), macetes, mapas mentais (fase 5b) e botão "Fazer o simulado". Não use tabela genérica "Assunto / O essencial": o usuário achou vaga.
 
-Extraia o conteúdo dos `.md` (resumo, macetes, pegadinhas). Não invente. Tema claro: `--bg:#fff; --sky:#0b5fa8; --ink:#0a2540; --pink:#d92a62`. **Troque todas as chaves de localStorage** (`abdiCards1`, `abdiSim1`, `abdiCrono1`) por chaves do novo concurso.
+Extraia o conteúdo dos `.md` (resumo, macetes, pegadinhas). Não invente. Tema claro off-white (para ler à noite sem cansar a vista): `--bg:#f4f4f1; --bg2:#eaeae5; --card:#dfdfd8; cartões #fafaf8; --ink:#30302d; --soft:#5f5f5a; --sky:#2f5f8f; --pink:#d92a62`; bordas `#d5d5ce`; blocos de código `#30302d` sobre `#ececE7`. Nada de `#fff` como fundo. A nav começa com o link destacado `📝 Prova simulada` (para `prova.html`). **Troque todas as chaves de localStorage** (`abdiCards1`, `abdiSim1`, `abdiCrono1`) por chaves do novo concurso.
 
 ## Fase 5: simulados com explicação por alternativa
 
@@ -149,13 +172,30 @@ O usuário pediu que **exatamente o que o edital pede** fique em destaque, para 
 5. **Nos simulados:** gere `simq_{id}.json` (n, s, o, a de cada questão), rode `workflows/edital-nos-simulados.js` com `args={"dir":"<TRABALHO>","edital":"<TRABALHO>\\edital_temas.json"}` (1 agente Sonnet por matéria, menos de 1 min) e depois `python -X utf8 scripts/edital_no_simulado.py <TRABALHO> <Resumao_X>/sim.json`. Cada questão ganha `"ed":{"i","t"}`; o template mostra "🎯 Edital, item X" acima do enunciado e, no resultado, "Itens do edital para revisar" com o número de erros por item. Confira com `check_sim.py` (0 erros) e 0 avisos.
 6. **Nos flashcards:** `python -X utf8 scripts/edital_nos_flashcards.py extrair <index.html> <TRABALHO>/cards.json`; um agente Sonnet grava `carded.json` (`[{"k","i","t"}]`, um por ficha, na ordem); depois `... inserir <index.html> <TRABALHO>/carded.json`. Cada ficha vira `['Cat','Pergunta','Resposta',['item','texto']]`, sem mudar a ordem (o progresso "Sabia" fica salvo pelo índice), e a frente da ficha mostra "🎯 Edital, item X".
 
-**Flashcards em massa (~100 por matéria).** Quando o aluno pedir mais flashcards:
+**Fase 5f · Flashcards em massa (~100 por matéria, padrão da primeira entrega).** Passos:
 1. `python -X utf8 scripts/flashcards_em_massa.py existentes <index.html> <TRABALHO>/exist.json` (perguntas que já existem, por categoria).
 2. Rode `workflows/flashcards-100.js` com `args` = `{root, trabalho, banca, concurso, n:100, temas:[{n, cat}]}`: um agente Sonnet por tema lê o edital literal (`edital_temas.json`) e os capítulos (caixa 🎯 e seções 🎯 EDITAL) e devolve os cards com `cat, q, a, item, texto`. Em tema com duas categorias (ex.: Licitações/Convênios), diga no `cat` qual usar para cada parte.
 3. Copie o `journal.jsonl` do run para `<TRABALHO>` (caminhos longos quebram o Python no Windows) e rode `python -X utf8 scripts/flashcards_em_massa.py inserir <index.html> <TRABALHO>/journal.jsonl CAT1,CAT2,...`. Ele tira repetidos e inválidos e acrescenta no **fim** do array `C`, sem mudar o progresso salvo.
 4. `node --check` no script da página, abra a aba Flashcards e confira o total "0 de N"; publique site e artifact. Avise que os cards foram feitos por agentes e que o aluno pode comentar os que achar errados.
 7. **No cronograma:** ver fase 6.
 8. Regere os PDFs (fase 3) e confira com `pypdf` 1 caixa "O que o edital pede neste" por capítulo. ABDI: 56 caixas, 632 seções com selo.
+
+## Fase 5e: simulado por capítulo (padrão)
+
+O aluno não estudou tudo ainda, então precisa testar **só o capítulo que acabou de estudar**.
+1. Rode `workflows/simulado-por-capitulo.js` com `args = {root, trabalho, banca, concurso, n:10, caps:8, materias:{"1":"Língua Portuguesa", ..., "7":"Desenvolvimento de TI"}}`. São 2 agentes Sonnet por matéria (capítulos 1–4 e 5–8); cada um lê o capítulo e escreve 10 questões no padrão da banca, com `x` (explicação de cada alternativa) e `ed` (item do edital). ABDI: 14 agentes, 560 questões, cerca de 1h20.
+2. Copie o `journal.jsonl` do run para `<TRABALHO>` e rode `python -X utf8 scripts/simulado_por_capitulo.py <TRABALHO>/journal.jsonl <Resumao_X>/sim.json`. Ele valida e grava `sims[k].caps = [{c, n, q}]`. **Pronto quando** mostrar 0 problemas e a posição da correta equilibrada entre A–E.
+3. O template já tem a tela: toque na matéria → lista de capítulos (título, 10 questões, recorde) → "Matéria toda" no fim. Recorde salvo por capítulo (`t7c4`). O botão "Fazer o simulado" de cada tema abre a lista de capítulos daquela matéria.
+
+## Fase 5g: prova simulada completa (padrão, página separada)
+
+Página `prova.html` + `prova.json`, sem mexer no resumão (só um link na nav). Base: `templates/prova_exemplo_abdi.html`.
+1. Leia no edital: número de questões por disciplina, valor de cada uma, áreas, pontuação mínima, regra de "não zerar área", duração e tempo mínimo de permanência. ABDI: 60 questões (CG 20 × 0,3: Port 8, Lóg 6, Info 6; CI 20 × 0,3: SSA 4, Lei/Estatuto 4, Licitações e convênios 8, Ética 4; CE 20 × 0,65), 25 pontos, mínimo 12,5, não zerar área, 3h30, sair só após 2h.
+2. Ajuste no topo do script de `prova.html`: `DUR` (duração), `MIN` (tempo mínimo), `AREAS` (área, valor, disciplinas e quantidades), a nota mínima (12.5) e as chaves de localStorage (`abdiProva1`, `abdiProvaHist1`).
+3. Rode `workflows/provas-simuladas.js` com `args = {root, trabalho, banca, concurso, prova_ref:'<prova real da banca .txt>', jobs:[...]}`: um escritor + um revisor (que resolve cada questão de novo) por matéria; matéria de 20 questões ganha um job por prova; Português pede um texto-base inédito por prova. ABDI: 3 provas (nível real, mais casos práticos, difícil), 18 agentes, cerca de 8 min.
+4. `python -X utf8 scripts/montar_prova.py <TRABALHO>/journal.jsonl templates/config_prova_abdi.json <Resumao_X>/prova.json` (adapte o config: ordem da prova real e nomes iguais a `AREAS`). **Pronto quando** cada prova tiver o total exato e "problemas nenhum".
+5. A página faz: escolha da prova, cronômetro com entrega automática, trocar resposta, "revisar depois", mapa de questões, progresso salvo ao fechar a página, **nenhuma correção durante a prova**. Ao entregar: nota, aprovado/não (mínimo e área zerada), tabela por área e disciplina, matérias para estudar primeiro, gabarito comentado com filtro (erradas e em branco / todas / marcadas) e histórico.
+6. Teste em 375 px: começar, recarregar e continuar, responder, entregar, abrir o gabarito. Apague o localStorage do teste.
 
 ## Fase 6: cronograma diário até a prova
 
@@ -165,6 +205,8 @@ Cada tarefa leva o tempo em minutos (⏱ 75 min · ...) e **quais questões faze
 - Reta final: simulado com o número de questões × 3 min.
 - **Revisão por capítulo (fase 5c) no cronograma:** no último dia de cada capítulo (parte 3/3 nas matérias divididas em 3, parte 2/2 nas divididas em 2, o próprio dia nas demais) acrescente "⏱ 10 min · Revisão por capítulo no fim do Cap. X (PDF): leia o título de cada ponto, explique em voz alta e confira" e some 10 min ao total do dia. ABDI: 56 tarefas, cerca de 9h20 a mais, e dia mais cheio de 3h30.
 - **Destaque do edital (fase 5d) no cronograma:** no primeiro dia de cada capítulo, logo abaixo da tarefa de leitura, entra uma linha "🎯 Edital: itens 5.5, 5.6, 5.7. Sem tempo? Estude só a caixa \"🎯 O que o edital pede\" e as seções com selo 🎯 EDITAL", tirada dos `ed_t*.json`, sem somar minutos. O template pinta de amarelo (classe `ced`) toda tarefa que começa com 🎯.
+- **Simulado do capítulo (fase 5e) no cronograma:** logo depois da revisão de 10 min de cada capítulo entra "⏱ 15 min · Simulado do Cap. X de M no site (10 questões): Simulados › M › Cap. X" (+15 min no dia); nos domingos, "Simulados por capítulo no site: refaça os capítulos da semana em que tirou menos de 70%". Script: `python -X utf8 scripts/crono_simcap.py <index.html> TI <primeira data>` (idempotente). ABDI: dias de estudo de 3h30 a 4h.
+- Na reta final, inclua as provas simuladas completas (fase 5g) em dias separados, cronometradas.
 - **Ao alterar um cronograma que já está no ar:** mantenha as mesmas datas (as caixinhas marcadas ficam salvas no `localStorage` pela data). Troque só o array dentro do `index.html` e confira que a lista de datas antiga e a nova são iguais antes de gravar.
 
 Modelo pronto: `scripts/exemplo_cronograma_abdi_minutos.py`, que gera `[data, tipo, tarefas, minutos]`. O template já mostra o tag "⏱ Xh no dia".
@@ -194,7 +236,7 @@ Se o script avisar que sobraram blocos, reduza as partes ou comece antes. Cada c
   gh api repos/<login>/<nome>/pages --jq .status   # espere "built"
   curl -s -o /dev/null -w "%{http_code}" https://<login>.github.io/<nome>/sim.json
   ```
-- **Artifact do Claude** (se disponível): `publish_files` com index.html e sim.json. Nas atualizações, use `base_version`.
+- **Artifact do Claude** (se disponível): `publish_files` com index.html, sim.json, prova.html e prova.json. Nas atualizações, use `base_version`.
 - Atualizações seguintes: commit e push no mesmo repositório e republique o mesmo artifact. Nunca crie outro.
 
 ## Checklist final antes de dizer "pronto"
@@ -209,5 +251,10 @@ Se o script avisar que sobraram blocos, reduza as partes ou comece antes. Cada c
 - [ ] `mapas_mentais.py inserir` com 0 itens sem frase; mapas testados em 375 px.
 - [ ] Cronograma com o número de dias correto e véspera no dia anterior à prova.
 - [ ] Flashcards em massa (se pedidos): novos só no fim do array `C`, sem repetidos, total conferido na aba Flashcards.
+- [ ] Pacote padrão completo (tabela no início): nada ficou para "se pedir".
+- [ ] `simulado_por_capitulo.py` com 0 problemas; todo capítulo com 10 questões; tela Matéria → Capítulo testada.
+- [ ] `montar_prova.py` com "problemas nenhum"; prova testada do início ao resultado em 375 px.
+- [ ] Cronograma com o simulado do capítulo no fim de cada capítulo.
+- [ ] Fundo off-white (sem `#fff` como fundo).
 - [ ] Links testados (HTTP 200) e informados ao usuário.
 - [ ] Diga claramente o que **não** foi verificado (por exemplo, "não testei no celular").

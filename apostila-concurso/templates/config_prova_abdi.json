@@ -1,0 +1,77 @@
+{
+ "provas": [
+  [
+   "p1",
+   "Prova 1",
+   "Nível da prova real"
+  ],
+  [
+   "p2",
+   "Prova 2",
+   "Mais casos práticos"
+  ],
+  [
+   "p3",
+   "Prova 3",
+   "Nível difícil"
+  ]
+ ],
+ "ordem": [
+  {
+   "job": "port",
+   "mat": "Língua Portuguesa",
+   "area": "Conhecimentos Gerais",
+   "v": 0.3,
+   "n": 8,
+   "texto": true
+  },
+  {
+   "job": "log",
+   "mat": "Raciocínio Lógico",
+   "area": "Conhecimentos Gerais",
+   "v": 0.3,
+   "n": 6
+  },
+  {
+   "job": "info",
+   "mat": "Noções de Informática",
+   "area": "Conhecimentos Gerais",
+   "v": 0.3,
+   "n": 6
+  },
+  {
+   "job": "ssa",
+   "mat": [
+    "Serviços sociais autônomos",
+    4,
+    "Lei, decreto e Estatuto da ABDI",
+    4
+   ],
+   "area": "Conhecimentos Institucionais",
+   "v": 0.3,
+   "n": 8
+  },
+  {
+   "job": "lic",
+   "mat": "Licitações, contratos e convênios",
+   "area": "Conhecimentos Institucionais",
+   "v": 0.3,
+   "n": 8
+  },
+  {
+   "job": "eti",
+   "mat": "Ética, missão e atuação",
+   "area": "Conhecimentos Institucionais",
+   "v": 0.3,
+   "n": 4
+  },
+  {
+   "job": "ti",
+   "mat": "Desenvolvimento de TI",
+   "area": "Conhecimentos Específicos",
+   "v": 0.65,
+   "n": 20,
+   "por_prova": true
+  }
+ ]
+}
