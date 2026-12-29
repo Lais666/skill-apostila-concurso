@@ -9,6 +9,8 @@ Em cada Cap_NN.md:
    enunciado completo e as 5 alternativas, uma por linha, a certa como "✅ **(X) ...** ← resposta certa",
    e depois "💬 Comentário:" com a explicação que já existia.
 Aceita "**Questão N**", "**Questão N.** texto", "### Questão N (fonte)", alternativas "(A)" ou "A)".
+Também põe uma linha em branco antes de toda lista ("- " ou "1. ") colada num parágrafo em todo .md:
+sem isso o conversor junta os itens numa linha só ("- A) ... - B) ...").
 Idempotente (marcador <!-- GAB-MELHORADO -->). ABDI: 56 capítulos, 1.437 questões, todas marcadas.
 """
 import re,glob,sys,collections
@@ -57,3 +59,6 @@ for f in sorted(glob.glob(sys.argv[1]+'/TEMA_*/Cap_*.md')):
     s=s[:b]+bat2+'<!-- GAB-MELHORADO -->\n'+gab2
     open(f,'w',encoding='utf-8').write(s);st['caps']+=1
 print(dict(st))
+
+# ---- listas: linha em branco antes de cada lista ----
+exec(compile("import re,glob,sys\nLI=re.compile(r'^\\s{0,3}(?:[-*+] |\\d{1,2}\\. )')\nn=0\nfor f in sorted(glob.glob(sys.argv[1]+'/TEMA_*/*.md')):\n    L=open(f,encoding='utf-8').read().split('\\n');o=[];inc=False\n    for l in L:\n        if l.lstrip().startswith('```'): inc=not inc\n        if not inc and LI.match(l) and o:\n            p=o[-1]\n            if p.strip() and not LI.match(p) and not p.startswith(('|','>','#','<')) and not p.startswith(' '):\n                o.append('');n+=1\n        o.append(l)\n    open(f,'w',encoding='utf-8').write('\\n'.join(o))\nprint('listas corrigidas',n)\n", "listas", "exec"), {"__name__": "listas"})
