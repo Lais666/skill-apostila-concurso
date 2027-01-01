@@ -1,0 +1,6 @@
+.offbar{background:#fff4d6;border:1px solid #e6c65c;color:#6b4e00;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.appbar{display:flex;gap:12px;align-items:center;background:#fafaf8;border:2px solid #2f5f8f;border-radius:16px;padding:12px;margin-bottom:14px}
+.appbar img{width:44px;height:44px;border-radius:10px}.appbar .tx{flex:1;font-size:14px;line-height:1.35}.appbar .tx b{display:block;font-size:15px}
+.appbar button{min-height:44px;border-radius:12px;border:0;background:#2f5f8f;color:#fff;font-weight:700;padding:0 14px}.appbar .x{background:none;color:var(--soft);padding:0 6px;font-size:18px}
+.pdfoff{margin:0 0 14px}.pdfoff button{width:100%;min-height:50px;border-radius:14px;border:2px solid #2f5f8f;background:#fafaf8;color:#2f5f8f;font-weight:700;font-size:15px;padding:6px 10px}
+.offbar[hidden],.appbar[hidden],.pdfoff[hidden]{display:none}

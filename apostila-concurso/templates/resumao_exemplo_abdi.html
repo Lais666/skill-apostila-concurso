@@ -2,6 +2,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f5f8f">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ABDI 2026">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resumão ABDI 2026</title>
 <meta name="claude:search" content="Resumão de revisão para o processo seletivo ABDI 2026 da banca FGV, feito para o celular. Mostra o peso de cada matéria, os pontos-chave e macetes de sete temas e um baralho de flashcards para virar e marcar como sabido, e simulados por matéria com questões de múltipla escolha corrigidas na hora. Parece um caderno de bolso de concurso com fichas de estudo, em tema claro.">
@@ -170,6 +178,12 @@ details.txt summary{cursor:pointer;font-weight:700;color:var(--sky);min-height:3
 .bkmsg textarea{width:100%;min-height:90px;margin-top:8px;border-radius:10px;border:1px solid #d5d5ce;font-size:12px;box-sizing:border-box}
 @media(max-width:420px){.pf-k{grid-template-columns:repeat(2,1fr)}}
 .pesos{margin-top:10px}.pesos summary{cursor:pointer;font-weight:700;color:var(--sky);min-height:40px;display:flex;align-items:center;font-size:15px}
+.offbar{background:#fff4d6;border:1px solid #e6c65c;color:#6b4e00;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.appbar{display:flex;gap:12px;align-items:center;background:#fafaf8;border:2px solid #2f5f8f;border-radius:16px;padding:12px;margin-bottom:14px}
+.appbar img{width:44px;height:44px;border-radius:10px}.appbar .tx{flex:1;font-size:14px;line-height:1.35}.appbar .tx b{display:block;font-size:15px}
+.appbar button{min-height:44px;border-radius:12px;border:0;background:#2f5f8f;color:#fff;font-weight:700;padding:0 14px}.appbar .x{background:none;color:var(--soft);padding:0 6px;font-size:18px}
+.pdfoff{margin:0 0 14px}.pdfoff button{width:100%;min-height:50px;border-radius:14px;border:2px solid #2f5f8f;background:#fafaf8;color:#2f5f8f;font-weight:700;font-size:15px;padding:6px 10px}
+.offbar[hidden],.appbar[hidden],.pdfoff[hidden]{display:none}
 </style>
 <script>window.abdiLazy=(el,fn,m)=>{if(!el){fn();return}let done=false;const go=()=>{if(done)return;done=true;io&&io.disconnect();fn()};const io='IntersectionObserver' in window?new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))go()},{rootMargin:(m||1200)+'px 0px'}):null;io?io.observe(el):go();return go};</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -219,7 +233,7 @@ details.txt summary{cursor:pointer;font-weight:700;color:var(--sky);min-height:3
 
 <nav id="nav"><a href="#hoje">☀️ Hoje</a><a href="#cards">🃏 Flashcards</a><a href="#erros">🩹 Erros</a><a href="#simulado">✍️ Simulados</a><a href="prova.html" style="background:var(--sky);color:#fff">📝 Prova simulada</a><a href="#crono">📅 Cronograma</a><a href="#painel">📊 Painel</a><a href="#pdfs">📚 PDFs</a><a href="#t7">TI</a><a href="#t5">Licitações</a><a href="#t1">Português</a><a href="#t4">ABDI: Lei e Estatuto</a><a href="#t6">Ética</a><a href="#t2">Lógica</a><a href="#t3">Informática</a></nav>
 
-<section class="band hoje" id="hoje"><div class="wrap"><div id="hojebox"></div></div></section>
+<section class="band hoje" id="hoje"><div class="wrap"><div id="offbar" class="offbar" hidden>📴 Sem internet: você está usando a versão salva no aparelho. Tudo funciona; o progresso continua sendo salvo.</div><div id="appbar" class="appbar" hidden></div><div id="hojebox"></div></div></section>
 <section class="band deck" id="cards"><div class="wrap">
 <h2>🃏 Flashcards</h2>
 <p class="sub" style="margin-top:-4px">Na ordem da apostila e só o que o edital cobra. Errou? Abre uma <b>explicação de ameba 🦠</b>, tão fácil que não tem como não entender.</p>
@@ -264,7 +278,7 @@ details.txt summary{cursor:pointer;font-weight:700;color:var(--sky);min-height:3
 </div></div></section>
 <section class="band pdfs" id="pdfs"><div class="wrap"><h2>📚 Apostilas em PDF</h2>
 <p class="sub">As 7 apostilas completas, na ordem do estudo. Cada uma traz teoria explicada do zero, mapas mentais, pegadinhas da FGV, questões com gabarito comentado (a questão aparece junto da resposta) e a revisão de cada capítulo. <b>Abrir</b> mostra o PDF no navegador; <b>Baixar</b> salva no aparelho para ler sem internet.</p>
-<div class="pdfg"><article class="pdfc" style="--ac:#2f5f8f"><div class="pdfh"><span class="pdfi">📖</span><div><small>Tema 1</small><h3>Língua Portuguesa</h3><p class="pdfm">580 páginas · 8 capítulos · 13 MB</p></div></div>
+<div class="pdfoff" id="pdfoff" hidden><button id="pdfsave">📥 Guardar as 7 apostilas para ler sem internet (cerca de 96 MB, use Wi-Fi)</button><div id="pdfst" class="sub" style="font-size:13px;margin-top:6px"></div></div><div class="pdfg"><article class="pdfc" style="--ac:#2f5f8f"><div class="pdfh"><span class="pdfi">📖</span><div><small>Tema 1</small><h3>Língua Portuguesa</h3><p class="pdfm">580 páginas · 8 capítulos · 13 MB</p></div></div>
 <details><summary>Ver capítulos</summary><ol class="pdfl"><li><b>Cap. 1</b> Como ler um texto como a FGV: compreensão, interpretação, inferência, pressuposto e extrapolação</li><li><b>Cap. 2</b> Tipos e gêneros textuais</li><li><b>Cap. 3</b> Ortografia oficial, acentuação, hífen, parônimos e homônimos</li><li><b>Cap. 4</b> Coesão textual: referenciação, substituição, repetição e conectores</li><li><b>Cap. 5</b> Classes de palavras e emprego de tempos e modos verbais</li><li><b>Cap. 6</b> Período composto: coordenação, subordinação e pontuação</li><li><b>Cap. 7</b> Concordância verbal e nominal, regência e crase</li><li><b>Cap. 8</b> Colocação pronominal, reescrita de frases e significação das palavras</li></ol></details>
 <div class="pdfb"><a class="pv" href="pdf/Apostila_ABDI_1_Portugues.pdf" target="_blank" rel="noopener">👁️ Abrir</a><a class="pd" href="pdf/Apostila_ABDI_1_Portugues.pdf" download>⬇️ Baixar</a></div></article><article class="pdfc" style="--ac:#6a4c93"><div class="pdfh"><span class="pdfi">🧩</span><div><small>Tema 2</small><h3>Raciocínio Lógico</h3><p class="pdfm">566 páginas · 8 capítulos · 11 MB</p></div></div>
 <details><summary>Ver capítulos</summary><ol class="pdfl"><li><b>Cap. 1</b> Proposições simples e compostas e conectivos lógicos</li><li><b>Cap. 2</b> Tabelas-verdade, tautologia, contradição e contingência</li><li><b>Cap. 3</b> Equivalências e negações lógicas</li><li><b>Cap. 4</b> Diagramas lógicos, quantificadores e lógica de primeira ordem</li><li><b>Cap. 5</b> Lógica de argumentação: analogias, inferências, deduções e validade</li><li><b>Cap. 6</b> Problemas de associação, verdade e mentira, sequências e padrões</li><li><b>Cap. 7</b> Problemas aritméticos: porcentagem, razão, proporção, regra de três e frações</li><li><b>Cap. 8</b> Problemas geométricos, matriciais, contagem e probabilidade</li></ol></details>
@@ -1571,5 +1585,22 @@ $('bkf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileRea
 $('bkp').onclick=()=>{msg('',0,'Cole aqui o texto do backup e toque em Restaurar:<textarea id="bkt"></textarea><button id="bkgo" style="margin-top:8px;min-height:44px;width:100%;border-radius:12px;border:0;background:#2f5f8f;color:#fff;font-weight:700">Restaurar</button>');$('bkgo').onclick=()=>restore($('bkt').value.trim())};
 })();</script>
 <script>(()=>{let n=0;const add=s=>{const x=document.createElement('script');x.src=s;x.onload=()=>{if(++n===2&&/^#t\d/.test(location.hash)){const e=document.querySelector(location.hash);e&&e.scrollIntoView()}};document.body.appendChild(x)};const t=document.getElementById('temas');const go=window.abdiLazy(t,()=>{add('mapas.js');add('revisao.js')},1500);addEventListener('hashchange',()=>{if(/^#t\d/.test(location.hash))go()});if(/^#t\d/.test(location.hash))go()})();</script>
+<script>(()=>{const ok=/github\.io$|^(localhost|127\.0\.0\.1)$/.test(location.hostname);window.abdiSW=ok&&'serviceWorker' in navigator;if(window.abdiSW)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))})();</script>
+<script>(()=>{const $=id=>document.getElementById(id);
+const off=()=>{$('offbar').hidden=navigator.onLine};addEventListener('online',off);addEventListener('offline',off);off();
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let dp=null;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+function bar(){const b=$('appbar');if(standalone||!window.abdiSW||localStorage.getItem('abdiAppX')){b.hidden=true;return}
+if(dp){b.innerHTML='<img src="icons/icon-192.png" alt=""><div class="tx"><b>Instale o app</b>Abre direto da tela inicial e funciona sem internet.</div><button id="apin">Instalar</button><button class="x" id="apx" aria-label="Fechar">✕</button>';b.hidden=false;
+$('apin').onclick=async()=>{dp.prompt();const r=await dp.userChoice;dp=null;if(r.outcome==='accepted')b.hidden=true;else bar()}}
+else if(ios){b.innerHTML='<img src="icons/icon-192.png" alt=""><div class="tx"><b>Instale o app no iPhone</b>No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.</div><button class="x" id="apx" aria-label="Fechar">✕</button>';b.hidden=false}
+else{b.hidden=true;return}
+$('apx').onclick=()=>{localStorage.setItem('abdiAppX','1');b.hidden=true}}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;bar()});addEventListener('appinstalled',()=>{$('appbar').hidden=true});bar();
+if(window.abdiSW&&navigator.serviceWorker){const P=$('pdfoff');P.hidden=false;const urls=[...new Set([...document.querySelectorAll('.pdfb a.pd')].map(a=>a.getAttribute('href')))];
+const st=async()=>{try{const c=await caches.open('abdi-pdf');let n=0;for(const u of urls)if(await c.match(new URL(u,location.href).href))n++;$('pdfst').textContent=n?`✅ ${n} de ${urls.length} apostilas guardadas no aparelho.`:'Depois de guardar, as apostilas abrem mesmo sem internet.';if(n===urls.length)$('pdfsave').textContent='✅ As 7 apostilas estão guardadas para ler sem internet'}catch(e){}};st();
+$('pdfsave').onclick=async()=>{const r=await navigator.serviceWorker.ready;$('pdfst').textContent='Guardando… deixe esta página aberta.';r.active.postMessage({tipo:'pdfs',urls:urls.map(u=>new URL(u,location.href).href)})};
+navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.tipo==='pdfs'){$('pdfst').textContent=`Guardando… ${e.data.n} de ${e.data.total}`;if(e.data.n===e.data.total)st()}})}
+})();</script>
 </body>
 </html>

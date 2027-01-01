@@ -1,0 +1,16 @@
+<script>(()=>{const $=id=>document.getElementById(id);
+const off=()=>{$('offbar').hidden=navigator.onLine};addEventListener('online',off);addEventListener('offline',off);off();
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let dp=null;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+function bar(){const b=$('appbar');if(standalone||!window.abdiSW||localStorage.getItem('abdiAppX')){b.hidden=true;return}
+if(dp){b.innerHTML='<img src="icons/icon-192.png" alt=""><div class="tx"><b>Instale o app</b>Abre direto da tela inicial e funciona sem internet.</div><button id="apin">Instalar</button><button class="x" id="apx" aria-label="Fechar">✕</button>';b.hidden=false;
+$('apin').onclick=async()=>{dp.prompt();const r=await dp.userChoice;dp=null;if(r.outcome==='accepted')b.hidden=true;else bar()}}
+else if(ios){b.innerHTML='<img src="icons/icon-192.png" alt=""><div class="tx"><b>Instale o app no iPhone</b>No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.</div><button class="x" id="apx" aria-label="Fechar">✕</button>';b.hidden=false}
+else{b.hidden=true;return}
+$('apx').onclick=()=>{localStorage.setItem('abdiAppX','1');b.hidden=true}}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;bar()});addEventListener('appinstalled',()=>{$('appbar').hidden=true});bar();
+if(window.abdiSW&&navigator.serviceWorker){const P=$('pdfoff');P.hidden=false;const urls=[...new Set([...document.querySelectorAll('.pdfb a.pd')].map(a=>a.getAttribute('href')))];
+const st=async()=>{try{const c=await caches.open('abdi-pdf');let n=0;for(const u of urls)if(await c.match(new URL(u,location.href).href))n++;$('pdfst').textContent=n?`✅ ${n} de ${urls.length} apostilas guardadas no aparelho.`:'Depois de guardar, as apostilas abrem mesmo sem internet.';if(n===urls.length)$('pdfsave').textContent='✅ As 7 apostilas estão guardadas para ler sem internet'}catch(e){}};st();
+$('pdfsave').onclick=async()=>{const r=await navigator.serviceWorker.ready;$('pdfst').textContent='Guardando… deixe esta página aberta.';r.active.postMessage({tipo:'pdfs',urls:urls.map(u=>new URL(u,location.href).href)})};
+navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.tipo==='pdfs'){$('pdfst').textContent=`Guardando… ${e.data.n} de ${e.data.total}`;if(e.data.n===e.data.total)st()}})}
+})();</script>

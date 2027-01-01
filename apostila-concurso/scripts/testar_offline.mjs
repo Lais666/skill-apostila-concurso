@@ -1,0 +1,20 @@
+import {spawn} from 'node:child_process';
+const EDGE='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+const prof=process.argv[2];const URL='https://lais666.github.io/revisao_conhecimentos/index.html';
+const p=spawn(EDGE,['--headless=new','--remote-debugging-port=9333','--user-data-dir='+prof,'--no-first-run','about:blank']);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let tgt;for(let i=0;i<30;i++){try{const l=await (await fetch('http://127.0.0.1:9333/json')).json();tgt=l.find(t=>t.type==='page');if(tgt)break}catch(e){}await sleep(500)}
+const ws=new WebSocket(tgt.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+let id=0;const pend={};ws.onmessage=m=>{const d=JSON.parse(m.data);if(d.id&&pend[d.id]){pend[d.id](d);delete pend[d.id]}};
+const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}))});
+const ev=async e=>{const r=await send('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true});return r.result.result?.value??r.result};
+await send('Network.enable');await send('Page.enable');
+await send('Page.navigate',{url:URL});await sleep(9000);
+console.log('online:',JSON.stringify(await ev(`(async()=>{const g=await navigator.serviceWorker.getRegistration();const c=await caches.open('abdi-v1');return {act:!!(g&&g.active),n:(await c.keys()).length,ctl:!!navigator.serviceWorker.controller}})()`)));
+await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+await send('Page.navigate',{url:URL+'?off=1'});await sleep(5000);
+console.log('offline:',JSON.stringify(await ev(`({t:document.title,off:!document.getElementById('offbar').hidden,cards:(window.abdiC||[]).length,hoje:!!document.querySelector('#hojebox .hj-cd')})`)));
+console.log('sim offline:',JSON.stringify(await ev(`fetch('sim.json').then(r=>r.json()).then(j=>j.sims.length).catch(e=>'ERR '+e.message)`)));
+await send('Page.navigate',{url:'https://lais666.github.io/revisao_conhecimentos/prova.html'});await sleep(4000);
+console.log('prova offline:',JSON.stringify(await ev(`document.title+' | '+document.querySelectorAll('button').length+' botões'`)));
+ws.close();p.kill();process.exit(0);

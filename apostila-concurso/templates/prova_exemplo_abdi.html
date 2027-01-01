@@ -2,9 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f5f8f">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ABDI 2026">
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prova simulada ABDI 2026 · FGV</title>
-<meta name="theme-color" content="#f4f4f1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
 <style>
@@ -257,5 +264,6 @@ fetch('prova.json').then(r=>r.json()).then(j=>{P=j;st=load(K,null);
   drawHome()}).catch(()=>{$('pvs').innerHTML='<p class="sub">Não consegui carregar as provas. Verifique a conexão e recarregue.</p>'});
 })();
 </script>
+<script>(()=>{const ok=/github\.io$|^(localhost|127\.0\.0\.1)$/.test(location.hostname);window.abdiSW=ok&&'serviceWorker' in navigator;if(window.abdiSW)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))})();</script>
 </body>
 </html>
