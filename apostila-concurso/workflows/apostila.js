@@ -71,7 +71,7 @@ Estrutura obrigatória, nesta ordem:
 5. Figuras: pelo menos 4 diagramas (blocos \`\`\`mermaid, tabelas ou esquemas), cada um explicado em palavras.
 6. 🧩 Exemplos resolvidos passo a passo (mínimo 5).
 7. 🎯 Macetes e mnemônicos; ⚠️ Pegadinhas da ${BANCA} (como a banca engana e como escapar).
-8. 📄 Resumo de 1 página + 🧠 mapa mental (mermaid mindmap).
+8. 📄 Resumo de 1 página + 🧠 mapa mental (bloco cercado com três crases e a palavra mapa: linha "centro: nome"; 5 ou 6 ramos "# ramo | item do edital"; 3 a 5 itens "- palavra: explicação de até 70 caracteres").
 9. 📝 Bateria de no mínimo ${MINQ} questões no padrão ${BANCA} (enunciado formal, 5 alternativas A–E, sem linguagem adaptada; situações-problema; priorize questões reais adaptadas do RAG${it.docs ? ' e baseadas nos documentos oficiais' : ''}).
 10. ✅ Gabarito comentado: para CADA questão, explique em linguagem simples por que a correta está certa (passo a passo) e o erro de CADA alternativa errada.
 11. 🔁 Revisão espaçada: o que revisar em 1, 7 e 30 dias.

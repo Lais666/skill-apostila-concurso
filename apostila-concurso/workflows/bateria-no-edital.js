@@ -1,0 +1,29 @@
+export const meta = {
+  name: 'bateria-no-edital',
+  description: 'Confere as 1437 questões da apostila contra o edital, troca as que fogem, revisa as novas e reescreve os 56 mapas mentais',
+  phases: [{ title: 'Mapas' }, { title: 'Conferir edital' }, { title: 'Revisar novas' }],
+}
+const S='C:/Users/Instrutor/AppData/Local/Temp/claude/s/248080360721/scratchpad/bq'
+const MD='C:/Users/Instrutor/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/cad655c3-fb02-42fe-9aa6-ee33e3f64719/0ddb51cb-09ec-4672-a129-54be8cb5af8e/scratch-2026-12-22-eddc5a/Apostila_ABDI_MD'
+const str={type:'string'}
+const MAPA={type:'object',properties:{mapas:{type:'array',items:{type:'object',properties:{cap:{type:'integer'},centro:str,ramos:{type:'array',items:{type:'object',properties:{t:str,ed:str,itens:{type:'array',items:{type:'object',properties:{t:str,d:str},required:['t','d']}}},required:['t','ed','itens']}}},required:['cap','centro','ramos']}}},required:['mapas']}
+const NOVA={type:'object',properties:{n:{type:'integer'},enunciado:str,alternativas:{type:'array',items:str},comentario:str},required:['n','enunciado','alternativas','comentario']}
+const AUD={type:'object',properties:{veredito:{type:'array',items:{type:'object',properties:{n:{type:'integer'},item:{type:'string',description:'item(ns) literal(is) do edital cobrado(s), com número; na trocada, o item da questão nova'},trocar:{type:'boolean'},motivo:str},required:['n','item','trocar','motivo']}},novas:{type:'array',items:NOVA}},required:['veredito','novas']}
+const REV={type:'object',properties:{problemas:{type:'array',items:{type:'object',properties:{n:{type:'integer'},motivo:str,corrigida:NOVA},required:['n','motivo','corrigida']}}},required:['problemas']}
+const caps=[];for(let t=7;t>=1;t--)for(let c=1;c<=8;c++)caps.push({t,c})
+const mapas=parallel([7,5,1,4,6,2,3].map(t=>()=>agent(`Você cria mapas mentais para revisão de véspera de prova (FGV, processo seletivo ABDI 2026). Leia ${S}/m${t}1.json até ${S}/m${t}8.json (um por capítulo: itens do edital, prioridades e o mapa antigo, que ficou confuso). Para cada um dos 8 capítulos escreva um mapa NOVO, limpo, que caiba numa página:
+- centro: nome do capítulo em até 5 palavras.
+- ramos: 5 ou 6, na ordem lógica de estudo, cobrindo TODOS os itens do edital do capítulo e só eles. t = até 4 palavras. ed = só o número do item do edital (ex.: "1.3"); se o item não tiver número, string vazia.
+- itens de cada ramo: 3 a 5. t = palavra-chave (até 4 palavras). d = o fato que precisa ser lembrado, concreto e completo, até 70 caracteres (ex.: t "Porta", d "é a finalidade; o adaptador é a tecnologia"). Nada vago como "ver quadro" ou "importante".
+Tudo correto; em dúvida confira em ${MD}/temas/TEMA_${t}/Cap_0N.md (grep). Português do Brasil, sem markdown. Devolva os 8 mapas.`,{label:`mapas tema ${t}`,phase:'Mapas',schema:MAPA,model:'sonnet'}).then(r=>({t,mapas:r?r.mapas:null}))))
+const aud=pipeline(caps,({t,c})=>agent(`Você é professor especialista em provas da FGV. O candidato só quer treinar o que o edital da ABDI 2026 pede. Leia ${S}/t${t}c${c}.json (itens do edital do capítulo, prioridades e as questões da bateria com a letra do gabarito) e ${S}/edital.md (todos os itens do edital, por capítulo).
+1) Dê o veredito de CADA questão: item = número e texto do item do edital que ela cobra de verdade. trocar=true quando: o assunto não está em nenhum item do edital; cobra pré-requisito, curiosidade, história ou detalhe que o edital não pede; pertence a um assunto de outro tema; ou é repetição quase igual de outra da bateria. Seja rigoroso, mas não troque questão que já cobra bem um item (nem as da prova modelo ABDI, nem as da FGV sobre assunto do edital).
+2) Equilíbrio: cada item do edital do capítulo precisa de pelo menos 3 questões (se houver muitos itens, pelo menos 1). Se faltar, troque as repetidas do assunto que sobra.
+3) Para cada questão com trocar=true escreva em novas a substituta, com o mesmo n, no padrão FGV: caso contextualizado, comando claro, 5 alternativas plausíveis (texto sem a letra), só UMA correta, e a correta OBRIGATORIAMENTE na mesma letra do gabarito antigo (campo letra). comentario em markdown neste formato: "**Por que a X está certa, passo a passo:**", lista numerada de 2 a 4 passos curtos e simples, "**Por que as outras estão erradas:**", lista com "- **(A) …:** motivo" para as 4 erradas; cite artigo de lei ou norma quando houver. Não use texto de apoio de outras questões (a nova precisa se bastar; em Português, traga o trecho no próprio enunciado).
+Base de fatos: ${MD}/temas/TEMA_${t}/Cap_0${c}.md e ${MD}/rag/T${t}_C${c}.md (use grep). Não invente artigo, número ou julgado. Se não precisar trocar nenhuma, novas = [].`,{label:`edital T${t}C${c}`,phase:'Conferir edital',schema:AUD,model:'sonnet'}),
+(r,{t,c})=>{if(!r)return null;if(!r.novas.length)return{t,c,...r,problemas:[]}
+return agent(`Revisor cético de questões FGV. Questões novas do capítulo T${t}C${c} da apostila ABDI 2026, que substituem as de mesmo n em ${S}/t${t}c${c}.json (lá está a letra obrigatória do gabarito e os itens do edital):
+${JSON.stringify(r.novas)}
+Resolva cada uma sozinho antes de ler o comentário. Aponte só problema real: a alternativa da letra obrigatória não é a correta, há duas corretas, fato, artigo ou conta errada, comentário que contradiz, assunto fora do edital, enunciado que depende de outro texto. Confira fatos em ${MD}/rag/T${t}_C${c}.md e ${MD}/temas/TEMA_${t}/Cap_0${c}.md (grep). Para cada problema devolva a questão inteira corrigida (mesmo n, mesma letra correta, mesmo formato de comentário). Lista vazia se tudo estiver certo.`,{label:`revisar T${t}C${c}`,phase:'Revisar novas',schema:REV}).then(v=>({t,c,...r,problemas:v?v.problemas:null}))})
+const [m,a]=await Promise.all([mapas,aud])
+return {mapas:m,aud:a}

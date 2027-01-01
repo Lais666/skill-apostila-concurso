@@ -8,6 +8,8 @@ Mermaid é carregado do CDN jsdelivr: precisa de internet durante a geração.
 """
 import sys, os, re, html, glob, json, shutil, subprocess
 import markdown, pypdf
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mapa_visual
 
 ROOT, OUT, CFG = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3], encoding="utf-8"))
 
@@ -44,17 +46,23 @@ p:has(+ pre.mermaid),p:has(+ .mermaid){break-after:avoid;page-break-after:avoid}
  background:linear-gradient(160deg,#0b3d91,#1565c0 60%,#f2a900);color:#fff;border-radius:12px}
 .capa h1{background:none;page-break-before:avoid;font-size:30pt}
 li{margin:2px 0}
-"""
+h2:has(+ .mapa){page-break-before:always}
+""" + mapa_visual.CSS
 
 def conv(text):
     """Protege blocos mermaid antes do markdown e os devolve como <pre class=mermaid>."""
-    blocks = []
+    blocks, mapas = [], []
+    def keepm(m):
+        mapas.append(m.group(1)); return f"\n\nMAPABLOCK{len(mapas)-1}X\n\n"
+    text = re.sub(r"```mapa\s*\n(.*?)```", keepm, text, flags=re.S)
     def keep(m):
         blocks.append(m.group(1)); return f"\n\nMMDBLOCK{len(blocks)-1}X\n\n"
     text = re.sub(r"```mermaid\s*\n(.*?)```", keep, text, flags=re.S)
     h = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists", "attr_list"])
     for i, b in enumerate(blocks):
         h = h.replace(f"<p>MMDBLOCK{i}X</p>", f'<pre class="mermaid">{html.escape(b)}</pre>')
+    for i, b in enumerate(mapas):
+        h = h.replace(f"<p>MAPABLOCK{i}X</p>", mapa_visual.render(b))
     return h
 
 # Renderiza um diagrama por vez; se a sintaxe falhar, mostra o código e remove o lixo

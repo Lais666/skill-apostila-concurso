@@ -28,6 +28,14 @@ def extrair(md, out):
             s = open(f, encoding='utf8').read()
             title = re.sub(r'^# Capítulo (\d+)\s*[–-]\s*', r'\1. ', s.splitlines()[0].strip())
             bl = re.findall(r'```mermaid\s*\n\s*mindmap\s*\n(.*?)```', s, re.S)
+            mp = re.search(r'```mapa\n(.*?)```', s, re.S)
+            if mp:  # formato novo: a explicação do item já vem pronta
+                root = ['', []]
+                for ln in mp.group(1).splitlines():
+                    if ln.startswith('centro:'): root[0] = ln[7:].strip()
+                    elif ln.startswith('# '): root[1].append([ln[2:].split(' | ')[0].strip(), []])
+                    elif ln.startswith('- '): root[1][-1][1].append([ln[2:].strip(), []])
+                arr.append([title, root]); continue
             if not bl: print('sem mindmap:', f); continue
             stack = []; root = None
             for ln in bl[-1].splitlines():
