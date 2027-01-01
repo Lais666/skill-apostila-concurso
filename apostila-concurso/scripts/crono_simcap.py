@@ -21,7 +21,12 @@ for d in arr:
             s = '⏱ 30 min · Simulados por capítulo no site: refaça os capítulos da semana em que tirou menos de 70% (Simulados › matéria › capítulo); anote os erros'; rep += 1
         out.append(s)
         if m:
-            c, mat = m.group(1), m.group(2) or SEM
+            c, mat = m.group(1), m.group(2)
+            if not mat:  # sem nome: usa a matéria da última linha de estudo "⏱ N min · Matéria · Cap. X" do mesmo dia
+                for prev in reversed(out):
+                    mm = re.match(r'⏱ \d+ min · ([^·]+?) · Cap\. (\d+)', prev)
+                    if mm: mat = mm.group(1).strip(); break
+                mat = mat or SEM
             out.append(f'⏱ 15 min · Simulado do Cap. {c} de {mat} no site (10 questões): Simulados › {mat} › Cap. {c}; leia a explicação de cada alternativa que errou')
             d[3] += 15; add += 1
     d[2] = out
