@@ -105,6 +105,8 @@ details.txt div{white-space:pre-line;font-size:15.5px;margin-top:8px}
 .ed{font-size:13px;background:var(--warnb);color:var(--warn);border-radius:8px;padding:4px 8px;display:inline-block;margin-bottom:8px}
 .hist li{margin:3px 0}
 footer{padding:30px 0;color:var(--soft);font-size:13px}
+.qtm{font-variant-numeric:tabular-nums;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}.qtm.ok{background:#e0f2e8;color:#1b6b45}.qtm.md{background:#fff0c9;color:#6b4e00}.qtm.hi{background:#fde3eb;color:#a8204c}
+.tslow{display:flex;flex-wrap:wrap;gap:8px}.tslow button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:inherit;font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -168,7 +170,11 @@ const AREAS=[{a:'Conhecimentos Gerais',v:0.3,m:[['Língua Portuguesa',8],['Racio
 {a:'Conhecimentos Institucionais',v:0.3,m:[['Serviços sociais autônomos',4],['Lei, decreto e Estatuto da ABDI',4],['Licitações, contratos e convênios',8],['Ética, missão e atuação',4]]},
 {a:'Conhecimentos Específicos',v:0.65,m:[['Desenvolvimento de TI',20]]}];
 const $=id=>document.getElementById(id),L='ABCDE';
-let P=null,st=null,tick=null;
+let P=null,st=null,tick=null,tLast=0;
+const mmss=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},tcl=ms=>ms<=180000?'ok':ms<=210000?'md':'hi';
+// soma o tempo na questão aberta; fora da tela não conta
+const flush=()=>{const n=Date.now(),d=n-tLast;tLast=n;if(!st||st.done||document.hidden||d<=0||d>3000)return;(st.tq=st.tq||{})[st.cur]=(st.tq[st.cur]||0)+d};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(st&&!st.done&&$('exam').style.display==='block')save()}else tLast=Date.now()});
 const fmt=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000);return Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const nf=x=>x.toFixed(2).replace(/\.?0+$/,'').replace('.',',');
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
@@ -198,18 +204,18 @@ $('pvs').addEventListener('click',e=>{const b=e.target.closest('.pv');if(!b)retu
 function ask(html,ok,fn,cancel='Cancelar'){$('mbox').innerHTML=`<p style="margin-top:0">${html}</p><div class="row" style="justify-content:flex-end"><button class="ghost" id="mc">${cancel}</button><button class="pri" id="mo">${ok}</button></div>`;$('modal').classList.add('on');$('mc').onclick=()=>$('modal').classList.remove('on');$('mo').onclick=()=>{$('modal').classList.remove('on');fn()};$('mo').focus()}
 
 function prova(){return P.provas.find(x=>x.id===st.id)}
-function openExam(){$('home').style.display='none';$('res').style.display='none';$('exam').style.display='block';drawQ();clearInterval(tick);tick=setInterval(clock,1000);clock();scrollTo(0,0)}
-function clock(){const left=st.t0+DUR-Date.now();$('clock').textContent=fmt(left);$('clock').classList.toggle('low',left<15*60*1000);if(left<=0){clearInterval(tick);finish(true)}}
+function openExam(){$('home').style.display='none';$('res').style.display='none';$('exam').style.display='block';tLast=Date.now();drawQ();clearInterval(tick);tick=setInterval(clock,1000);clock();scrollTo(0,0)}
+function clock(){flush();if(st.tq&&Math.floor(Date.now()/1000)%5===0)save();const qt=$('qtm');if(qt){const v=(st.tq||{})[st.cur]||0;qt.textContent='⏱ '+mmss(v);qt.className='qtm '+tcl(v)}const left=st.t0+DUR-Date.now();$('clock').textContent=fmt(left);$('clock').classList.toggle('low',left<15*60*1000);if(left<=0){clearInterval(tick);finish(true)}}
 function drawQ(){const p=prova(),i=st.cur,q=p.q[i],sel=st.ans[i];
   $('prog').textContent=`Questão ${i+1} de 60 · ${Object.keys(st.ans).length} respondidas`;
-  $('qcard').innerHTML=`<div class="qmeta"><span><b>Questão ${i+1}</b> · ${esc(q.mat)}</span><span>${esc(q.area)}</span></div>
+  $('qcard').innerHTML=`<div class="qmeta"><span><b>Questão ${i+1}</b> · ${esc(q.mat)}</span><span class="qtm ${tcl((st.tq||{})[i]||0)}" id="qtm" title="Tempo nesta questão">⏱ ${mmss((st.tq||{})[i]||0)}</span></div>
   ${q.tx!=null?`<details class="txt"${q.first?' open':''}><summary>📄 Texto para as questões de Língua Portuguesa</summary><div>${esc(P.textos[q.tx])}</div></details>`:''}
   <div class="qs">${rich(q.s)}</div>
   <ol class="alts">${q.o.map((o,k)=>`<li><button data-k="${k}" class="${sel===k?'sel':''}" aria-pressed="${sel===k}"><span class="l">${L[k]}</span><span>${rich(o)}</span></button></li>`).join('')}</ol>
   <div class="nav"><button class="ghost" id="bprev" ${i===0?'disabled':''}>← Anterior</button><button class="mk ${st.mk[i]?'on':''}" id="bmk">${st.mk[i]?'★ Marcada':'☆ Revisar depois'}</button><button class="pri" id="bnext">${i<59?'Próxima →':'Ir para o mapa'}</button></div>
   ${sel!=null?'<p class="sub" style="font-size:14px;margin:10px 0 0">Toque de novo na alternativa marcada para deixar em branco.</p>':''}`;
   if($('map').style.display==='block')drawMap()}
-$('qcard').addEventListener('click',e=>{const b=e.target.closest('.alts button');if(b){const k=+b.dataset.k,i=st.cur;if(st.ans[i]===k)delete st.ans[i];else st.ans[i]=k;save();drawQ();return}
+$('qcard').addEventListener('click',e=>{flush();const b=e.target.closest('.alts button');if(b){const k=+b.dataset.k,i=st.cur;if(st.ans[i]===k)delete st.ans[i];else st.ans[i]=k;save();drawQ();return}
   if(e.target.id==='bprev'){st.cur--;save();drawQ();scrollTo(0,0)}
   else if(e.target.id==='bnext'){if(st.cur<59){st.cur++;save();drawQ();scrollTo(0,0)}else{showMap(true)}}
   else if(e.target.id==='bmk'){st.mk[st.cur]?delete st.mk[st.cur]:st.mk[st.cur]=1;save();drawQ()}});
@@ -217,21 +223,28 @@ function drawMap(){const p=prova();let h='',last='';p.q.forEach((q,i)=>{if(q.mat
   h+=`<button data-i="${i}" class="${st.mk[i]?'mk':st.ans[i]!=null?'ans':''} ${i===st.cur?'cur':''}" aria-label="Questão ${i+1}">${i+1}</button>`});$('mapg').innerHTML=h+'</div>'}
 function showMap(force){const m=$('map'),on=force||m.style.display!=='block';m.style.display=on?'block':'none';$('bmap').textContent=on?'Fechar mapa':'Mapa';if(on){drawMap();m.scrollIntoView({behavior:'smooth'})}}
 $('bmap').onclick=()=>showMap();
-$('mapg').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;st.cur=+b.dataset.i;save();showMap(false);$('map').style.display='none';$('bmap').textContent='Mapa';drawQ();scrollTo(0,0)});
+$('mapg').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;flush();st.cur=+b.dataset.i;save();showMap(false);$('map').style.display='none';$('bmap').textContent='Mapa';drawQ();scrollTo(0,0)});
 $('bsend').onclick=()=>{const n=Object.keys(st.ans).length,mk=Object.keys(st.mk).length,used=Date.now()-st.t0;
   ask(`Entregar a prova agora?<br><br>Respondidas: <b>${n} de 60</b>${60-n?'<br>Em branco: <b>'+(60-n)+'</b> (valem zero)':''}${mk?'<br>Marcadas para revisar: <b>'+mk+'</b>':''}<br>Tempo usado: <b>${fmt(used)}</b>${used<MIN?'<br><br>⚠️ No dia real só é permitido sair após 2h de prova.':''}`,'Entregar',()=>finish(false),'Voltar à prova')};
 
-function finish(auto){clearInterval(tick);const p=prova();st.done=true;st.t1=Math.min(Date.now(),st.t0+DUR);save();
+function finish(auto){flush();clearInterval(tick);const p=prova();st.done=true;st.t1=Math.min(Date.now(),st.t0+DUR);save();
   const by={};let pts=0,ac=0;p.q.forEach((q,i)=>{const r=st.ans[i]===q.a;const k=q.mat;(by[k]=by[k]||{n:0,r:0,b:0,v:q.v,area:q.area});by[k].n++;if(r){by[k].r++;pts+=q.v;ac++}else if(st.ans[i]==null)by[k].b++});
   const ar={};AREAS.forEach(A=>{ar[A.a]={r:0,n:0,pts:0}});Object.values(by).forEach(m=>{ar[m.area].r+=m.r;ar[m.area].n+=m.n;ar[m.area].pts+=m.r*m.v});
   const zer=Object.entries(ar).filter(([a,v])=>v.r===0).map(([a])=>a);pts=Math.round(pts*100)/100;const ap=pts>=12.5&&!zer.length;
   const H=load(KH,[]);const d=new Date();H.push({id:p.id,n:p.n,pts,ac,ap,tm:fmt(st.t1-st.t0),dt:d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});try{localStorage.setItem(KH,JSON.stringify(H.slice(-30)))}catch(e){}
-  try{const abdiNorm=m=>{m=String(m||'');if(/TI\b|Desenvolvimento/.test(m))return 'TI';if(/Licita|Conv[eê]n/.test(m))return 'Licitações';if(/Portugu/.test(m))return 'Português';if(/L[óo]gic/.test(m))return 'Lógica';if(/Inform/.test(m))return 'Informática';if(/ABDI|SSA|Servi[çc]os sociais|Lei|Decreto|Estatuto/.test(m))return 'ABDI';if(/[ÉE]tica|Planejamento|miss/.test(m))return 'Ética';return m};const S=JSON.parse(localStorage.getItem('abdiStats1')||'{}');p.q.forEach((q,i)=>{const k=abdiNorm(q.mat),x=S[k]||{r:0,n:0};x.n++;if(st.ans[i]===q.a)x.r++;S[k]=x});localStorage.setItem('abdiStats1',JSON.stringify(S))}catch(e){}
+  try{const abdiNorm=m=>{m=String(m||'');if(/TI\b|Desenvolvimento/.test(m))return 'TI';if(/Licita|Conv[eê]n/.test(m))return 'Licitações';if(/Portugu/.test(m))return 'Português';if(/L[óo]gic/.test(m))return 'Lógica';if(/Inform/.test(m))return 'Informática';if(/ABDI|SSA|Servi[çc]os sociais|Lei|Decreto|Estatuto/.test(m))return 'ABDI';if(/[ÉE]tica|Planejamento|miss/.test(m))return 'Ética';return m};const S=JSON.parse(localStorage.getItem('abdiStats1')||'{}');p.q.forEach((q,i)=>{const k=abdiNorm(q.mat),x=S[k]||{r:0,n:0};x.n++;if(st.ans[i]===q.a)x.r++;S[k]=x});localStorage.setItem('abdiStats1',JSON.stringify(S));const T=JSON.parse(localStorage.getItem('abdiTempo1')||'{}');p.q.forEach((q,i)=>{const s=((st.tq||{})[i]||0)/1000;if(s<2||st.ans[i]==null)return;const k=abdiNorm(q.mat),x=T[k]||{n:0,t:0,l:0,f:0};x.n++;x.t+=Math.round(s);if(s>210)x.l++;if(st.ans[i]!==q.a&&s<30)x.f++;T[k]=x});localStorage.setItem('abdiTempo1',JSON.stringify(T))}catch(e){}
   try{const KE='abdiErros1',E=JSON.parse(localStorage.getItem(KE)||'{}'),t=new Date(),d=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
   p.q.forEach((q,i)=>{if(st.ans[i]===q.a)return;const k='p:'+p.id+':'+i,x=E[k]||{n:0,mat:q.mat,q:{s:rich(q.s),o:q.o.map(rich),a:q.a,e:rich(q.e||""),x:q.x,ed:q.ed,t:q.tx!=null&&P.textos?P.textos[q.tx]:null}};x.n++;x.ok=0;x.d=d;x.src=p.n+(st.ans[i]==null?' · em branco':'');E[k]=x});
   localStorage.setItem(KE,JSON.stringify(E))}catch(e){}
   showRes(p,{by,ar,pts,ac,ap,zer,auto})}
 
+function tempoBox(p){const T=st.tq||{},v=p.q.map((q,i)=>({i,q,s:T[i]||0,ok:st.ans[i]===q.a,r:st.ans[i]!=null})).filter(x=>x.s>=2000);if(!v.length)return'';
+  const md=v.reduce((a,x)=>a+x.s,0)/v.length,by={};v.forEach(x=>{const b=by[x.q.mat]=by[x.q.mat]||{n:0,t:0};b.n++;b.t+=x.s});
+  const top=v.slice().sort((a,b)=>b.s-a.s).slice(0,5),fast=v.filter(x=>x.r&&!x.ok&&x.s<30000),lost=v.filter(x=>!x.ok&&x.s>210000);
+  return `<div class="box"><h2>⏱ Tempo por questão</h2><p>Média de <b>${mmss(md)}</b> por questão vista. A meta é 3:00; o máximo que cabe na prova é 3:30.</p>
+  <table class="tbl"><tr><th>Disciplina</th><th class="n">Média</th><th class="n">Total</th></tr>${Object.entries(by).map(([k,b])=>`<tr><td>${esc(k)}</td><td class="n"><span class="qtm ${tcl(b.t/b.n)}">${mmss(b.t/b.n)}</span></td><td class="n">${Math.max(1,Math.round(b.t/60000))} min</td></tr>`).join('')}</table>
+  <p style="margin-bottom:6px"><b>As mais demoradas</b> (toque para ver):</p><div class="tslow" id="tslow">${top.map(x=>`<button data-i="${x.i}">Questão ${x.i+1} · ${mmss(x.s)} ${x.ok?'✔':'✘'}</button>`).join('')}</div>
+  ${lost.length?`<p>Você passou de 3:30 e mesmo assim não acertou em <b>${lost.length}</b>. Na prova, marque para revisar e siga em frente.</p>`:''}${fast.length?`<p>Você errou <b>${fast.length}</b> em menos de 30 segundos. Releia o enunciado antes de marcar.</p>`:''}</div>`}
 function showRes(p,R){$('exam').style.display='none';$('home').style.display='none';const el=$('res');el.style.display='block';scrollTo(0,0);
   const used=st.t1-st.t0;
   const rows=AREAS.map(A=>`<tr class="area"><td>${A.a}</td><td class="n">${R.ar[A.a].r}/${R.ar[A.a].n}</td><td class="n">${nf(R.ar[A.a].pts)}</td></tr>`+A.m.map(m=>{const x=R.by[m[0]]||{r:0,n:m[1],b:0,v:A.v};return `<tr><td>${m[0]}${x.b?` <span class="sub" style="font-size:13px">(${x.b} em branco)</span>`:''}</td><td class="n">${x.r}/${x.n}</td><td class="n">${nf(x.r*x.v)}</td></tr>`}).join('')).join('');
@@ -242,19 +255,21 @@ function showRes(p,R){$('exam').style.display='none';$('home').style.display='no
   ${R.zer.length?`<p style="color:var(--bad);font-weight:700">Você zerou: ${R.zer.join(', ')}. Pelo edital isso elimina, mesmo com nota alta.</p>`:''}
   ${weak.length?`<p><b>Para estudar primeiro:</b> ${weak.map(w=>esc(w[0])+' ('+Math.round(w[1]*100)+'%)').join(', ')}.</p>`:''}</div>
   <div class="box"><h2>Desempenho por área</h2><table class="tbl"><tr><th>Área / disciplina</th><th class="n">Acertos</th><th class="n">Pontos</th></tr>${rows}<tr class="area"><td>Total</td><td class="n">${R.ac}/60</td><td class="n">${nf(R.pts)}</td></tr></table></div>
+  ${tempoBox(p)}
   <div class="box"><h2>Gabarito comentado</h2><p class="sub">Cada alternativa explica por que está certa ou errada.</p>
   <div class="filt" id="filt"><button data-f="w" class="on">Erradas e em branco</button><button data-f="all">Todas</button><button data-f="mk">Marcadas p/ revisar</button></div>
   <div class="mapg" id="rmap"></div><div id="rlist"></div></div>
   <div class="row" style="margin:10px 0 40px"><button class="pri" id="bhome">Fazer outra prova</button></div>`;
   $('rmap').innerHTML=p.q.map((q,i)=>`<button data-i="${i}" class="${st.ans[i]===q.a?'r':'w'}" aria-label="Questão ${i+1}">${i+1}</button>`).join('');
   const list=f=>{$('rlist').innerHTML=p.q.map((q,i)=>{const u=st.ans[i],ok=u===q.a;if(f==='w'&&ok)return'';if(f==='mk'&&!st.mk[i])return'';
-    return `<div class="rq" id="rq${i}"><div class="hd"><span><b>Questão ${i+1}</b> · ${esc(q.mat)}</span><span class="pill ${ok?'r':u==null?'b':'w'}">${ok?'Acertou':u==null?'Em branco':'Errou · marcou '+L[u]}</span></div>
+    return `<div class="rq" id="rq${i}"><div class="hd"><span><b>Questão ${i+1}</b> · ${esc(q.mat)}${(st.tq||{})[i]>=2000?' · ⏱ '+mmss(st.tq[i]):''}</span><span class="pill ${ok?'r':u==null?'b':'w'}">${ok?'Acertou':u==null?'Em branco':'Errou · marcou '+L[u]}</span></div>
     ${q.ed?`<span class="ed">🎯 Edital, item ${esc(q.ed.i)}: ${esc(q.ed.t)}</span>`:''}
     ${q.tx!=null?`<details class="txt"><summary>📄 Ver o texto</summary><div>${esc(P.textos[q.tx])}</div></details>`:''}
     <div class="qs">${rich(q.s)}</div><ul class="ra">${q.o.map((o,k)=>`<li class="${k===q.a?'c':k===u?'x':''}"><b>${L[k]})</b> ${rich(o)}${k===q.a?' ✔':k===u?' ✘ (sua resposta)':''}<span class="why">${esc((q.x[k]||'').replace(/^(Correta|Errada):\s*/,''))}</span></li>`).join('')}</ul>
     <div class="cm"><b>Comentário do professor:</b> ${rich(q.e)}</div></div>`}).join('')||'<p class="sub">Nada aqui. 🎉</p>'};
   list('w');
   $('filt').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('filt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));list(b.dataset.f)};
+  if($('tslow'))$('tslow').onclick=e=>{const b=e.target.closest('button');if(b)$('rmap').querySelector(`[data-i="${b.dataset.i}"]`).click()};
   $('rmap').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(!$('rq'+i)){$('filt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));list('all')}$('rq'+i).scrollIntoView({behavior:'smooth'})};
   $('bhome').onclick=()=>{localStorage.removeItem(K);st=null;el.style.display='none';$('home').style.display='block';drawHome();scrollTo(0,0)}}
 
