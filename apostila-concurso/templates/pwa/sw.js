@@ -1,5 +1,5 @@
 /* Resumão ABDI: funciona sem internet. Troque VER a cada publicação para forçar atualização. */
-const VER = 'abdi-v1';
+const VER = 'abdi-v2';
 const CORE = ['./', './index.html', './prova.html', './sim.json', './flash.json', './prova.json', './mapas.js', './revisao.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-180.png'];
 const PDF = 'abdi-pdf';
