@@ -407,7 +407,7 @@ document.getElementById('temas').innerHTML=T.map(t=>`<section class="band tema" 
 
 const C=[
 ['TI','Qual código HTTP indica "autenticado, mas sem permissão"?','403 Forbidden. O 401 é "não autenticado".',['4.2','Protocolos HTTP e HTTPS']],
-['TI','POST, PUT ou PATCH: qual não é idempotente?','POST – repetir cria outro recurso. Solução: chave de idempotência.',['4.2','Protocolos HTTP e HTTPS']],
+['TI','POST, PUT ou PATCH: quais não são idempotentes pelo padrão HTTP?','POST e PATCH não são idempotentes pelo padrão HTTP; PUT é. O caso clássico é o POST, em que repetir cria outro recurso (solução: chave de idempotência). O PATCH não tem essa garantia, embora possa ser implementado de forma idempotente.',['4.2','Protocolos HTTP e HTTPS']],
 ['TI','WHERE ou HAVING para filtrar COUNT(*) > 5?','HAVING, junto com GROUP BY. WHERE não aceita agregação.',['3.3','Linguagem SQL: consultas, junções, subconsultas e manipulação de dados']],
 ['TI','Dependência transitiva viola qual forma normal?','3FN.',['3.2','Normalização e integridade referencial']],
 ['TI','Pilha ou fila: qual é LIFO?','Pilha (último a entrar, primeiro a sair).',['2.1','Lógica de programação, algoritmos e estruturas de dados']],
@@ -935,7 +935,7 @@ const C=[
 ["Convênios", "A contrapartida do convênio precisa ser em dinheiro?", "Não. Pode ser financeira ou econômica, como bens, serviços e pessoal mensuráveis.", ["3.7", "Celebração, plano de trabalho, habilitação e contrapartidas"]],
 ["Convênios", "Rendimentos de aplicação financeira podem contar como contrapartida?", "Não. O Regulamento veda expressamente esse cômputo.", ["3.7", "Celebração, plano de trabalho, habilitação e contrapartidas"]],
 ["Convênios", "Se a ABDI aporta R$ 900 mil, qual a contrapartida mínima?", "R$ 100 mil, pois são 10% do total de R$ 1 milhão. Macete: divida o aporte por 9.", ["3.7", "Celebração, plano de trabalho, habilitação e contrapartidas"]],
-["Convênios", "Quem assina o convênio pela ABDI?", "Dois membros da DIREX: o Presidente e outro integrante, ressalvada alçada fixada por resolução da DIREX.", ["3.7", "Celebração, plano de trabalho, habilitação e contrapartidas"]],
+["Convênios", "Quem assina o convênio pela ABDI?", "Dois membros da DIREX: o Presidente em conjunto com outro membro. A alçada por resolução vale para a aprovação da análise de conveniência pelos gerentes, não para a assinatura.", ["3.7", "Celebração, plano de trabalho, habilitação e contrapartidas"]],
 ["Convênios", "O plano de continuidade é sempre obrigatório no plano de trabalho?", "Não, apenas quando for o caso. O plano inclui ainda objeto, metas, etapas, custos e cronograma de desembolso.", ["3.7", "Celebração, plano de trabalho, habilitação e contrapartidas"]],
 ["Convênios", "A partir de qual parcela a liberação exige avaliação técnica?", "Da segunda em diante, avaliando-se a execução da última parcela recebida.", ["3.8", "Execução, acompanhamento, fiscalização e alterações"]],
 ["Convênios", "Onde aplicar recursos do convênio que serão usados em menos de um mês?", "Em fundo de curto prazo de renda fixa. Por um mês ou mais: fundo de longo prazo, poupança ou CDB.", ["3.8", "Execução, acompanhamento, fiscalização e alterações"]],
@@ -1040,7 +1040,7 @@ const C=[
 ["ABDI", "Quem representa a ABDI em juízo e fora dele?", "O Presidente da ABDI. O Presidente do Conselho Deliberativo representa apenas o Conselho.", ["2.5", "Conselhos e Diretoria: composição e competências"]],
 ["ABDI", "O Presidente da ABDI assina contratos sozinho?", "Não. Pelo Estatuto, assina em conjunto com um Diretor.", ["2.5", "Conselhos e Diretoria: composição e competências"]],
 ["ABDI", "Quem propõe a pauta das reuniões do Conselho Deliberativo?", "O Presidente da ABDI. Ao Presidente do Conselho cabe convocar e presidir as reuniões.", ["2.5", "Conselhos e Diretoria: composição e competências"]],
-["ABDI", "Quem designa o interino em caso de vacância na Diretoria?", "O Presidente do Conselho Deliberativo, escolhendo alguém do quadro de pessoal da ABDI.", ["2.5", "Conselhos e Diretoria: composição e competências"]],
+["ABDI", "Quem designa o interino em caso de vacância na Diretoria?", "O Presidente do Conselho Deliberativo, podendo escolher qualquer Diretor ou membro do quadro de pessoal da ABDI, com ou sem vínculo permanente (Estatuto de 2024, art. 15, VI).", ["2.5", "Conselhos e Diretoria: composição e competências"]],
 ["ABDI", "Quem autoriza as aplicações financeiras cujos rendimentos são receita da ABDI?", "O Conselho Deliberativo (Lei, art. 17), e não o Conselho Fiscal.", ["2.6", "Patrimônio, receitas, contrato de gestão e contas"]],
 ["ABDI", "Cite três receitas adicionais da ABDI além do adicional de contribuição.", "Dotações orçamentárias, convênios, doações e legados, decisões judiciais, venda ou aluguel de bens, aplicações financeiras e prestação de serviços.", ["2.6", "Patrimônio, receitas, contrato de gestão e contas"]],
 ["ABDI", "Que receitas o Estatuto prevê sem menção expressa na Lei 11.080?", "Taxa de administração e participação em resultados.", ["2.6", "Patrimônio, receitas, contrato de gestão e contas"]],
