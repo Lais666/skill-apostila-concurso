@@ -132,7 +132,7 @@ const A = [
   src: () => um([() => `v <- ${V(fila(5, 1, 20))}\ns <- 0\ni <- 0\nenquanto i < 5 faça\n    se v[i] mod 2 = 0 então\n        s <- s + v[i]\n    senão\n        s <- s - 1\n    fim-se\n    i <- i + ${R(1, 2)}\nfim-enquanto\nescreva(s)`,
     () => `n <- ${R(123, 987)}\ns <- 0\nenquanto n > 0 faça\n    s <- s + n mod 10\n    n <- n div 10\nfim-enquanto\nescreva(s)`,
     () => `a <- ${R(0, 1)}\nb <- 1\npara i de 1 até ${R(4, 5)} faça\n    c <- a + b\n    a <- b\n    b <- c\nfim-para\nescreva(a, b)`,
-    () => { const v = fila(5, 1, 40).sort((a, b) => a - b); return `v <- ${V(v)}\nx <- ${um(v)}\nini <- 0\nfim <- 4\nvezes <- 0\nachou <- falso\nenquanto ini <= fim e não achou faça\n    vezes <- vezes + 1\n    meio <- (ini + fim) div 2\n    se v[meio] = x então\n        achou <- verdadeiro\n    senão se v[meio] < x então\n        ini <- meio + 1\n    senão\n        fim <- meio - 1\n    fim-se\nfim-enquanto\nescreva(meio, vezes)`; }])() },
+    () => { const v = fila(5, 1, 40).sort((a, b) => a - b); return `v <- ${V(v)}\nx <- ${um(v)}\nini <- 0\nfim <- 4\nvezes <- 0\nmeio <- 0\nachou <- falso\nenquanto ini <= fim e não achou faça\n    vezes <- vezes + 1\n    meio <- (ini + fim) div 2\n    se v[meio] = x então\n        achou <- verdadeiro\n    senão se v[meio] < x então\n        ini <- meio + 1\n    senão\n        fim <- meio - 1\n    fim-se\nfim-enquanto\nescreva(meio, vezes)`; }])() },
 
 /* ===== ORDENAÇÃO ===== */
 { id: 's1', m: 's', t: 'Bubble sort: a bolha que sobe', alg: 'bolha',
