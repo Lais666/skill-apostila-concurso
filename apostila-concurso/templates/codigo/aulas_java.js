@@ -10,6 +10,7 @@ const alt = (ok, w) => { ok = String(ok); const r = [ok]; for (const x of w) if 
 const Q = (cod, ok, w, ex) => [TELA, cod, alt(ok, w), ex];
 const P = x => `System.out.println(${x});`, p = x => `System.out.print(${x});`;
 const casos = (L, cab, perg, ops) => L.map((x, i) => [i, x[1], [['respostas', cab, L.slice(0, i + 1).map((y, k) => [k + 1, y[0]]), { [i]: 'in' }]], [perg, x[0], x[2], ops]]);
+G.Aulas.casos = casos;
 const gs = {}, N = [];
 const nomes = ['Ana', 'Bia', 'Caio', 'Duda', 'Enzo', 'Gabi'];
 
