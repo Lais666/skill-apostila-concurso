@@ -57,7 +57,10 @@ function expr(t, l) {
 function partir(t) { const r = []; let n = 0, q = '', c = ''; for (const h of t) { if (q) { if (h === q) q = ''; } else if (h === '"' || h === "'") q = h; else if ('(['.includes(h)) n++; else if (')]'.includes(h)) n--; if (h === ',' && !n && !q) { r.push(c); c = ''; } else c += h; } if (c.trim()) r.push(c); return r; }
 
 /* ---------- comandos ---------- */
-function ler(fonte) {
+// Primeiro lê exigindo os "fim-..."; se faltar algum, tenta entender os blocos pelo recuo (como a banca às vezes imprime).
+function ler(fonte) { try { return lerBase(fonte, false); } catch (e) { if (!(e instanceof Falha)) throw e; try { return lerBase(fonte, true); } catch (x) { if (!(x instanceof Falha)) throw x; throw e; } } }
+const NOME = { se: 'se', para: 'para', enq: 'enquanto', rep: 'repita', faca: 'faça', fn: 'função ou procedimento' }, FIM = { se: 'fim-se', para: 'fim-para', enq: 'fim-enquanto', rep: 'até (condição)', faca: 'enquanto (condição)', fn: 'fim-função ou fim-procedimento' };
+function lerBase(fonte, recuo) {
   const L = fonte.replace(/\r/g, '').split('\n'), prog = { k: 'prog', c: [], fn: {} }; const pilha = [{ tipo: 'prog', c: prog.c }];
   const topo = () => pilha[pilha.length - 1], poe = s => { topo().c.push(s); return s; };
   const fecha = (tipos, i, nome) => { if (!tipos.includes(topo().tipo)) throw new Falha('Este "' + nome + '" não combina com o bloco que está aberto.', i); pilha.pop(); };
@@ -103,8 +106,16 @@ function ler(fonte) {
     if (/^[\wÀ-ÿ]+\s*\(.*\)$/.test(t)) { poe({ k: 'cha', l: i, e: expr(t, i) }); return; }
     throw new Falha('Não entendi esta linha: ' + t, i);
   };
-  L.forEach((t, i) => cmd(t.replace(/\/\/.*$/, ''), i));
-  if (pilha.length > 1) throw new Falha('Faltou fechar um bloco (fim-se, fim-para, fim-enquanto...).', L.length - 1);
+  const aberto = b => new Falha('O "' + NOME[b.tipo] + '" que começa nesta linha não foi fechado. Falta escrever: ' + FIM[b.tipo] + '.', b.l);
+  const casa = (tp, t) => /^fim$/i.test(t) || { se: /^(fim[ _-]?se$|sen[aã]o\b)/i, para: /^(fim[ _-]?para$|pr[oó]ximo)/i, enq: /^fim[ _-]?enquanto$/i, fn: /^fim[ _-]?(fun[cç][aã]o|procedimento)$/i }[tp].test(t);
+  const solta = () => { const b = topo(); if (b.tipo === 'rep' || b.tipo === 'faca' || !b.c.length) throw aberto(b); pilha.pop(); prog.aviso = 1; };
+  L.forEach((t, i) => {
+    t = t.replace(/\/\/.*$/, ''); const s = t.trim().replace(/;$/, '').trim(), ind = /^\s*/.exec(t)[0].replace(/\t/g, '    ').length;
+    if (recuo && s && !/^(in[ií]cio|begin|var|vari[aá]veis)$/i.test(s)) while (pilha.length > 1 && topo().ind >= ind && !['rep', 'faca'].includes(topo().tipo) && !(topo().ind === ind && casa(topo().tipo, s))) solta();
+    cmd(t, i); for (const b of pilha) if (b.ind == null) { b.ind = ind; b.l = i; }
+  });
+  while (recuo && pilha.length > 1) solta();
+  if (pilha.length > 1) throw aberto(topo());
   prog.linhas = L; return prog;
 }
 
@@ -154,6 +165,7 @@ function rodar(fonte, op) {
         quadros.push({ n: nome, v }); passo(f.l, '📄 Chamou <b>' + esc(nome) + '</b>. Abra uma folha nova só para ela' + (f.p.length ? ': ' + f.p.map((p, i) => '<b>' + p + '</b> vale ' + esc(val(a[i]))).join(', ') : '') + '. Quem chamou fica <b>esperando</b>.', { ch: f.p });
         const r = bloco(f.c); const d = r && r.r; quadros.pop();
         if (r && 'r' in r) passo(l, '↩️ <b>' + esc(nome) + '</b> terminou e entregou <b>' + esc(val(d)) + '</b>. Rasgue a folha dela e volte para quem estava esperando.', {});
+        else passo(l, '↩️ <b>' + esc(nome) + '</b> acabou. Rasgue a folha dela e volte para <b>' + esc(Q().n) + '</b>, que continua na linha <b>depois</b> desta.', {});
         return { v: d, s: val(d) };
       }
     }
