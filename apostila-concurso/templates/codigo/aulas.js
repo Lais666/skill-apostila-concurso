@@ -39,6 +39,33 @@ para i de 0 até n - 2 faça
     fim-para
     troque(v[i], v[menor])
 fim-para
+escreva(v)`,
+  merge: v => { const m = v.length / 2, o = x => x.slice().sort((a, b) => a - b), a = o(v.slice(0, m)), b = o(v.slice(m)); return `a <- ${V(a)}
+b <- ${V(b)}
+r <- ${V(v.map(() => 0))}
+i <- 0
+j <- 0
+para k de 0 até ${v.length - 1} faça
+    se j >= ${m} ou (i < ${m} e a[i] <= b[j]) então
+        r[k] <- a[i]
+        i <- i + 1
+    senão
+        r[k] <- b[j]
+        j <- j + 1
+    fim-se
+fim-para
+escreva(r)`; },
+  quick: v => `v <- ${V(v)}
+n <- tamanho(v)
+pivo <- v[n - 1]
+i <- 0
+para j de 0 até n - 2 faça
+    se v[j] < pivo então
+        troque(v[i], v[j])
+        i <- i + 1
+    fim-se
+fim-para
+troque(v[i], v[n - 1])
 escreva(v)`
 };
 // vetor depois de cada passagem (índice 0 = começo)
@@ -47,9 +74,11 @@ function passagens(alg, v0) {
   if (alg === 'bolha') for (let i = 1; i < n; i++) { for (let j = 0; j < n - i; j++) if (v[j] > v[j + 1]) [v[j], v[j + 1]] = [v[j + 1], v[j]]; r.push(v.slice()); }
   if (alg === 'insercao') for (let i = 1; i < n; i++) { const c = v[i]; let j = i - 1; while (j >= 0 && v[j] > c) { v[j + 1] = v[j]; j--; } v[j + 1] = c; r.push(v.slice()); }
   if (alg === 'selecao') for (let i = 0; i < n - 1; i++) { let m = i; for (let j = i + 1; j < n; j++) if (v[j] < v[m]) m = j; [v[i], v[m]] = [v[m], v[i]]; r.push(v.slice()); }
+  if (alg === 'merge') for (let b = 2; b <= n; b *= 2) { for (let i = 0; i < n; i += b) v.splice(i, b, ...v.slice(i, i + b).sort((x, y) => x - y)); r.push(v.slice()); }
+  if (alg === 'quick') { const p = v[n - 1]; let i = 0; for (let j = 0; j < n - 1; j++) if (v[j] < p) { [v[i], v[j]] = [v[j], v[i]]; i++; } [v[i], v[n - 1]] = [v[n - 1], v[i]]; r.push(v.slice()); }
   return r;
 }
-const NOME = { bolha: 'Bubble sort (bolha)', insercao: 'Insertion sort (inserção)', selecao: 'Selection sort (seleção)' };
+const NOME = { bolha: 'Bubble sort (bolha)', insercao: 'Insertion sort (inserção)', selecao: 'Selection sort (seleção)', merge: 'Merge sort (intercalação)', quick: 'Quick sort (partição)' };
 
 const A = [
 /* ===== PSEUDOCÓDIGO ===== */
@@ -115,6 +144,14 @@ const A = [
 { id: 's3', m: 's', t: 'Selection sort: escolher o menor', alg: 'selecao',
   an: 'É como <b>escalar o time</b>: você olha <b>todo mundo</b>, escolhe o <b>menor</b> e põe na 1ª posição. Depois olha o resto, escolhe o menor e põe na 2ª.',
   ol: ['<b>Como reconhecer no código:</b> tem uma caixinha que guarda a <b>posição do menor</b> (<code>menor</code>, <code>min</code>) e a troca fica <b>fora</b> do laço de dentro.', '<b>Atalho da prova:</b> em cada passagem, faça <b>uma troca só</b>: o menor do resto com quem está na vez.', 'Cuidado: quem estava na vez vai para o lugar de onde o menor saiu. Não empurra os outros.'] },
+{ id: 's4', m: 's', t: 'Merge sort: dividir e juntar', alg: 'merge',
+  an: 'Você tem uma pilha enorme de provas para pôr em ordem. <b>Divide ao meio</b>, divide de novo, até sobrar <b>uma</b> em cada monte. Uma prova sozinha já está em ordem! Aí é só <b>juntar dois montes arrumados</b>, pegando sempre a menor do topo.',
+  ol: ['<b>Como reconhecer no código:</b> a função chama a si mesma <b>duas vezes</b> (metade esquerda, metade direita) e depois <b>intercala</b>, comparando <code>a[i]</code> com <code>b[j]</code>.', '<b>Atalho da prova:</b> separe em blocos. 1ª rodada: pares em ordem. 2ª: blocos de 4. 3ª: blocos de 8.', 'É <b>sempre O(n log n)</b>, até no pior caso. O preço: precisa de um <b>vetor extra</b>.', 'Aqui embaixo você vê andar a parte que importa: <b>juntar duas metades já em ordem</b>.'],
+  ex: ['O código completo', 'função mergesort(v, ini, fim)\n    se ini < fim então\n        meio <- (ini + fim) div 2\n        mergesort(v, ini, meio)\n        mergesort(v, meio + 1, fim)\n        intercala(v, ini, meio, fim)\n    fim-se\nfim-função', 'Leia assim: “se tem mais de um item, arrume a metade da esquerda, arrume a da direita e junte as duas”.'] },
+{ id: 's5', m: 's', t: 'Quick sort: o pivô separa a turma', alg: 'quick',
+  an: 'O professor escolhe <b>um aluno</b> (o <b>pivô</b>) e diz: “<b>mais baixos à esquerda, mais altos à direita</b>”. O pivô já fica no <b>lugar definitivo</b>. Depois, repete em cada lado.',
+  ol: ['<b>Como reconhecer no código:</b> tem um <code>pivo</code>, e a <b>partição vem antes</b> das duas chamadas recursivas. No merge, é o contrário: chama primeiro e junta depois.', 'Depois de uma partição: <b>menores | pivô | maiores</b>. Os lados <b>não</b> ficam em ordem ainda.', 'Em média é <b>O(n log n)</b>. No pior caso é <b>O(n²)</b>: quando o pivô é sempre o menor ou o maior, como numa lista já em ordem com pivô no fim.', 'O resultado exato depende de como o pivô é escolhido. Aqui ele é o <b>último</b>. Na prova, leia o que o enunciado diz.'],
+  ex: ['O código completo', 'função quicksort(v, ini, fim)\n    se ini < fim então\n        p <- particiona(v, ini, fim)\n        quicksort(v, ini, p - 1)\n        quicksort(v, p + 1, fim)\n    fim-se\nfim-função', 'Leia assim: “ponha o pivô no lugar; depois arrume quem ficou de cada lado”.'] },
 
 /* ===== JAVA ===== */
 { id: 'j1', m: 'j', t: 'Java é o pseudocódigo com outra roupa', roupa: 'java',
@@ -238,6 +275,6 @@ const A = [
   qz: [['O que aparece na tela?', 'class C {\n    static int s = 0;\n    int n = 0;\n    void mais() { s++; n++; }\n}\n// em main:\nC a = new C(), b = new C();\na.mais(); b.mais(); b.mais();\nSystem.out.println(a.n + " " + b.n + " " + C.s);', ['1 2 3', '1 2 2', '3 3 3', '1 3 3', '1 2 1'], 'n é de cada objeto (1 e 2). s é um só para todos: 3.'],
     ['Uma classe declarada <code>final</code>', '', ['não pode ter subclasses', 'não pode ter objetos', 'não pode ter atributos', 'só pode ter métodos static', 'precisa ser abstrata'], 'final em classe fecha a herança. String é um exemplo.']] }
 ];
-const MOD = { p: ['🧩', 'Pseudocódigo', 'Comece por aqui. Serve para tudo o que vem depois.'], s: ['🔢', 'Ordenação', 'Bubble, insertion e selection: reconhecer e achar a resposta sem rodar tudo.'], j: ['☕', 'Java', 'A mesma lógica, com as pegadinhas da linguagem.'], o: ['🏗️', 'Orientação a objetos', 'Classe, objeto, herança e polimorfismo, com objetos desenhados.'] };
+const MOD = { p: ['🧩', 'Pseudocódigo', 'Comece por aqui. Serve para tudo o que vem depois.'], s: ['🔢', 'Ordenação: bubble, insertion, selection, merge e quick sort', 'Reconhecer cada um e achar a resposta sem rodar tudo.'], j: ['☕', 'Java', 'A mesma lógica, com as pegadinhas da linguagem.'], o: ['🏗️', 'Orientação a objetos', 'Classe, objeto, herança e polimorfismo, com objetos desenhados.'] };
 G.Aulas = { A, MOD, SORT, NOME, passagens, R, fila, um };
 })(typeof window !== 'undefined' ? window : globalThis);
