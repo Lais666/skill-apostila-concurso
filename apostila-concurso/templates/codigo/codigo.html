@@ -92,6 +92,9 @@ details.mod>summary:after{content:'▾';margin-left:auto}details.mod[open]>summa
 .tb tr.g0 td{background:#dcebf8}.tb tr.g1 td{background:#fde9cf}.tb tr.g2 td{background:#e4dcf5}.tb tr.g3 td{background:#d9f0e6}
 .tb .vaz{color:var(--soft);font-style:italic}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vt{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}.tl,.tr{display:contents}.tec{display:none}
+@media(min-width:1000px){.w{max-width:1080px}.tk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}.tl,.tr{display:block}.tk .cod{max-height:62vh}.tk .nar{margin-top:0}.ctl{position:static}}
+@media(min-width:1000px) and (hover:hover){.tec{display:block;color:var(--soft);font-size:14px;margin:8px 0 0}}
 </style>
 </head>
 <body><main class="w" id="app"></main>
@@ -109,17 +112,17 @@ function certo(id,meta){P.ac[id]=(P.ac[id]||0)+1;if(P.ac[id]>=meta&&!P.ok[id]){P
 /* ===== início ===== */
 function home(abre){
   const n=A.filter(a=>P.ok[a.id]).length,nx=prox();
-  app.innerHTML=`<div class="top"><a href="index.html">← Resumão</a><span class="sub">${n} de ${A.length} aulas</span></div>
+  app.innerHTML=`<div class="top"><a class="bt vt" href="index.html">← Resumão</a><span class="sub">${n} de ${A.length} aulas</span></div>
 <h1>Código do zero</h1><p class="sub">Você não precisa adivinhar o que o código faz. Precisa <b>ser o computador</b>: uma linha de cada vez, sem pressa. Aqui o código anda na sua frente e depois é a sua vez.</p>
 <div class="bar"><i style="width:${n/A.length*100}%"></i></div>
 ${nx?`<button class="pri" style="width:100%;min-height:54px" data-go="${nx.id}">${n?'Continuar':'Começar'}: ${nx.t}</button>`:'<div class="fb c"><b>Trilha completa! 🎉</b> Continue treinando com números novos.</div>'}
-<h2>🔍 Como decifrar qualquer código</h2><div class="box"><ol class="met">
+<details class="mod" ${n?'':'open'}><summary><span class="em">🔍</span><span>Como decifrar qualquer código</span></summary><ol class="met">
 <li><b>Vá ao fim primeiro.</b> Veja o que o código mostra (<code>escreva</code>, <code>print</code>). É só essa caixinha que importa.</li>
 <li><b>Faça uma tabela no rascunho.</b> Uma coluna para cada variável.</li>
 <li><b>Execute uma linha por vez.</b> Troque os nomes pelos valores: <code>soma + i</code> vira <code>3 + 2</code>.</li>
 <li><b>Mudou o valor? Risque o velho</b> e escreva o novo embaixo.</li>
 <li><b>No laço, volte à pergunta</b> em toda volta. Só saia quando ela disser para sair.</li></ol>
-<table><tr><th>i</th><th>soma</th><th>o que aconteceu</th></tr><tr><td>–</td><td>0</td><td>soma &lt;- 0</td></tr><tr><td>1</td><td><s>0</s> 1</td><td>0 + 1</td></tr><tr><td>2</td><td><s>1</s> 3</td><td>1 + 2</td></tr><tr><td>3</td><td><s>3</s> <b>6</b></td><td>3 + 3</td></tr></table></div>
+<table><tr><th>i</th><th>soma</th><th>o que aconteceu</th></tr><tr><td>–</td><td>0</td><td>soma &lt;- 0</td></tr><tr><td>1</td><td><s>0</s> 1</td><td>0 + 1</td></tr><tr><td>2</td><td><s>1</s> 3</td><td>1 + 2</td></tr><tr><td>3</td><td><s>3</s> <b>6</b></td><td>3 + 3</td></tr></table></details>
 <h2>📚 Escolha o assunto</h2>${Object.entries(MOD).map(([m,[e,t,d]])=>{const L=A.filter(a=>a.m===m),f=L.filter(a=>P.ok[a.id]).length;return `<details class="mod" id="m-${m}" ${(abre||(n&&nx&&nx.m))===m?'open':''}><summary><span class="em">${e}</span><span>${t}<small>${f} de ${L.length} aulas feitas</small></span></summary><p class="sub">${d}</p>${A.filter(a=>a.m===m).map((a,i)=>`<button class="les ${P.ok[a.id]?'ok':''} ${nx===a?'vez':''}" data-go="${a.id}"><span class="n">${P.ok[a.id]?'✔':i+1}</span><span>${a.t}</span></button>`).join('')}${m==='s'?'<button class="les" data-go="treino"><span class="n">🎯</span><span><b>Treino da prova:</b> como fica o vetor depois da passagem?</span></button><button class="les" data-go="quem"><span class="n">🕵️</span><span><b>Qual é qual:</b> tabela e como reconhecer pelo código</span></button>':''}${m==='b'?'<button class="les" data-go="sql"><span class="n">📋</span><span><b>Escreva a sua consulta</b> e veja ela rodar</span></button>':''}</details>`}).join('')}
 <h2>✂️ Cole o seu pseudocódigo</h2><p class="sub">Travou numa questão? Cole o código aqui e veja ele andar linha por linha.</p><button class="les" data-go="cole"><span class="n">📋</span><span>Abrir o executor</span></button>`}
 
@@ -137,7 +140,7 @@ const dec=s=>String(s).replace(/(\d),(\d)/g,'$1.$2'),igual=(a,b)=>igual0(a,b)||i
 /* el, {abas:[[nome,linhas,cls]], ini, passos, bars, fim} */
 function tocador(el,o){
   let k=-1,aba=o.ini||0,resp=false,err=0;let trei=!!P.trei;
-  el.innerHTML=`<div class="box"><div class="tabs" ${o.abas.length<2?'hidden':''}>${o.abas.map((a,i)=>`<button data-aba="${i}">${a[0]}</button>`).join('')}</div><div class="cod ${o.abas.length<2?'solo':''}" tabindex="0" aria-label="Código"></div><div class="nar" aria-live="polite"></div><div class="ctl"><button data-v aria-label="Passo anterior">◀</button><button class="pri" data-p>Próximo passo ▶</button>${o.novo?'<button data-n aria-label="Outros números">🎲</button>':''}</div><div class="mem"></div><div class="out"></div><div class="cnt"><span class="ps"></span><label class="modo"><input type="checkbox" ${trei?'checked':''}> 🧠 Quero responder antes</label></div></div>`;
+  el.innerHTML=`<div class="box tk"><div class="tl"><div class="tabs" ${o.abas.length<2?'hidden':''}>${o.abas.map((a,i)=>`<button data-aba="${i}">${a[0]}</button>`).join('')}</div><div class="cod ${o.abas.length<2?'solo':''}" tabindex="0" aria-label="Código"></div></div><div class="tr"><div class="nar" aria-live="polite"></div><div class="ctl"><button data-v aria-label="Passo anterior">◀</button><button class="pri" data-p>Próximo passo ▶</button>${o.novo?'<button data-n aria-label="Outros números">🎲</button>':''}</div><div class="mem"></div><div class="out"></div><div class="cnt"><span class="ps"></span><label class="modo"><input type="checkbox" ${trei?'checked':''}> 🧠 Quero responder antes</label></div></div></div>`;
   const cod=$('.cod',el),nar=$('.nar',el),bp=$('[data-p]',el),bv=$('[data-v]',el);
   const codigo=()=>{const a=o.abas[aba];cod.className='cod '+(o.abas.length<2?'solo ':'')+(a[2]||'');cod.innerHTML=a[1].map((x,i)=>`<div data-n="${i+1}" data-l="${x.l==null?'':x.l}">${esc(x.t)||' '}</div>`).join('');$$('[data-aba]',el).forEach((b,i)=>b.classList.toggle('on',i===aba));luz()};
   const luz=()=>{const p=o.passos[k];let f;$$('div',cod).forEach(d=>{const on=!!p&&d.dataset.l===String(p.l);d.classList.toggle('on',on);if(on&&!f)f=d});if(f){const t=f.offsetTop,h=cod.clientHeight;if(t<cod.scrollTop+20||t>cod.scrollTop+h-50)cod.scrollTop=Math.max(0,t-h/2)}};
@@ -167,9 +170,9 @@ function parab(el,a){const i=A.indexOf(a),n=A[i+1];el.insertAdjacentHTML('before
 
 /* ===== aula ===== */
 function aula(a){
-  app.innerHTML=`<div class="top"><button data-go="">← Trilha</button><span class="sub">${MOD[a.m][0]} ${MOD[a.m][1]}</span></div><h1 style="font-size:clamp(27px,7vw,40px)">${a.t}</h1>${a.ed?`<p class="sub">🎯 Edital: ${a.ed}</p>`:''}<div class="ana">${a.an}</div>
+  app.innerHTML=`<div class="top"><button data-go="m-${a.m}">← Aulas</button><span class="sub">${MOD[a.m][0]} ${MOD[a.m][1]}, aula ${A.filter(x=>x.m===a.m).indexOf(a)+1} de ${A.filter(x=>x.m===a.m).length}</span></div><h1 style="font-size:clamp(27px,7vw,40px)">${a.t}</h1>${a.ed?`<p class="sub">🎯 Edital: ${a.ed}</p>`:''}<div class="ana">${a.an}</div>
 <h3>👀 O que olhar</h3><ul class="ol">${a.ol.map(x=>'<li>'+x+'</li>').join('')}</ul>${a.tab?`<div style="overflow-x:auto"><table>${a.tab.map((l,i)=>'<tr>'+l.map(c=>i?'<td>'+(a.m==='j'?'<code>'+c+'</code>':c)+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')}</table></div>`:''}
-<h3>▶️ Veja andar</h3><div id="toca"></div><div id="pasg"></div><h3>✍️ Agora é você</h3><div id="solo"></div>`;
+<h3>▶️ Veja andar</h3><div id="toca"></div><p class="tec">⌨️ No teclado: seta para a direita avança, seta para a esquerda volta.</p><div id="pasg"></div><h3>✍️ Agora é você</h3><div id="solo"></div>`;
   const T=$('#toca');
   if(a.ex)$('#pasg').insertAdjacentHTML('afterend',`<details class="box"><summary><b>${a.ex[0]}</b></summary><div class="cod solo qb" style="margin:10px 0">${a.ex[1].split('\n').map((t,i)=>`<div data-n="${i+1}">${esc(t)}</div>`).join('')}</div><p>${a.ex[2]}</p></details>`);
   if(a.sql){const go=()=>{const b=Aulas.banco();T.innerHTML=`<p class="sub">${a.x}</p>${verBanco(b)}<div class="tt"></div>`;tocaSql($('.tt',T),a.sql(0),b,{novo:go})};go()}
@@ -236,6 +239,7 @@ escreva(s)</textarea><div class="row" style="margin:10px 0"><button class="pri" 
   $('#ro').onclick=()=>{const s=$('textarea').value;$('#tt').innerHTML='';const r=tocaFonte($('#tt'),s,{base:$('#b1').checked?1:0});$('#er').innerHTML=r.erro?`<div class="fb e"><b>Linha ${(r.linha||0)+1}:</b> ${esc(r.erro)}${r.passos.length?' Mostrei os passos até aqui.':''}</div>`:!r.passos.length?'<div class="fb e">Não há nada para executar.</div>':r.ast.aviso?'<div class="box">💡 Faltou algum <b>fim</b> (fim-se, fim-para, fim-procedimento…). Entendi os blocos pelo <b>recuo</b>, como a prova às vezes imprime.</div>':'';$(r.erro?'#er':'#tt').scrollIntoView({behavior:'smooth',block:'start'})}}
 };
 function rota(){const h=location.hash.slice(1),a=A.find(x=>x.id===h),g=/^m-(\w)$/.exec(h);a?aula(a):TELAS[h]?TELAS[h]():home(g&&g[1]);window.scrollTo(0,0);if(g&&$('#'+h))$('#'+h).scrollIntoView()}
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||document.activeElement.classList.contains('cod'))return;const b=e.key==='ArrowRight'?$('#toca [data-p]'):e.key==='ArrowLeft'?$('#toca [data-v]'):null;if(b&&!b.disabled){const r=b.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){e.preventDefault();b.click()}}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(location.hash.slice(1)===b.dataset.go)rota();else location.hash=b.dataset.go});
 addEventListener('hashchange',rota);rota();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});

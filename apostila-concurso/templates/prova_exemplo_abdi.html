@@ -29,7 +29,7 @@ h1{font-weight:300;font-size:clamp(30px,7vw,46px);line-height:1.05;margin:0 0 6p
 h2{font-size:clamp(21px,4.5vw,27px);margin:0 0 10px;color:var(--sky)}
 .sub{color:var(--soft)}
 .top{padding:22px 0 8px}
-.back{display:inline-block;margin-bottom:14px;font-size:14px;text-decoration:none;background:var(--bg2);padding:9px 14px;border-radius:20px;color:var(--ink)}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:14px;font-size:16px;text-decoration:none;background:var(--bg2);padding:0 16px;border-radius:20px;color:var(--ink)}
 .box{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
 .pv{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;text-align:left;min-height:auto}
@@ -107,6 +107,7 @@ details.txt div{white-space:pre-line;font-size:15.5px;margin-top:8px}
 footer{padding:30px 0;color:var(--soft);font-size:13px}
 .qtm{font-variant-numeric:tabular-nums;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}.qtm.ok{background:#e0f2e8;color:#1b6b45}.qtm.md{background:#fff0c9;color:#6b4e00}.qtm.hi{background:#fde3eb;color:#a8204c}
 .tslow{display:flex;flex-wrap:wrap;gap:8px}.tslow button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:inherit;font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
+@media(max-width:480px){.bar .wrap{flex-wrap:nowrap;gap:6px}.clock{font-size:17px;padding:6px 8px}.prog{font-size:13px;line-height:1.25;flex:1 1 0}.bar button{padding:0 10px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -131,6 +132,7 @@ footer{padding:30px 0;color:var(--soft);font-size:13px}
     <ul>
       <li>⏱ <b>3h30</b> (das 13h30 às 17h00 no dia real). Quando o tempo acaba, a prova é entregue sozinha.</li>
       <li>Você pode trocar a resposta e <b>marcar para revisar</b> quantas vezes quiser antes de entregar. O mapa mostra o que falta.</li>
+      <li>No notebook, as letras <b>A a E</b> respondem e as <b>setas</b> mudam de questão.</li>
       <li><b>Nada é corrigido durante a prova.</b> Ao entregar, você vê nota, aprovação e a explicação de cada alternativa.</li>
       <li>Aprovação: <b>12,5 pontos ou mais</b> (50% de 25) e <b>não zerar nenhuma das três áreas</b>. Questão em branco vale zero.</li>
       <li>No dia real você só pode sair depois de <b>2 horas</b>. Aqui você pode entregar antes, mas o resultado avisa.</li>
@@ -223,6 +225,7 @@ function drawMap(){const p=prova();let h='',last='';p.q.forEach((q,i)=>{if(q.mat
   h+=`<button data-i="${i}" class="${st.mk[i]?'mk':st.ans[i]!=null?'ans':''} ${i===st.cur?'cur':''}" aria-label="Questão ${i+1}">${i+1}</button>`});$('mapg').innerHTML=h+'</div>'}
 function showMap(force){const m=$('map'),on=force||m.style.display!=='block';m.style.display=on?'block':'none';$('bmap').textContent=on?'Fechar mapa':'Mapa';if(on){drawMap();m.scrollIntoView({behavior:'smooth'})}}
 $('bmap').onclick=()=>showMap();
+document.addEventListener('keydown',e=>{if(!st||st.done||$('exam').style.display!=='block'||$('modal').classList.contains('on')||e.ctrlKey||e.metaKey||e.altKey)return;const k='abcde'.indexOf(e.key.toLowerCase());if(k>=0&&e.key.length===1){const b=document.querySelector('#qcard .alts button[data-k="'+k+'"]');if(b){b.click()}}else if(e.key==='ArrowRight'&&st.cur<59)$('bnext').click();else if(e.key==='ArrowLeft'&&st.cur>0)$('bprev').click()});
 $('mapg').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;flush();st.cur=+b.dataset.i;save();showMap(false);$('map').style.display='none';$('bmap').textContent='Mapa';drawQ();scrollTo(0,0)});
 $('bsend').onclick=()=>{const n=Object.keys(st.ans).length,mk=Object.keys(st.mk).length,used=Date.now()-st.t0;
   ask(`Entregar a prova agora?<br><br>Respondidas: <b>${n} de 60</b>${60-n?'<br>Em branco: <b>'+(60-n)+'</b> (valem zero)':''}${mk?'<br>Marcadas para revisar: <b>'+mk+'</b>':''}<br>Tempo usado: <b>${fmt(used)}</b>${used<MIN?'<br><br>⚠️ No dia real só é permitido sair após 2h de prova.':''}`,'Entregar',()=>finish(false),'Voltar à prova')};
