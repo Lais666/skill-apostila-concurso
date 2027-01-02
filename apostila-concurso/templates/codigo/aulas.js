@@ -275,6 +275,6 @@ const A = [
   qz: [['O que aparece na tela?', 'class C {\n    static int s = 0;\n    int n = 0;\n    void mais() { s++; n++; }\n}\n// em main:\nC a = new C(), b = new C();\na.mais(); b.mais(); b.mais();\nSystem.out.println(a.n + " " + b.n + " " + C.s);', ['1 2 3', '1 2 2', '3 3 3', '1 3 3', '1 2 1'], 'n é de cada objeto (1 e 2). s é um só para todos: 3.'],
     ['Uma classe declarada <code>final</code>', '', ['não pode ter subclasses', 'não pode ter objetos', 'não pode ter atributos', 'só pode ter métodos static', 'precisa ser abstrata'], 'final em classe fecha a herança. String é um exemplo.']] }
 ];
-const MOD = { p: ['🧩', 'Pseudocódigo', 'Comece por aqui. Serve para tudo o que vem depois.'], s: ['🔢', 'Ordenação: bubble, insertion, selection, merge e quick sort', 'Reconhecer cada um e achar a resposta sem rodar tudo.'], j: ['☕', 'Java', 'A mesma lógica, com as pegadinhas da linguagem.'], o: ['🏗️', 'Orientação a objetos', 'Classe, objeto, herança e polimorfismo, com objetos desenhados.'] };
+const MOD = { p: ['🧩', 'Pseudocódigo', 'Comece por aqui. Serve para tudo o que vem depois.'], s: ['🔢', 'Ordenação: bubble, insertion, selection, merge e quick sort', 'Reconhecer cada um e achar a resposta sem rodar tudo.'], j: ['☕', 'Java', 'A mesma lógica, com as pegadinhas da linguagem.'], o: ['🧱', 'Orientação a objetos', 'Classe, objeto, herança e polimorfismo, com objetos desenhados.'] };
 G.Aulas = { A, MOD, SORT, NOME, passagens, R, fila, um };
 })(typeof window !== 'undefined' ? window : globalThis);

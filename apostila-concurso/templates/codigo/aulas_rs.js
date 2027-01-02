@@ -163,13 +163,14 @@ const N = [
   gera: () => { const a = R(2012, 2022), [g, n] = um([['ultrassecreta', 25], ['secreta', 15], ['reservada', 5]]); return [[`Informação classificada como <b>${g}</b>, produzida em ${a}. Sem prorrogação, o sigilo vai no máximo até`, '', [n, ...[25, 15, 5, 10, 50].filter(x => x !== n)].map(x => String(a + x)), `${g[0].toUpperCase() + g.slice(1)}: ${n} anos, a contar da <b>produção</b>.`]]; },
   qf: [['O órgão não pode dar acesso imediato. O prazo para responder é de até', '', ['20 dias, prorrogável por mais 10', '30 dias, prorrogável por mais 30', '10 dias, prorrogável por mais 5', '15 dias, sem prorrogação', '5 dias úteis, prorrogável por mais 5'], '20 + 10, com justificativa expressa e ciência de quem pediu.'], ['O órgão publica seus contratos no site sem que ninguém peça. Isso é', '', ['transparência ativa', 'transparência passiva', 'classificação', 'recurso', 'neutralidade'], 'Ativa = por iniciativa própria.'], ['O pedido foi negado. O primeiro recurso deve ser feito em', '', ['10 dias, à autoridade hierarquicamente superior', '10 dias, diretamente à CGU', '30 dias, ao Judiciário', '5 dias, à mesma autoridade que negou', '20 dias, ao Ministério Público'], 'Sobe um degrau de cada vez.']] }
 ];
-N.forEach(a => {
+const monta = L => L.forEach(a => {
   a.nq = a.nq || 4;
   a.qz = () => { let L = []; if (a.gera) L.push(...a.gera()); const fx = mix(a.qf || []);
     if (a.cl) { const [p, C, ex] = a.cl, nomes = [...new Set(C.map(c => c[1]).concat(ex || []))], qtd = Math.max(1, a.nq - L.length - Math.min(fx.length, 1)); for (const c of mix(C).slice(0, qtd)) L.push([c[0] + '<br><b>' + p + '</b>', '', [c[1], ...mix(nomes.filter(n => n !== c[1])).slice(0, 4)], c[2]]); }
     return mix(L.concat(fx.slice(0, Math.max(1, a.nq - L.length)))).slice(0, a.nq + 1); };
   A.push(a);
 });
+monta(N); Object.assign(G.Aulas, { mix, monta });
 MOD.r = ['🌐', 'Redes: internet, e-mail, HTTP e HTTPS', 'Só o que o edital do seu cargo pede. Cada mensagem anda passo a passo.'];
 MOD.g = ['🔐', 'Segurança: malware, backup, senhas, OWASP e leis', 'Casos do dia a dia, um passo de cada vez, sempre com o item do edital.'];
 })(typeof window !== 'undefined' ? window : globalThis);
