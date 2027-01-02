@@ -1,6 +1,6 @@
 /* Resumão ABDI: funciona sem internet. Troque VER a cada publicação para forçar atualização. */
-const VER = 'abdi-v5';
-const CORE = ['./', './index.html', './prova.html', './sim.json', './flash.json', './prova.json', './mapas.js', './revisao.js',
+const VER = 'abdi-v7';
+const CORE = ['./', './index.html', './prova.html', './codigo.html', './motor.js', './aulas.js', './sim.json', './flash.json', './prova.json', './mapas.js', './revisao.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-180.png'];
 const PDF = 'abdi-pdf-v2';
 self.addEventListener('install', e => {

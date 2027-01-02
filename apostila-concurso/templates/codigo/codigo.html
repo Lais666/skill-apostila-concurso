@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f5f8f">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<title>Código do zero · ABDI 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f4f1;--bg2:#eaeae5;--card:#dfdfd8;--sky:#2f5f8f;--ink:#30302d;--soft:#5f5f5a;--pink:#d92a62;--line:#0a25401f;--ok:#1b6b45;--okb:#d9f3e4;--badb:#fde2ea;--paper:#fafaf8;--mark:#ffe08a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Hanken Grotesk',system-ui,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:16px 16px 60px}
+h1{font-weight:300;font-size:clamp(32px,8vw,48px);line-height:1.05;margin:10px 0 8px}
+h2{font-size:22px;line-height:1.2;margin:26px 0 4px;color:var(--sky)}
+h3{font-size:18px;margin:22px 0 8px}
+p{margin:0 0 10px}a{color:var(--sky)}
+.sub{color:var(--soft)}
+button,.bt{font:inherit;font-weight:500;min-height:44px;border:0;border-radius:10px;padding:0 16px;background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.pri{background:var(--sky);color:#fff;font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top a,.top button{font-size:15px}
+.box{background:var(--paper);border:2px solid #d5d5ce;border-radius:16px;padding:16px;margin:12px 0}
+.ana{background:#fff4d1;border-radius:16px;padding:16px;margin:12px 0;font-size:17px}
+.met{counter-reset:m;list-style:none;padding:0;margin:0}
+.met li{counter-increment:m;position:relative;padding:0 0 12px 42px}
+.met li:before{content:counter(m);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--sky);color:#fff;font-weight:700;display:grid;place-items:center}
+.les{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center;width:100%;text-align:left;background:var(--paper);border:2px solid #d5d5ce;padding:10px 12px;margin:8px 0;line-height:1.3}
+.les .n{width:32px;height:32px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-weight:700;font-size:14px}
+.les.ok .n{background:var(--ok);color:#fff}.les.vez{border-color:var(--sky);box-shadow:0 4px 0 var(--sky)}
+.bar{height:10px;border-radius:5px;background:var(--card);overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--ok)}
+ul.ol{padding-left:20px;margin:8px 0}ul.ol li{margin:7px 0}
+code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.92em;background:#0a254012;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:-2px}
+.tabs button{flex:none;border-radius:10px 10px 0 0;font-size:14px;padding:0 12px;min-height:42px;background:var(--bg2)}
+.tabs button.on{background:#30302d;color:#fff}
+.cod{background:#30302d;color:#ececE7;border-radius:0 0 12px 12px;padding:10px 0;overflow:auto;max-height:44vh;font:13.5px/1.6 ui-monospace,Consolas,Menlo,monospace;position:relative}
+.cod.solo{border-radius:12px}
+.cod div{white-space:pre;padding:0 14px 0 8px;width:max-content;min-width:100%}
+.cod.pt div{white-space:pre-wrap;width:auto;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:15.5px}
+.cod.qb div{white-space:pre-wrap;width:auto;overflow-wrap:anywhere;padding-left:38px;text-indent:-30px}
+.cod div:before{text-indent:0;content:attr(data-n);display:inline-block;width:20px;margin-right:10px;text-align:right;color:#9a9a92}
+.cod div.on{background:var(--mark);color:#1d1d1a}.cod div.on:before{content:'➜';color:#1d1d1a}
+.nar{border-left:6px solid var(--sky);background:#e9eff5;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:16.5px;min-height:76px}
+.nar.q{border-color:var(--pink);background:#fbeef2}
+.nar .v{color:var(--ok)}.nar .f{color:#a31845}
+.ask{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ask input,.solo input{font:inherit;font-size:17px;min-height:46px;border:2px solid var(--sky);border-radius:10px;padding:0 12px;width:9em;max-width:100%;background:#fff;color:var(--ink)}
+.dica{margin-top:8px;font-weight:500;color:#a31845}
+.ctl{display:flex;gap:8px;margin:10px 0;position:sticky;bottom:8px;z-index:3;background:var(--paper);padding:6px 0;border-radius:10px}
+.ctl .pri{flex:1}.cnt{font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mem{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.fo{border:2px solid #c9c9c1;border-radius:12px;padding:8px 10px 10px;background:#fff}
+.fo.esp{opacity:.5}
+.fo>small{display:block;color:var(--soft);font-weight:700;margin-bottom:6px;overflow-wrap:anywhere}
+.vs{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.va{text-align:center}.va b{display:block;min-width:46px;border:2px solid var(--sky);border-radius:8px;background:#f3f7fb;padding:5px 9px;font-size:18px}
+.va span{font-size:13px;color:var(--soft);font-weight:700}
+.va.mu b{background:var(--mark);border-color:#b98900}
+.ve{display:flex;gap:4px;align-items:flex-end}
+.ce{text-align:center;font-size:12px;color:var(--soft);line-height:1.25}
+.ce b{display:block;width:36px;font-size:16px;color:var(--ink);border:2px solid #9aa7b4;border-radius:6px;background:#f3f7fb;padding:3px 0}
+.ce i{display:block;width:36px;border-radius:5px 5px 0 0;background:#9dbad6}
+.ce.le b{border-color:var(--pink);background:#fbeef2}.ce.le i{background:#e88aa8}
+.ce.mu b{background:var(--mark);border-color:#b98900}.ce.mu i{background:#e5bd45}
+.ce em{display:block;font-style:normal;font-weight:700;color:var(--pink);min-height:15px}
+.out{background:#1f2a24;color:#c9f2d7;border-radius:10px;padding:10px 12px;font:15px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:44px}
+.out:before{content:'🖥️ tela';display:block;font:700 12px 'Hanken Grotesk',sans-serif;color:#8fb39c}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--sky)}
+.alt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bg2);margin:8px 0;padding:10px 12px;line-height:1.35;font-family:inherit}
+.alt.mono{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:15px}
+.alt span{overflow-wrap:anywhere}
+.alt.c{background:var(--okb);outline:2px solid #1f8a4c;opacity:1}.alt.e{background:var(--badb);outline:2px solid var(--pink);opacity:1}
+.fb{border-radius:10px;padding:12px 14px;margin:10px 0}.fb.c{background:var(--okb)}.fb.e{background:var(--badb)}
+.pas{font:15px/1.7 ui-monospace,Consolas,monospace;overflow-x:auto}.pas b{color:var(--ok)}
+.modo{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:500}.modo input{width:22px;height:22px;accent-color:var(--pink)}
+textarea{width:100%;min-height:190px;font:14px/1.5 ui-monospace,Consolas,monospace;border:2px solid #c9c9c1;border-radius:12px;padding:12px;background:#fff;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+</style>
+</head>
+<body><main class="w" id="app"></main>
+<script src="motor.js"></script><script src="aulas.js"></script>
+<script>
+(()=>{
+const {A,MOD,SORT,NOME,passagens,R,fila,um}=Aulas,M=Motor,$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],app=$('#app'),esc=M.esc;
+const KEY='abdiCod1';let P={ok:{},ac:{}};try{P=Object.assign(P,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const prox=()=>A.find(a=>!P.ok[a.id]);
+const META=3;
+function certo(id,meta){P.ac[id]=(P.ac[id]||0)+1;if(P.ac[id]>=meta&&!P.ok[id]){P.ok[id]=1;salva();return true}salva();return false}
+
+/* ===== início ===== */
+function home(){
+  const n=A.filter(a=>P.ok[a.id]).length,nx=prox();
+  app.innerHTML=`<div class="top"><a href="index.html">← Resumão</a><span class="sub">${n} de ${A.length} aulas</span></div>
+<h1>Código do zero</h1><p class="sub">Você não precisa adivinhar o que o código faz. Precisa <b>ser o computador</b>: uma linha de cada vez, sem pressa. Aqui o código anda na sua frente e depois é a sua vez.</p>
+<div class="bar"><i style="width:${n/A.length*100}%"></i></div>
+${nx?`<button class="pri" style="width:100%;min-height:54px" data-go="${nx.id}">${n?'Continuar':'Começar'}: ${nx.t}</button>`:'<div class="fb c"><b>Trilha completa! 🎉</b> Continue treinando com números novos.</div>'}
+<h2>🔍 Como decifrar qualquer código</h2><div class="box"><ol class="met">
+<li><b>Vá ao fim primeiro.</b> Veja o que o código mostra (<code>escreva</code>, <code>print</code>). É só essa caixinha que importa.</li>
+<li><b>Faça uma tabela no rascunho.</b> Uma coluna para cada variável.</li>
+<li><b>Execute uma linha por vez.</b> Troque os nomes pelos valores: <code>soma + i</code> vira <code>3 + 2</code>.</li>
+<li><b>Mudou o valor? Risque o velho</b> e escreva o novo embaixo.</li>
+<li><b>No laço, volte à pergunta</b> em toda volta. Só saia quando ela disser para sair.</li></ol>
+<table><tr><th>i</th><th>soma</th><th>o que aconteceu</th></tr><tr><td>–</td><td>0</td><td>soma &lt;- 0</td></tr><tr><td>1</td><td><s>0</s> 1</td><td>0 + 1</td></tr><tr><td>2</td><td><s>1</s> 3</td><td>1 + 2</td></tr><tr><td>3</td><td><s>3</s> <b>6</b></td><td>3 + 3</td></tr></table></div>
+${Object.entries(MOD).map(([m,[e,t,d]])=>`<h2>${e} ${t}</h2><p class="sub">${d}</p>${A.filter(a=>a.m===m).map((a,i)=>`<button class="les ${P.ok[a.id]?'ok':''} ${nx===a?'vez':''}" data-go="${a.id}"><span class="n">${P.ok[a.id]?'✔':i+1}</span><span>${a.t}</span></button>`).join('')}${m==='s'?'<button class="les" data-go="treino"><span class="n">🎯</span><span><b>Treino da prova:</b> como fica o vetor depois da passagem?</span></button><button class="les" data-go="quem"><span class="n">🕵️</span><span><b>Qual é qual:</b> tabela e como reconhecer pelo código</span></button>':''}`).join('')}
+<h2>✂️ Cole o seu pseudocódigo</h2><p class="sub">Travou numa questão? Cole o código aqui e veja ele andar linha por linha.</p><button class="les" data-go="cole"><span class="n">📋</span><span>Abrir o executor</span></button>`}
+
+/* ===== tocador ===== */
+function cel(v,k,nm,arr,p,ant,vars,bars){const mx=Math.max(...arr.filter(x=>typeof x==='number'),1),le=(p.usa||[]).some(u=>u[0]===nm&&u[1]===k),mu=ant&&ant[k]!==v&&ant!==arr,ps=bars?['i','j','menor'].filter(n=>vars[n]===k+(p.base||0)).join(' '):'';
+  return `<div class="ce ${mu?'mu':le?'le':''}">${bars&&typeof v==='number'?`<i style="height:${Math.max(6,v/mx*60)}px"></i>`:''}<b>${esc(typeof v==='string'?v:M.val(v))}</b>${k+(p.base||0)}${bars?`<em>${ps}</em>`:''}</div>`}
+function memoria(p,a,bars){if(!p)return'';return p.q.map((f,i)=>{const af=a&&(a.q.find(x=>x.n===f.n));const vs=Object.entries(f.v);if(!vs.length)return'';
+  return `<div class="fo ${p.pil&&i<p.q.length-1?'esp':''}"><small>${f.n==='programa'||f.n==='main'?'📦 caixinhas':esc(f.n)}${p.pil&&i<p.q.length-1?' (esperando)':''}</small><div class="vs">${vs.map(([k,v])=>{const o=af&&af.v[k];if(Array.isArray(v))return `<div class="va"><div class="ve">${v.map((x,n)=>cel(x,n,k,v,p,Array.isArray(o)?o:null,f.v,bars)).join('')}</div><span>${esc(k)}</span></div>`;
+  return `<div class="va ${a&&o!==v?'mu':''}"><b>${esc(typeof v==='string'&&!p.aut?'"'+v+'"':p.aut&&typeof v==='boolean'?String(v):typeof v==='string'?v:M.val(v))}</b><span>${esc(k)}</span></div>`}).join('')}</div></div>`}).join('')}
+const norm=s=>String(s).trim().toLowerCase().replace(/["'\[\]]/g,'').replace(/[,;]/g,' ').replace(/\s+/g,' ').replace(/^verdadeiro$/,'true').replace(/^falso$/,'false').trim();
+const igual=(a,b)=>norm(a)===norm(b)||(norm(a)!==''&&!isNaN(norm(a).replace(',','.'))&&!isNaN(norm(b))&&Number(norm(a))===Number(norm(b))&&!/\.0$/.test(b));
+/* el, {abas:[[nome,linhas,cls]], ini, passos, bars, fim} */
+function tocador(el,o){
+  let k=-1,aba=o.ini||0,resp=false,err=0;let trei=!!P.trei;
+  el.innerHTML=`<div class="box"><div class="tabs" ${o.abas.length<2?'hidden':''}>${o.abas.map((a,i)=>`<button data-aba="${i}">${a[0]}</button>`).join('')}</div><div class="cod ${o.abas.length<2?'solo':''}" tabindex="0" aria-label="Código"></div><div class="nar" aria-live="polite"></div><div class="ctl"><button data-v aria-label="Passo anterior">◀</button><button class="pri" data-p>Próximo passo ▶</button>${o.novo?'<button data-n aria-label="Outros números">🎲</button>':''}</div><div class="mem"></div><div class="out"></div><div class="cnt"><span class="ps"></span><label class="modo"><input type="checkbox" ${trei?'checked':''}> 🧠 Quero responder antes</label></div></div>`;
+  const cod=$('.cod',el),nar=$('.nar',el),bp=$('[data-p]',el),bv=$('[data-v]',el);
+  const codigo=()=>{const a=o.abas[aba];cod.className='cod '+(o.abas.length<2?'solo ':'')+(a[2]||'');cod.innerHTML=a[1].map((x,i)=>`<div data-n="${i+1}" data-l="${x.l==null?'':x.l}">${esc(x.t)||' '}</div>`).join('');$$('[data-aba]',el).forEach((b,i)=>b.classList.toggle('on',i===aba));luz()};
+  const luz=()=>{const p=o.passos[k];let f;$$('div',cod).forEach(d=>{const on=!!p&&d.dataset.l===String(p.l);d.classList.toggle('on',on);if(on&&!f)f=d});if(f){const t=f.offsetTop,h=cod.clientHeight;if(t<cod.scrollTop+20||t>cod.scrollTop+h-50)cod.scrollTop=Math.max(0,t-h/2)}};
+  const pinta=()=>{const p=o.passos[k],a=o.passos[k-1],perg=p&&p.ask&&trei&&!resp,m=perg?a:p;
+    nar.className='nar'+(perg?' q':'');
+    nar.innerHTML=!p?'Toque em <b>Próximo passo</b>. A linha amarela é onde o computador está agora.':perg?`🤔 ${p.ask.p}<div class="ask">${p.ask.t==='b'?'<button data-r="true">Verdadeiro / sim</button><button data-r="false">Falso / não</button>':'<input aria-label="Sua resposta" autocomplete="off" autocapitalize="off"><button class="pri" data-ok>Conferir</button>'}<button data-ver>Não sei, me mostra</button></div><div class="dica"></div>`:(resp==='ok'?'✅ <b>Isso!</b> ':'')+p.t;
+    $('.mem',el).innerHTML=memoria(m,m===p?(a||{q:[]}):o.passos[k-2],o.bars);const ou=m?m.out.join('\n'):'';$('.out',el).textContent=ou;$('.out',el).hidden=!ou;
+    $('.ps',el).textContent=k<0?o.passos.length+' passos':`Passo ${k+1} de ${o.passos.length}`;bv.disabled=k<0;bp.disabled=!!perg;bp.textContent=k>=o.passos.length-1?'Recomeçar ↺':'Próximo passo ▶';luz();
+    if(perg){const i=$('input',nar),go=v=>{if(igual(v,String(p.ask.r))){resp='ok';pinta();bp.focus({preventScroll:true})}else{$('.dica',nar).innerHTML=(++err>1?'Ainda não. ':'Quase. ')+p.ask.d}};
+      $$('[data-r]',nar).forEach(b=>b.onclick=()=>go(b.dataset.r));if(i){$('[data-ok]',nar).onclick=()=>go(i.value);i.onkeydown=e=>{if(e.key==='Enter')go(i.value)}}$('[data-ver]',nar).onclick=()=>{resp='v';pinta()}}
+    if(k===o.passos.length-1&&!perg&&o.fim)o.fim()};
+  bp.onclick=()=>{k=k>=o.passos.length-1?-1:k+1;resp=false;err=0;pinta()};bv.onclick=()=>{k=Math.max(-1,k-1);resp='v';pinta()};
+  $$('[data-aba]',el).forEach((b,i)=>b.onclick=()=>{aba=i;codigo()});$('.modo input',el).onchange=e=>{trei=e.target.checked;P.trei=trei;salva();if(trei&&k>=0){resp=false}pinta()};
+  if(o.novo)$('[data-n]',el).onclick=o.novo;codigo();pinta();
+}
+function tocaFonte(el,src,o){o=o||{};const r=M.rodar(src,{base:o.base||0});if(!r.ast)return r;const c=M.roupas(r.ast),L=src.split('\n').map((t,l)=>({t,l}));
+  r.passos.forEach(p=>{p.base=o.base||0;p.pil=p.q.length>1});
+  const ab=[['Pseudocódigo',L],['🗣 Em português',c.portugues,'pt'],['Java',c.java],['Python',c.python]];if(r.passos.length)tocador(el,Object.assign({abas:ab,ini:o.roupa==='java'?2:0,passos:r.passos},o));return r}
+
+/* ===== questões ===== */
+function questao(el,q,aoResp){const ops=mix(q[2].map((t,i)=>({t,c:i===0})));const mono=q[4];
+  el.innerHTML=`<div class="box"><p>${q[0]}</p>${q[1]?`<div class="cod solo qb">${q[1].split('\n').map((t,i)=>`<div data-n="${i+1}">${esc(t)}</div>`).join('')}</div>`:''}${ops.map((o,i)=>`<button class="alt ${mono?'mono':''}" data-i="${i}"><b>${'ABCDE'[i]}</b><span>${esc(o.t)}</span></button>`).join('')}<div class="r" aria-live="polite"></div></div>`;
+  $$('.alt',el).forEach(b=>b.onclick=()=>{const ok=ops[b.dataset.i].c;$$('.alt',el).forEach((x,i)=>{x.disabled=true;if(ops[i].c)x.classList.add('c');else if(x===b)x.classList.add('e')});$('.r',el).innerHTML=`<div class="fb ${ok?'c':'e'}"><b>${ok?'Acertou!':'Não foi dessa vez.'}</b> ${q[3]}</div>`;aoResp&&aoResp(ok)})}
+function parab(el,a){const i=A.indexOf(a),n=A[i+1];el.insertAdjacentHTML('beforeend',`<div class="fb c"><b>Aula concluída! 🎉</b>${n?`<br><button class="pri" style="margin-top:10px" data-go="${n.id}">Próxima: ${n.t}</button>`:''}</div>`)}
+
+/* ===== aula ===== */
+function aula(a){
+  app.innerHTML=`<div class="top"><button data-go="">← Trilha</button><span class="sub">${MOD[a.m][0]} ${MOD[a.m][1]}</span></div><h1 style="font-size:clamp(27px,7vw,40px)">${a.t}</h1><div class="ana">${a.an}</div>
+<h3>👀 O que olhar</h3><ul class="ol">${a.ol.map(x=>'<li>'+x+'</li>').join('')}</ul>${a.tab?`<div style="overflow-x:auto"><table>${a.tab.map((l,i)=>'<tr>'+l.map(c=>i?'<td>'+(a.m==='j'?'<code>'+c+'</code>':c)+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')}</table></div>`:''}
+<h3>▶️ Veja andar</h3><div id="toca"></div><div id="pasg"></div><h3>✍️ Agora é você</h3><div id="solo"></div>`;
+  const T=$('#toca');
+  if(a.cod){let out='';const ps=a.st.map(s=>{out+=s[3]||'';return{l:s[0],t:s[1],aut:1,q:Object.entries(s[2]).map(([n,v])=>({n,v})),out:out?[out]:[],ask:s[4]&&{t:'v',p:s[4][0],r:s[4][1],d:s[4][2]}}});tocador(T,{abas:[['Java',a.cod.map((t,l)=>({t,l})),'qb']],passos:ps})}
+  else if(a.alg){const go=()=>{const v=fila(4,1,20);tocaFonte(T,SORT[a.alg](v),{bars:1,novo:go});$('#pasg').innerHTML=`<div class="box"><b>Resumo por passagem</b><p class="sub" style="margin:2px 0 6px">É isto que a prova pergunta. Em verde, o que já está garantido.</p><div class="pas">${passagens(a.alg,v).map((x,i)=>`${i?i+'ª':'início'}: ${verde(a.alg,x,i)}`).join('<br>')}</div></div>`};go()}
+  else{const go=()=>tocaFonte(T,a.src(0),{novo:go,roupa:a.roupa});go()}
+  const S=$('#solo');
+  if(a.alg)treinoSort(S,a.alg,a);
+  else if(a.src)sozinho(S,a);
+  else{let i=0,ok=0;const go=()=>{S.innerHTML='<div class="q"></div>';questao($('.q',S),a.qz[i],c=>{if(c)ok++;i++;const b=document.createElement('button');b.className='pri';if(i<a.qz.length){b.textContent='Próxima questão';b.onclick=go;S.append(b)}else if(ok===a.qz.length){P.ok[a.id]=1;salva();parab(S,a)}else{b.textContent=`Acertou ${ok} de ${a.qz.length}. Refazer para concluir`;b.onclick=()=>{i=ok=0;go()};S.append(b)}})};go()}
+}
+const verde=(alg,v,i)=>'['+v.map((x,k)=>{const g=i&&(alg==='bolha'?k>=v.length-i||i===v.length-1:alg==='selecao'?k<i||i===v.length-1:k<=i);return g?'<b>'+x+'</b>':x}).join(', ')+']'+(alg==='insercao'&&i&&i<v.length-1?' <span class="sub">(em ordem entre si)</span>':'');
+function sozinho(S,a){const src=a.src(1),r=M.rodar(src),c=M.roupas(r.ast),L=a.roupa==='java'?c.java:src.split('\n').map(t=>({t}));const re=r.saida[0],f=P.ac[a.id]||0;
+  S.innerHTML=`<div class="box solo"><p>${f<META?`Acerte ${META} para concluir (já foram ${f}).`:'Aula concluída. Continue treinando se quiser.'} Use papel: faça a tabela das caixinhas.</p><div class="cod solo">${L.map((x,i)=>`<div data-n="${i+1}">${esc(x.t)}</div>`).join('')}</div><p style="margin:12px 0 6px"><b>O que aparece na tela?</b>${/\s/.test(re)&&!/[a-z]/i.test(re)?' <span class="sub">São '+re.split(' ').length+' valores. Separe com espaço.</span>':''}</p><div class="row"><input aria-label="Sua resposta" autocomplete="off" autocapitalize="off"><button class="pri" data-ok>Conferir</button></div><div class="r" aria-live="polite"></div></div>`;
+  const inp=$('input',S),b=$('[data-ok]',S);let t=0;const go=()=>{if(!inp.value.trim()||b.disabled)return;const sem=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'');const ok=igual(sem(inp.value),sem(re));t++;const R0=$('.r',S);
+    if(ok){b.disabled=true;const fim=t===1?certo(a.id,META):false;R0.innerHTML=`<div class="fb c"><b>Acertou!</b> ${t>1?'Como foi na 2ª tentativa ou depois, esta não conta para concluir. Faça mais uma.':''}</div><div class="row"><button class="pri" data-mais>Outro código 🎲</button><button data-passo>Ver passo a passo</button></div>`;if(fim)parab(R0,a)}
+    else R0.innerHTML=`<div class="fb e"><b>Ainda não.</b> ${t>1?'A resposta é <b>'+esc(re)+'</b>. Veja andar para achar onde a sua conta mudou.':'Refaça uma linha por vez. Confira principalmente quando o laço para.'}</div><div class="row"><button data-passo>Ver passo a passo</button><button data-mais>Outro código 🎲</button></div>`;
+    $('[data-mais]',S).onclick=()=>sozinho(S,a);$('[data-passo]',S).onclick=()=>{b.disabled=true;R0.innerHTML='<div class="tt"></div><button class="pri" data-mais>Outro código 🎲</button>';tocaFonte($('.tt',R0),src,{roupa:a.roupa});$('[data-mais]',R0).onclick=()=>sozinho(S,a)}};
+  b.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}}
+const COMO={bolha:'Ande comparando vizinhos e leve o maior adiante. O maior do trecho para no fim.',insercao:'Só mexa nas primeiras cartas: encaixe a próxima no lugar certo. O resto fica igualzinho.',selecao:'Ache o menor do trecho que falta e troque com quem está na vez. Uma troca só.'};
+function gera(alg){for(;;){const v=fila(5,1,40),k=R(1,2),s=x=>'['+x.join(', ')+']',c=passagens(alg,v)[k],e=new Set([s(c)]);if(s(c)===s(v)||s(c)===s(v.slice().sort((a,b)=>a-b)))continue;
+  for(const o of mix(['bolha','insercao','selecao']))if(o!==alg)e.add(s(passagens(o,v)[k]));e.add(s(passagens(alg,v)[3-k]));e.add(s(v.slice().sort((a,b)=>a-b)));let g=0;while(e.size<5&&g++<50){const z=c.slice(),i=R(0,3);[z[i],z[i+1]]=[z[i+1],z[i]];e.add(s(z))}if(e.size>=5)return{v,k,op:[...e].slice(0,5)}}}
+function treinoSort(S,alg0,a){const alg=alg0||um(['bolha','insercao','selecao']),{v,k,op}=gera(alg),id=a?a.id:'treino',ps=passagens(alg,v);
+  S.innerHTML=(a&&!P.ok[a.id]?`<p class="sub">Acerte ${META} para concluir (já foram ${P.ac[id]||0}).</p>`:'')+'<div class="q"></div>';
+  questao($('.q',S),[`O vetor <b>[${v.join(', ')}]</b> será posto em ordem crescente com <b>${NOME[alg]}</b>. Como ele fica depois da <b>${k}ª passagem</b>?`,'',op,`${COMO[alg]}<div class="pas" style="margin-top:8px">${ps.slice(0,k+1).map((x,i)=>`${i?i+'ª':'início'}: ${verde(alg,x,i)}`).join('<br>')}</div>`,1],ok=>{const f=ok&&a?certo(id,META):false;const d=document.createElement('div');d.className='row';d.innerHTML='<button class="pri">Outro vetor 🎲</button><button>Ver andando</button>';S.append(d);d.children[0].onclick=()=>treinoSort(S,alg0,a);d.children[1].onclick=()=>{const t=document.createElement('div');S.append(t);tocaFonte(t,SORT[alg](v),{bars:1});d.children[1].disabled=true};if(f)parab(S,a)})}
+const TELAS={
+ treino(){app.innerHTML='<div class="top"><button data-go="">← Trilha</button></div><h1 style="font-size:32px">🎯 Treino da prova</h1><p class="sub">Os três algoritmos misturados, sempre com números novos. Leia o nome com calma antes de começar.</p><div id="s"></div>';treinoSort($('#s'),null,null)},
+ quem(){app.innerHTML=`<div class="top"><button data-go="">← Trilha</button></div><h1 style="font-size:32px">🕵️ Qual é qual?</h1>
+<div class="box"><b>Olhe só estas pistas no código:</b><ul class="ol"><li><code>v[j] &gt; v[j + 1]</code> → compara <b>vizinhos</b> → <b>bubble</b></li><li><code>v[j + 1] &lt;- v[j]</code> dentro de um <code>enquanto</code> → <b>empurra</b> → <b>insertion</b></li><li><code>menor &lt;- j</code> → guarda a <b>posição do menor</b> → <b>selection</b></li></ul></div>
+<div style="overflow-x:auto"><table><tr><th></th><th>Bubble</th><th>Insertion</th><th>Selection</th></tr><tr><td><b>Imagem</b></td><td>fila por altura</td><td>cartas na mão</td><td>escalar o time</td></tr><tr><td><b>Depois da 1ª passagem</b></td><td>maior no fim</td><td>2 primeiros em ordem</td><td>menor no início</td></tr><tr><td><b>Pior caso</b></td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td></tr><tr><td><b>Lista já em ordem</b></td><td>O(n) se parar quando não houver troca; sem isso, O(n²)</td><td>O(n)</td><td>O(n²): olha tudo sempre</td></tr><tr><td><b>Trocas</b></td><td>muitas</td><td>empurra (desloca)</td><td>poucas: no máximo n − 1</td></tr><tr><td><b>Estável?</b></td><td>sim</td><td>sim</td><td>não (na forma comum)</td></tr></table></div><p class="sub"><b>Estável</b> = quem tem valor igual continua na ordem em que chegou. <b>O(n²)</b> = se a lista dobra, o trabalho fica cerca de 4 vezes maior.</p><div id="s"></div>`;
+  const go=()=>{const alg=um(['bolha','insercao','selecao']);const v=fila(4,1,9),c=M.roupas(M.ler(SORT[alg](v))),L=um([SORT[alg](v).split('\n'),c.java.map(x=>x.t)]).slice(2,-1).map(t=>t.replace(/\bcarta\b/g,'x').replace(/\bmenor\b/g,'p'));const S=$('#s');S.innerHTML='<h3>Reconheça pelo código</h3><div class="q"></div>';questao($('.q',S),['Este trecho é de qual algoritmo?',L.join('\n'),[NOME[alg],...Object.values(NOME).filter(n=>n!==NOME[alg]),'Merge sort','Busca binária'],{bolha:'Compara vizinhos, v[j] e v[j + 1], e troca.',insercao:'Guarda v[i] em x e empurra os maiores para a direita.',selecao:'p guarda a posição do menor; a troca vem depois do laço de dentro.'}[alg]],()=>{const b=document.createElement('button');b.className='pri';b.textContent='Outro trecho 🎲';b.onclick=go;S.append(b)})};go()},
+ cole(){app.innerHTML=`<div class="top"><button data-go="">← Trilha</button></div><h1 style="font-size:32px">✂️ Cole o seu</h1><p class="sub">Aceita pseudocódigo em português. Java e Python não rodam aqui, mas você pode reescrever a lógica em pseudocódigo.</p><textarea aria-label="Pseudocódigo" spellcheck="false" autocapitalize="off">s <- 0
+i <- 1
+enquanto i <= 10 faça
+    se i mod 3 = 0 então
+        s <- s + i
+    senão
+        s <- s + 1
+    fim-se
+    i <- i + 2
+fim-enquanto
+escreva(s)</textarea><div class="row" style="margin:10px 0"><button class="pri" id="ro">Executar</button><label class="modo"><input type="checkbox" id="b1"> Vetor começa em 1</label></div><div id="er" aria-live="polite"></div><div id="tt"></div>
+<details class="box"><summary><b>Que comandos funcionam?</b></summary><ul class="ol"><li>Guardar: <code>x &lt;- 5</code>, <code>v &lt;- [3, 1, 2]</code></li><li><code>se … então</code>, <code>senão</code>, <code>fim-se</code></li><li><code>para i de 1 até 5 faça</code> (ou <code>passo 2</code>), <code>fim-para</code></li><li><code>enquanto … faça</code>, <code>fim-enquanto</code></li><li><code>repita … até</code>, <code>faça … enquanto</code></li><li><code>função f(n)</code>, <code>retorne</code>, <code>fim-função</code></li><li><code>troque(a, b)</code>, <code>tamanho(v)</code>, <code>escreva(x)</code></li><li>Contas: <code>+ - * / div mod</code>; <code>= ≠ &lt; &gt; &lt;= &gt;=</code>; <code>e ou não</code></li><li><code>leia(x)</code> não: escreva <code>x &lt;- valor</code></li></ul></details>`;
+  $('#ro').onclick=()=>{const s=$('textarea').value;$('#tt').innerHTML='';const r=tocaFonte($('#tt'),s,{base:$('#b1').checked?1:0});$('#er').innerHTML=r.erro?`<div class="fb e"><b>Linha ${(r.linha||0)+1}:</b> ${esc(r.erro)}${r.passos.length?' Mostrei os passos até aqui.':''}</div>`:!r.passos.length?'<div class="fb e">Não há nada para executar.</div>':'';$(r.erro?'#er':'#tt').scrollIntoView({behavior:'smooth',block:'start'})}}
+};
+function rota(){const h=location.hash.slice(1),a=A.find(x=>x.id===h);a?aula(a):TELAS[h]?TELAS[h]():home();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(location.hash.slice(1)===b.dataset.go)rota();else location.hash=b.dataset.go});
+addEventListener('hashchange',rota);rota();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script></body></html>
