@@ -11,7 +11,7 @@ Skill que ensina o Claude a produzir, **sozinho e sempre com a mesma qualidade**
 | Resumão visual | Página única para celular, tema claro **off-white** (não cansa a vista à noite), com barras de peso, ~100 flashcards por matéria e mapas |
 | Pontos importantes por capítulo | Revisão em formato de mapa: ideia central e 6 a 9 cartões, cada um com **a regra explicada, um exemplo e a pegadinha da banca**, mais modo memória |
 | Mapas mentais | Um por capítulo, com ramos coloridos. Ao tocar em cada item aparece uma frase explicando o que ele é. O **modo memória** esconde os detalhes para você testar se lembra |
-| Simulados | Por matéria **e por capítulo** (10 questões por capítulo, para fazer só o que já estudou); ao responder, cada alternativa mostra **✔ por que é certa** ou **✘ por que está errada** |
+| Simulados | Por matéria **e por capítulo** (20 a 25 questões por capítulo, 10 sorteadas a cada vez, para fazer só o que já estudou); ao responder, cada alternativa mostra **✔ por que é certa** ou **✘ por que está errada** |
 | Prova simulada | Página separada com provas completas no **formato exato do edital** (ABDI: 60 questões, 3h30), cronômetro, mapa de questões, "revisar depois", **correção só ao entregar**: nota, aprovação, desempenho por área e gabarito comentado |
 | Cronograma | Um cartão por dia até a véspera da prova, com **tempo em minutos** de cada tarefa, **quais questões fazer** (ex.: 1 a 10), 10 min de revisão e 15 min de simulado do capítulo no último dia de cada capítulo, itens do edital de cada capítulo em destaque amarelo, caixinha para marcar e barra de progresso |
 | Publicação | GitHub Pages + artifact do Claude |

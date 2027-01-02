@@ -73,6 +73,7 @@ footer{color:var(--soft);font-size:14px}
 .qbox{background:#fafaf8;border:2px solid #d5d5ce;border-radius:16px;padding:18px}
 .qhead{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);margin-bottom:10px}
 .qtext{font-size:18px;font-weight:500;line-height:1.45;margin-bottom:14px}
+.qtext,.alts span,.why,.exp{overflow-wrap:anywhere;min-width:0}
 .qtext pre,.exp pre{background:#30302d;color:#ececE7;padding:10px;border-radius:8px;overflow-x:auto;font-size:14px}
 details.txt{background:var(--bg2);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:15px}
 details.txt summary{cursor:pointer;font-weight:700;color:var(--sky);min-height:32px}
@@ -1478,7 +1479,7 @@ const capp=document.getElementById('capp'),picks=document.getElementById('picks'
 let best={},errIt={};try{best=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 function rec(id){return best[id]!=null?' · recorde '+best[id]+'%':''}
 function getSim(id){const m=id.match(/^(t\d)c(\d+)$/);if(!m)return D.sims.find(s=>s.id===id);const s=D.sims.find(x=>x.id===m[1]);const c=s&&(s.caps||[]).find(x=>x.c==m[2]);return c?{id,n:s.n+' · Cap. '+c.c,q:pick(c.q,id)}:null}
-function pick(Q,id){if(Q.length<=10)return Q;let seen={};try{seen=JSON.parse(localStorage.getItem('abdiSeen1'))||{}}catch(e){}const sc=q=>(seen[q.n]||0)*10+Math.random();return Q.slice().sort((a,b)=>sc(a)-sc(b)).slice(0,10)}
+function pick(Q,id){if(Q.length<=10)return Q;let seen={};try{seen=JSON.parse(localStorage.getItem('abdiSeen1'))||{}}catch(e){}const sc=q=>(seen[id.slice(0,2)+q.n]||seen[q.n]||0)*10+Math.random();return Q.slice().sort((a,b)=>sc(a)-sc(b)).slice(0,10)}
 function drawPicks(){picks.innerHTML=D.sims.map(s=>`<button data-mat="${s.id}" class="${mat===s.id?'on':''}">${s.n}</button>`).join('');
 const s=D.sims.find(x=>x.id===mat);if(!s){capp.innerHTML='';return}
 capp.innerHTML='<div class="capt">'+s.n+': escolha o capítulo</div>'+(s.caps||[]).map(c=>`<button data-id="${s.id}c${c.c}" class="${sim&&sim.id===s.id+'c'+c.c?'on':''}"><b>Cap. ${c.c}</b> · ${c.n} · ${c.q.length>10?'10 sorteadas de '+c.q.length:c.q.length+' questões'}${rec(s.id+'c'+c.c)}</button>`).join('')+`<button data-id="${s.id}" class="all ${sim&&sim.id===s.id?'on':''}"><b>Matéria toda</b> · ${s.q.length} questões${rec(s.id)}</button>`}
@@ -1490,7 +1491,7 @@ qa.innerHTML=`<div class="qbox"><div class="qhead"><span>${sim.n}</span><span>Qu
 ${q.ed?`<div class="qed">🎯 Edital, item <b>${q.ed.i}</b>: ${q.ed.t}</div>`:''}
 ${q.t?`<details class="txt"><summary>Ler o texto de apoio</summary>${D.textos[q.t]}</details>`:''}
 <div class="qtext">${q.s}</div><ol class="alts">${q.o.map((o,i)=>`<li><button data-i="${i}"><b>${'ABCDE'[i]}</b><span>${o}</span></button></li>`).join('')}</ol><div id="fb"></div></div>`}
-function answer(i){if(answered)return;answered=true;tTick();tOn=false;const q=sim.q[ord[pos]],ok=i===q.a;tLog.push({s:tAc,ok});try{const sn=JSON.parse(localStorage.getItem('abdiSeen1')||'{}');if(q.n){sn[q.n]=(sn[q.n]||0)+1;localStorage.setItem('abdiSeen1',JSON.stringify(sn))}}catch(e){}if(ok)score++;else if(q.ed){(errIt[q.ed.i]=errIt[q.ed.i]||{t:q.ed.t,n:0}).n++}
+function answer(i){if(answered)return;answered=true;tTick();tOn=false;const q=sim.q[ord[pos]],ok=i===q.a;tLog.push({s:tAc,ok});try{const sn=JSON.parse(localStorage.getItem('abdiSeen1')||'{}');if(q.n){const k=sim.id.slice(0,2)+q.n;sn[k]=(sn[k]||sn[q.n]||0)+1;localStorage.setItem('abdiSeen1',JSON.stringify(sn))}}catch(e){}if(ok)score++;else if(q.ed){(errIt[q.ed.i]=errIt[q.ed.i]||{t:q.ed.t,n:0}).n++}
 if(window.abdiStat){const sm0=D.sims.find(x=>x.id===sim.id.slice(0,2));if(window.abdiTempo)window.abdiTempo(sm0?sm0.n:sim.n,tAc,ok);window.abdiStat(sm0?sm0.n:sim.n,ok)}
 if(!ok&&window.abdiErr){const sm=D.sims.find(x=>x.id===sim.id.slice(0,2));window.abdiErr('s:'+sim.id+':'+(q.n||ord[pos]),{tm:tAc,src:'Simulado · '+sim.n,mat:sm?sm.n:sim.n,q:{s:q.s,o:q.o,a:q.a,e:q.e,x:q.x,ed:q.ed,t:q.t!=null?D.textos[q.t]:null}})}
 qa.querySelectorAll('.alts button').forEach(b=>{const k=+b.dataset.i;b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===i)b.classList.add('wrong');
