@@ -124,7 +124,7 @@ const A = [
   src: () => { const d = R(0, 1); return `c <- 0\npara i de 1 até ${d ? 3 : 2} faça\n    para j de 1 até ${d ? 'i' : 3} faça\n        c <- c + ${um(['1', 'i', 'j'])}\n    fim-para\nfim-para\nescreva(c)`; } },
 { id: 'p11', m: 'p', t: 'Função e recursão: bonecas russas',
   an: 'Função é uma <b>receita</b>: você entrega ingredientes e ela devolve um prato. Recursão é a receita que <b>usa ela mesma com um número menor</b>, como bonecas russas. A menor de todas é o <b>caso base</b>: a parada.',
-  ol: ['<b>Ida:</b> escreva cada chamada numa linha, até a parada.', '<b>Volta:</b> resolva de baixo para cima. A última que abriu é a primeira que fecha.', 'Cada chamada tem a <b>própria folha</b>: o n de uma não mexe no n da outra.'],
+  ol: ['<b>Ida:</b> escreva cada chamada numa linha, até a parada.', '<b>Volta:</b> resolva de baixo para cima. A última que abriu é a primeira que fecha.', 'Cada chamada tem a <b>própria folha</b>: o n de uma não mexe no n da outra.', 'Achou difícil? Há uma trilha só disso: <b>🪆 Recursão</b>.'],
   src: () => um([`função f(n)\n    se n <= 1 então\n        retorne 1\n    fim-se\n    retorne n * f(n - 1)\nfim-função\nescreva(f(${R(3, 5)}))`, `função f(n)\n    se n <= 0 então\n        retorne 0\n    fim-se\n    retorne n + f(n - 2)\nfim-função\nescreva(f(${R(5, 8)}))`, `função mdc(a, b)\n    se b = 0 então\n        retorne a\n    fim-se\n    retorne mdc(b, a mod b)\nfim-função\nescreva(mdc(${um(['18, 12', '30, 12', '28, 8', '45, 30'])}))`]) },
 { id: 'p12', m: 'p', t: 'Nível prova: tudo junto',
   an: 'Agora as peças vêm misturadas, como a FGV faz. <b>Não tente entender o código de uma vez.</b> Seja o computador: uma linha, uma caixinha, próxima linha.',

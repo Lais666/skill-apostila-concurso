@@ -227,10 +227,14 @@ function roupas(ast) {
   const J = { '&&': '&&', '||': '||', '=': '==', '!=': '!=', div: '/', mod: '%' }, P = { '&&': 'and', '||': 'or', '=': '==', '!=': '!=', div: '//', mod: '%', '^': '**' };
   const ex = (e, j) => { const r = x => ex(x, j); switch (e.k) { case 'lit': return typeof e.v === 'string' ? '"' + e.v + '"' : typeof e.v === 'boolean' ? (j ? String(e.v) : e.v ? 'True' : 'False') : String(e.v); case 'var': return e.n; case 'par': return '(' + r(e.a) + ')'; case 'idx': return r(e.a) + '[' + r(e.i) + ']'; case 'vet': return (j ? '{' : '[') + e.e.map(r).join(', ') + (j ? '}' : ']'); case 'neg': return '-' + r(e.a); case 'nao': return j ? '!' + (e.a.k === 'bin' ? '(' + r(e.a) + ')' : r(e.a)) : 'not ' + r(e.a); case 'call': return /^tamanho$/i.test(e.f) ? (j ? r(e.a[0]) + '.length' : 'len(' + r(e.a[0]) + ')') : e.f + '(' + e.a.map(r).join(', ') + ')'; case 'bin': return r(e.a) + ' ' + ((j ? J : P)[e.op] || e.op) + ' ' + r(e.b); } };
   const tipo = e => e.k === 'vet' ? 'int[]' : e.k === 'lit' && typeof e.v === 'string' ? 'String' : e.k === 'lit' && typeof e.v === 'boolean' ? 'boolean' : e.k === 'par' ? tipo(e.a) : e.k === 'nao' || e.k === 'bin' && ['&&', '||', '=', '!=', '<', '>', '<=', '>='].includes(e.op) ? 'boolean' : 'int';
+  // tipos dos parâmetros pelo que cada chamada entrega; sem "retorne valor" vira void
+  const tp = {}, rt = {}; const anda = (x, v) => { if (!x || typeof x !== 'object') return; if (Array.isArray(x)) return x.forEach(y => anda(y, v)); if (x.k === 'atr' && x.d.k === 'var' && x.e.k === 'vet') v.add(x.d.n); if (x.k === 'call') x.a.forEach((e, i) => { const t = e.k === 'var' && v.has(e.n) ? 'int[]' : tipo(e); if (t !== 'int') (tp[x.f] = tp[x.f] || {})[i] = t; }); Object.values(x).forEach(y => anda(y, v)); };
+  const acha = (x, n) => { if (!x || typeof x !== 'object') return; if (Array.isArray(x)) return x.forEach(y => acha(y, n)); if (x.k === 'ret' && x.e && rt[n] !== 'String') rt[n] = tipo(x.e); Object.values(x).forEach(y => acha(y, n)); };
+  anda(ast.c, new Set()); Object.values(ast.fn).forEach(f => acha(f.c, f.n));
   const java = [], py = [], pt = [], vets = new Set();
   const gj = (c, n, dec) => { const o = (t, l) => java.push({ t: '    '.repeat(n) + t, l }), x = e => ex(e, 1);
     for (const s of c) switch (s.k) {
-      case 'fn': o('static int ' + s.n + '(' + s.p.map(p => 'int ' + p).join(', ') + ') {', s.l); gj(s.c, n + 1, new Set(s.p)); o('}'); break;
+      case 'fn': o('static ' + (rt[s.n] || 'void') + ' ' + s.n + '(' + s.p.map((p, i) => ((tp[s.n] || {})[i] || 'int') + ' ' + p).join(', ') + ') {', s.l); gj(s.c, n + 1, new Set(s.p)); o('}'); break;
       case 'atr': { const nv = s.d.k === 'var' && !dec.has(s.d.n); if (nv) dec.add(s.d.n); if (s.e.k === 'vet' && s.d.k === 'var') vets.add(s.d.n); o((nv ? tipo(s.e) + ' ' : '') + x(s.d) + ' = ' + x(s.e) + ';', s.l); break; }
       case 'tro': o('int aux = ' + x(s.a) + ';', s.l); o(x(s.a) + ' = ' + x(s.b) + ';', s.l); o(x(s.b) + ' = aux;', s.l); break;
       case 'esc': o('System.out.println(' + s.e.map(e => e.k === 'var' && vets.has(e.n) ? 'Arrays.toString(' + e.n + ')' : x(e)).join(' + " " + ') + ');', s.l); break;
