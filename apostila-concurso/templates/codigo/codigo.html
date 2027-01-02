@@ -95,7 +95,7 @@ details.mod>summary:after{content:'▾';margin-left:auto}details.mod[open]>summa
 </style>
 </head>
 <body><main class="w" id="app"></main>
-<script src="motor.js"></script><script src="aulas.js"></script><script src="motor_sql.js"></script><script src="aulas_bd.js"></script><script src="aulas_rs.js"></script><script src="aulas_es.js"></script>
+<script src="motor.js"></script><script src="aulas.js"></script><script src="motor_sql.js"></script><script src="aulas_bd.js"></script><script src="aulas_rs.js"></script><script src="aulas_es.js"></script><script src="aulas_api.js"></script>
 <script>
 (()=>{
 const {A,MOD,SORT,NOME,passagens,R,fila,um}=Aulas,M=Motor,$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],app=$('#app'),esc=M.esc;
@@ -173,7 +173,7 @@ function aula(a){
   const T=$('#toca');
   if(a.ex)$('#pasg').insertAdjacentHTML('afterend',`<details class="box"><summary><b>${a.ex[0]}</b></summary><div class="cod solo qb" style="margin:10px 0">${a.ex[1].split('\n').map((t,i)=>`<div data-n="${i+1}">${esc(t)}</div>`).join('')}</div><p>${a.ex[2]}</p></details>`);
   if(a.sql){const go=()=>{const b=Aulas.banco();T.innerHTML=`<p class="sub">${a.x}</p>${verBanco(b)}<div class="tt"></div>`;tocaSql($('.tt',T),a.sql(0),b,{novo:go})};go()}
-  else if(a.mk||a.cod&&'brgek'.includes(a.m)){const go=()=>{const d=a.mk?a.mk():a;tocador(T,{novo:a.mk&&go,abas:[['Passos',d.cod.map((t,l)=>({t,l})),'qb']],passos:d.st.map(s=>({l:s[0],t:s[1],q:[],out:[],tb:s[2].map(t=>({n:t[0],cols:t[1],L:t[2].map((v,i)=>({v,c:(t[3]||{})[i]}))})),ask:s[3]&&{t:s[3][3]?'o':'v',o:s[3][3],p:s[3][0],r:s[3][1],d:s[3][2]}}))})};go()}
+  else if(a.mk||a.cod&&'brgekw'.includes(a.m)){const go=()=>{const d=a.mk?a.mk():a;tocador(T,{novo:a.mk&&go,abas:[['Passos',d.cod.map((t,l)=>({t,l})),'qb']],passos:d.st.map(s=>({l:s[0],t:s[1],q:[],out:[],tb:s[2].map(t=>({n:t[0],cols:t[1],L:t[2].map((v,i)=>({v,c:(t[3]||{})[i]}))})),ask:s[3]&&{t:s[3][3]?'o':'v',o:s[3][3],p:s[3][0],r:s[3][1],d:s[3][2]}}))})};go()}
   else if(a.cod){let out='';const ps=a.st.map(s=>{out+=s[3]||'';return{l:s[0],t:s[1],aut:1,q:Object.entries(s[2]).map(([n,v])=>({n,v})),out:out?[out]:[],ask:s[4]&&{t:'v',p:s[4][0],r:s[4][1],d:s[4][2]}}});tocador(T,{abas:[['Java',a.cod.map((t,l)=>({t,l})),'qb']],passos:ps})}
   else if(a.alg){const go=()=>{const v=fila(a.alg==='quick'?5:4,1,20),w=a.alg==='merge'?fila(8,1,40):v;PV=w[w.length-1];tocaFonte(T,SORT[a.alg](v),{bars:1,novo:go});$('#pasg').innerHTML=`<div class="box"><b>${a.alg==='merge'?'As rodadas, com 8 números':a.alg==='quick'?'Antes e depois da partição':'Resumo por passagem'}</b><p class="sub" style="margin:2px 0 6px">É isto que a prova pergunta. ${a.alg==='merge'?'Cada colchete é um bloco já em ordem.':a.alg==='quick'?'Em verde, o pivô no lugar definitivo.':'Em verde, o que já está garantido.'}</p><div class="pas">${passagens(a.alg,w).map((x,i)=>`${i?i+'ª':'início'}: ${verde(a.alg,x,i)}`).join('<br>')}</div></div>`};go()}
   else{const go=()=>tocaFonte(T,a.src(0),{novo:go,roupa:a.roupa});go()}
